@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, FormEvent } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import {
   getDocumentos,
   uploadDocumento,
@@ -35,6 +36,7 @@ const TIPO_ICONE: Record<string, string> = {
 
 export default function Documentos() {
   const { usuario } = useAuth();
+  const { toast } = useToast();
   const [documentos, setDocumentos] = useState<DocumentoDB[]>([]);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [selectedDept, setSelectedDept] = useState("todos");
@@ -134,10 +136,11 @@ export default function Documentos() {
     if (!window.confirm(`Excluir "${doc.titulo}"?`)) return;
     setExcluindo(doc.id);
     try {
-      await deletarDocumento(doc.id, doc.storage_path);
+      await deletarDocumento(doc.id);
       setDocumentos((prev) => prev.filter((d) => d.id !== doc.id));
     } catch (err) {
       console.error("Erro ao excluir:", err);
+      toast(`Não foi possível excluir: ${err instanceof Error ? err.message : "erro desconhecido"}`, "error");
     } finally {
       setExcluindo(null);
     }
@@ -158,7 +161,8 @@ export default function Documentos() {
     }
   }
 
-  const isOwner = (doc: DocumentoDB) => doc.autor_id === usuario?.id;
+  // Mesma regra da função excluir_documento no banco
+  const isOwner = (doc: DocumentoDB) => doc.autor_id === usuario?.id || !!usuario?.isAdmin;
 
   return (
     <div className="min-h-screen bg-rise-bg p-8">

@@ -5,6 +5,7 @@ import { getDepartamentos, type DepartamentoDB } from "../../lib/services/depart
 import { criarComentario, type ComentarioDB } from "../../lib/services/comentarios";
 import { toggleSubtarefa, deletarTarefa, criarSubtarefas, excluirSubtarefa } from "../../lib/services/tarefas";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import {
   ArrowLeft,
   Calendar,
@@ -80,6 +81,7 @@ export default function TarefaDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { usuario } = useAuth();
+  const { toast } = useToast();
 
   const [tarefa, setTarefa] = useState<TarefaDB | null>(null);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
@@ -296,12 +298,17 @@ export default function TarefaDetail() {
     setExcluindo(true);
     try {
       await deletarTarefa(id);
+      toast("Tarefa excluída", "success");
       navigate("/tarefas");
     } catch (err) {
       console.error("Erro ao excluir tarefa:", err);
+      toast(`Não foi possível excluir: ${err instanceof Error ? err.message : "erro desconhecido"}`, "error");
       setExcluindo(false);
     }
   };
+
+  // Mesma regra da função excluir_tarefa no banco
+  const podeExcluir = !!tarefa && !!usuario && (tarefa.criado_por === usuario.id || usuario.isAdmin);
 
   const comentariosRaiz = comentarios.filter((c) => !c.parent_id);
 
@@ -782,14 +789,14 @@ export default function TarefaDetail() {
                   <Paperclip size={16} />
                   Adicionar Anexo
                 </button>
-                <button
+                {podeExcluir && <button
                   onClick={handleExcluirTarefa}
                   disabled={excluindo}
                   className="w-full bg-rise-raised border border-[#ff6b6b] text-[#ff6b6b] px-4 py-3 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#ff6b6b]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Trash2 size={16} />
                   {excluindo ? "Excluindo..." : "Excluir Tarefa"}
-                </button>
+                </button>}
               </div>
             </div>
           </div>

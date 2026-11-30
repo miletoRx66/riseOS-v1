@@ -108,11 +108,10 @@ export async function atualizarTarefa(
 }
 
 export async function deletarTarefa(id: string): Promise<void> {
+  // Soft delete via RPC: o UPDATE direto é barrado pela RLS de SELECT
+  // (que esconde deletadas). A função valida criador/admin. Migration 010.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { error } = await (supabase.from("tarefas") as any)
-    .update({ deletado: true })
-    .eq("id", id);
-
+  const { error } = await (supabase.rpc as any)("excluir_tarefa", { p_tarefa_id: id });
   if (error) throw error;
 }
 

@@ -225,6 +225,7 @@ export default function Tarefas() {
     setImportCount(0);
 
     const erros: string[] = [];
+    const falharam: typeof parsedData = [];
     let salvos = 0;
 
     for (const task of parsedData) {
@@ -246,14 +247,21 @@ export default function Tarefas() {
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : "Erro desconhecido";
         erros.push(`"${task.titulo}": ${msg}`);
+        falharam.push(task);
       }
     }
 
     setImportando(false);
 
     if (erros.length > 0) {
-      setImportErrors(erros);
-      setImportStep("upload");
+      // Mantém só as linhas que falharam: reimportar não recria as já salvas
+      setParsedData(falharam);
+      setImportErrors(salvos > 0
+        ? [`${salvos} tarefa(s) importada(s). Abaixo ficaram só as que falharam:`, ...erros]
+        : erros);
+      setTarefas(await getTarefas());
+      // Fica na revisão (não no upload, que exigiria reenviar o arquivo inteiro)
+      setImportStep("preview");
     } else {
       // Recarrega a lista do banco após importar tudo
       const novas = await getTarefas();
@@ -771,6 +779,20 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             {/* Step: Preview */}
             {importStep === "preview" && (
               <div className="p-6">
+                {importErrors.length > 0 && (
+                  <div className="mb-6 bg-[#ec5d5e]/10 border border-[#ec5d5e]/30 rounded-lg p-4">
+                    <div className="flex items-start gap-3">
+                      <AlertCircle size={20} className="text-[#ec5d5e] flex-shrink-0 mt-0.5" />
+                      <ul className="space-y-1">
+                        {importErrors.map((error, index) => (
+                          <li key={index} className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[13px]">
+                            • {error}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
                 <div className="bg-rise-raised border border-rise-line rounded-lg overflow-hidden mb-6">
                   <div className="overflow-x-auto max-h-[400px] overflow-y-auto">
                     <table className="w-full">

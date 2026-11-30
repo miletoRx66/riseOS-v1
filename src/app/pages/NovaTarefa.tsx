@@ -1,16 +1,22 @@
-import React, { useState, useEffect, FormEvent } from "react";
+import React, { useState, useEffect, useRef, FormEvent } from "react";
 import { useNavigate, Link } from "react-router";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { criarTarefa, criarTarefaLinks, criarSubtarefas } from "../../lib/services/tarefas";
 import { criarRecorrencia } from "../../lib/services/tarefaRecorrencias";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import { TarefaLink } from "../types";
 import { ArrowLeft, Save, X, Plus, ExternalLink, Trash2, CheckSquare } from "lucide-react";
 
 export default function NovaTarefa() {
   const navigate = useNavigate();
   const { usuario } = useAuth();
+  const { toast } = useToast();
+  // Trava síncrona contra envio duplo (clique duplo / Enter repetido):
+  // o estado do React só atualiza no próximo render, a ref vale na hora.
+  const enviandoRef = useRef(false);
+  const [salvando, setSalvando] = useState(false);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [usuarios, setUsuarios] = useState<UsuarioDB[]>([]);
 
@@ -86,7 +92,9 @@ export default function NovaTarefa() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm() || !usuario) return;
+    if (!validateForm() || !usuario || enviandoRef.current) return;
+    enviandoRef.current = true;
+    setSalvando(true);
 
     try {
       if (repetir) {
@@ -125,17 +133,28 @@ export default function NovaTarefa() {
         criado_por: usuario.id,
       });
 
-      // Salva os links e subtarefas no banco após criar a tarefa
-      if (links.length > 0) {
-        await criarTarefaLinks(tarefa.id, links);
-      }
-      if (subtarefas.length > 0) {
-        await criarSubtarefas(tarefa.id, subtarefas.map((titulo) => ({ titulo })));
+      // A tarefa já existe: se links/subtarefas falharem, não deixar o
+      // usuário reenviar o formulário (isso criaria uma tarefa duplicada).
+      try {
+        if (links.length > 0) {
+          await criarTarefaLinks(tarefa.id, links);
+        }
+        if (subtarefas.length > 0) {
+          await criarSubtarefas(tarefa.id, subtarefas.map((titulo) => ({ titulo })));
+        }
+      } catch (err) {
+        console.error("Erro ao salvar links/subtarefas:", err);
+        toast("Tarefa criada, mas alguns links ou subtarefas não foram salvos. Adicione-os na tela da tarefa.", "error");
+        navigate(`/tarefas/${tarefa.id}`);
+        return;
       }
 
       navigate("/tarefas");
     } catch (err) {
       console.error("Erro ao criar tarefa:", err);
+      toast(`Não foi possível criar a tarefa: ${err instanceof Error ? err.message : "erro desconhecido"}`, "error");
+      enviandoRef.current = false;
+      setSalvando(false);
     }
   };
 
@@ -675,10 +694,11 @@ export default function NovaTarefa() {
           <div className="flex items-center gap-4 mt-6">
             <button
               type="submit"
-              className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors"
+              disabled={salvando}
+              className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Save size={20} />
-              {repetir ? "Criar Recorrência" : "Criar Tarefa"}
+              {salvando ? "Salvando..." : repetir ? "Criar Recorrência" : "Criar Tarefa"}
             </button>
             <button
               type="button"

@@ -84,15 +84,13 @@ export async function criarDocumentoLink(input: {
   return data;
 }
 
-export async function deletarDocumento(id: string, storagePath: string | null): Promise<void> {
-  // Soft delete no DB
-  const { error } = await db("documentos").update({ deletado: true }).eq("id", id);
+export async function deletarDocumento(id: string): Promise<void> {
+  // Soft delete via RPC (valida autor/admin). O arquivo fica no storage para
+  // permitir recuperação; ele deixa de ser legível porque a política de
+  // leitura do storage exige um documento visível. Migration 010.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { error } = await (supabase.rpc as any)("excluir_documento", { p_documento_id: id });
   if (error) throw error;
-
-  // Remove do storage se existir
-  if (storagePath) {
-    await supabase.storage.from("documentos").remove([storagePath]);
-  }
 }
 
 export async function getDocumentoUrl(storagePath: string): Promise<string> {
