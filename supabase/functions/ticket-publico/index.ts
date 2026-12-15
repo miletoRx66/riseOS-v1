@@ -130,9 +130,6 @@ async function criarSolicitacao(req: Request, admin: SupabaseClient): Promise<{ 
   const ipHash = await hashIp(req, link.id);
   await verificarLimites(admin, link.id, ipHash);
 
-  // Registra o envio antes de gravar, para o limite valer mesmo se algo falhar depois.
-  await admin.from("tickets_envios_publicos").insert({ link_id: link.id, ip_hash: ipHash });
-
   let ticketId = "";
   let protocolo = "";
   for (let tentativa = 0; tentativa < 3 && !ticketId; tentativa++) {
@@ -156,9 +153,16 @@ async function criarSolicitacao(req: Request, admin: SupabaseClient): Promise<{ 
       .select("id")
       .single();
     if (!error) ticketId = data.id;
-    else if (error.code !== "23505") throw new ErroHttp(500, "Não foi possível registrar a solicitação");
+    else if (error.code !== "23505") {
+      console.error("insert do ticket falhou", error.code, error.message);
+      throw new ErroHttp(500, "Não foi possível registrar a solicitação");
+    }
   }
   if (!ticketId) throw new ErroHttp(500, "Não foi possível registrar a solicitação");
+
+  // Conta no limite só o que foi de fato registrado: uma falha nossa não
+  // deve consumir as tentativas de quem está reportando o problema.
+  await admin.from("tickets_envios_publicos").insert({ link_id: link.id, ip_hash: ipHash });
 
   for (const a of arquivos) {
     const caminho = `${ticketId}/${crypto.randomUUID()}-${nomeSeguro(a.name)}`;
