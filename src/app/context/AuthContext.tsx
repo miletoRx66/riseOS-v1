@@ -13,16 +13,9 @@ interface Usuario {
   isAdmin: boolean;
 }
 
-interface SignupResult {
-  success: boolean;
-  requiresConfirmation: boolean;
-  message: string;
-}
-
 interface AuthContextType {
   usuario: Usuario | null;
   login: (email: string, senha: string) => Promise<{ success: boolean; message: string }>;
-  signup: (nome: string, email: string, senha: string) => Promise<SignupResult>;
   logout: () => Promise<void>;
   podeEditar: (departamento: string) => boolean;
   podeVisualizar: () => boolean;
@@ -258,6 +251,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ) {
         return { success: false, message: "Email ou senha incorretos" };
       }
+      if (error.message.toLowerCase().includes("banned") || error.code === "user_banned") {
+        return {
+          success: false,
+          message: "Sua conta está desativada. Fale com um administrador do RiseOS.",
+        };
+      }
       if (error.message.includes("Email not confirmed")) {
         return {
           success: false,
@@ -268,48 +267,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     return { success: true, message: "Login realizado com sucesso!" };
-  };
-
-  const signup = async (
-    nome: string,
-    email: string,
-    senha: string
-  ): Promise<SignupResult> => {
-    if (!nome.trim() || !email || !senha) {
-      return { success: false, requiresConfirmation: false, message: "Preencha todos os campos" };
-    }
-    if (senha.length < 8) {
-      return {
-        success: false,
-        requiresConfirmation: false,
-        message: "A senha deve ter pelo menos 8 caracteres",
-      };
-    }
-
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password: senha,
-      options: { data: { nome: nome.trim() } },
-    });
-
-    if (error) {
-      if (error.message.includes("User already registered")) {
-        return { success: false, requiresConfirmation: false, message: "Este email já possui uma conta. Faça login." };
-      }
-      if (error.message.includes("Password should be")) {
-        return { success: false, requiresConfirmation: false, message: "A senha deve ter pelo menos 8 caracteres" };
-      }
-      return { success: false, requiresConfirmation: false, message: "Erro ao criar conta. Tente novamente." };
-    }
-
-    const requiresConfirmation = !data.session;
-    return {
-      success: true,
-      requiresConfirmation,
-      message: requiresConfirmation
-        ? "Conta criada! Verifique seu email para confirmar o cadastro."
-        : "Conta criada com sucesso!",
-    };
   };
 
   const logout = async () => {
@@ -341,7 +298,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ usuario, login, signup, logout, podeEditar, podeVisualizar, isLoading, trocarUsuarioDemo }}
+      value={{ usuario, login, logout, podeEditar, podeVisualizar, isLoading, trocarUsuarioDemo }}
     >
       {children}
     </AuthContext.Provider>

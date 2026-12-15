@@ -15,6 +15,7 @@ import {
   Globe,
   Activity,
   Ticket,
+  UserCog,
   Menu,
   X,
 } from "lucide-react";
@@ -86,6 +87,7 @@ export function MainLayout() {
     { path: "/tickets",       label: "Tickets",              icon: Ticket,          sempre: true },
     { path: "/hub",           label: "Hub de Links",         icon: Globe,           sempre: true },
     { path: "/bi",            label: "BI Integrado",         icon: Activity,        sempre: false, adminOnly: true },
+    { path: "/usuarios",      label: "Usuários",             icon: UserCog,         sempre: false, adminOnly: true },
   ].filter((item) => item.sempre || (item.adminOnly && isAdmin));
 
   const isActive = (path: string) => {

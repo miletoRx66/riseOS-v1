@@ -155,10 +155,7 @@ export default function Login() {
           {/* Footer */}
           <div className="mt-8 pt-6 border-t border-rise-line-2 text-center space-y-3">
             <p className="text-rise-fg-4 text-[13px]">
-              Não tem uma conta?{" "}
-              <Link to="/criar-conta" className="text-[#14E9BC] hover:opacity-80 transition-opacity font-semibold">
-                Criar conta
-              </Link>
+              Não tem acesso? Peça um convite a um administrador.
             </p>
             <p className="text-rise-fg-4 text-[12px]">
               Rise Finance · Sistema Administrativo Operacional
