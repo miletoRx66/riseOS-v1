@@ -24,6 +24,22 @@ export default function RedefinirSenha() {
       setVerificando(false);
     };
 
+    // O cliente usa detectSessionInUrl: false (isolamento de sessão por aba),
+    // então os tokens do link de convite/recuperação são lidos aqui.
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    const accessToken = hash.get("access_token");
+    const refreshToken = hash.get("refresh_token");
+    if (hash.get("error") || hash.get("error_code")) {
+      window.history.replaceState(null, "", window.location.pathname);
+      finish(false);
+    } else if (accessToken && refreshToken) {
+      window.history.replaceState(null, "", window.location.pathname);
+      supabase.auth
+        .setSession({ access_token: accessToken, refresh_token: refreshToken })
+        .then(({ data, error }) => finish(!error && !!data.session))
+        .catch(() => finish(false));
+    }
+
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
@@ -33,7 +49,9 @@ export default function RedefinirSenha() {
       } else if (event === "INITIAL_SESSION") {
         // INITIAL_SESSION é disparado imediatamente ao se registrar com o estado atual.
         // Se já há sessão ativa, os tokens de recovery já foram processados antes do mount.
-        if (session) {
+        // Com tokens no link, espera o setSession acima: uma sessão anterior
+        // nesta aba (outro usuário) não pode ser usada para trocar a senha.
+        if (session && !(accessToken && refreshToken)) {
           finish(true);
         }
         // Sem sessão e sem PASSWORD_RECOVERY ainda → aguarda evento ou timeout
