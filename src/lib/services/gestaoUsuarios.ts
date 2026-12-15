@@ -30,8 +30,12 @@ export interface DadosAcesso {
   departamento_acesso: string | null;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const rpc = supabase.rpc as any;
+// supabase.rpc depende do `this` do cliente: chamar sempre como método.
+// (Guardar `supabase.rpc` numa variável perde o vínculo e quebra com
+// "Cannot read properties of undefined (reading 'rest')".)
+const rpc = (fn: string, args?: Record<string, unknown>) =>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (supabase as any).rpc(fn, args);
 
 export async function listarUsuarios(): Promise<UsuarioGestao[]> {
   const { data, error } = await rpc("listar_usuarios");
