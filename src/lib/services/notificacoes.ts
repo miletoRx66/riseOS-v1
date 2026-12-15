@@ -1,6 +1,6 @@
 import { supabase } from "../supabase";
 
-const db = (table: string) => supabase.from(table) as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+const db = (table: string) => (supabase.from as any)(table); // eslint-disable-line @typescript-eslint/no-explicit-any
 
 export interface NotificacaoDB {
   id: string;

@@ -1,4 +1,4 @@
-import svgPaths from "../../../imports/svg-xl2a669z0b";
+import svgPaths from "../../../assets/metricCardPaths";
 
 interface MetricCardProps {
   title: string;

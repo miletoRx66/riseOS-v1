@@ -1,7 +1,7 @@
 import { supabase } from "../supabase";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = (table: string) => supabase.from(table) as any;
+const db = (table: string) => (supabase.from as any)(table);
 
 export interface OkrDB {
   id: string;

@@ -14,7 +14,7 @@ export interface DepartamentoComStats extends DepartamentoDB {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = (table: string) => supabase.from(table) as any;
+const db = (table: string) => (supabase.from as any)(table);
 
 export async function getDepartamentos(): Promise<DepartamentoDB[]> {
   const { data, error } = await db("departamentos")

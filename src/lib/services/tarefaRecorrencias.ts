@@ -57,7 +57,7 @@ export async function getRecorrencias(filtros?: {
 
   const { data, error } = await query;
   if (error) throw error;
-  return data ?? [];
+  return (data ?? []) as TarefaRecorrenciaDB[];
 }
 
 export async function criarRecorrencia(
@@ -95,7 +95,7 @@ export async function retomarRecorrencia(id: string): Promise<TarefaRecorrenciaD
     p_recorrencia_id: id,
   });
   if (error) throw error;
-  return data;
+  return data as TarefaRecorrenciaDB;
 }
 
 export async function excluirRecorrencia(id: string): Promise<void> {

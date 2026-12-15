@@ -3,7 +3,7 @@ import { formatBRLCompact } from "../format";
 import type { TipoInteracao } from "./pipeline";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = (table: string) => supabase.from(table) as any;
+const db = (table: string) => (supabase.from as any)(table);
 
 export type CRMSegmento = "b2b_ofertas" | "b2b_infra" | "b2c";
 

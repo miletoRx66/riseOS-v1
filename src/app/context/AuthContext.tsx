@@ -35,7 +35,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const DEPARTAMENTOS = ["marketing", "ops", "comercial", "produto", "financeiro", "tecnologia", "governanca", "juridico"];
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const db = (table: string) => supabase.from(table) as any;
+const db = (table: string) => (supabase.from as any)(table);
 
 async function withRetry<T>(fn: () => Promise<T>, tentativas = 2, timeoutMs = 4000): Promise<T> {
   let ultimo: unknown;

@@ -2,6 +2,7 @@ import { useState, useEffect, FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { Lock, Eye, EyeOff, CheckCircle, AlertCircle } from "lucide-react";
 import { supabase } from "../../lib/supabase";
+import { lerHashAuth } from "../../lib/authLinks";
 
 export default function RedefinirSenha() {
   const navigate = useNavigate();
@@ -26,16 +27,13 @@ export default function RedefinirSenha() {
 
     // O cliente usa detectSessionInUrl: false (isolamento de sessão por aba),
     // então os tokens do link de convite/recuperação são lidos aqui.
-    const hash = new URLSearchParams(window.location.hash.slice(1));
-    const accessToken = hash.get("access_token");
-    const refreshToken = hash.get("refresh_token");
-    if (hash.get("error") || hash.get("error_code")) {
-      window.history.replaceState(null, "", window.location.pathname);
+    const link = lerHashAuth(window.location.hash);
+    if (link.tipo !== "vazio") window.history.replaceState(null, "", window.location.pathname);
+    if (link.tipo === "erro") {
       finish(false);
-    } else if (accessToken && refreshToken) {
-      window.history.replaceState(null, "", window.location.pathname);
+    } else if (link.tipo === "tokens") {
       supabase.auth
-        .setSession({ access_token: accessToken, refresh_token: refreshToken })
+        .setSession({ access_token: link.accessToken, refresh_token: link.refreshToken })
         .then(({ data, error }) => finish(!error && !!data.session))
         .catch(() => finish(false));
     }
@@ -51,7 +49,7 @@ export default function RedefinirSenha() {
         // Se já há sessão ativa, os tokens de recovery já foram processados antes do mount.
         // Com tokens no link, espera o setSession acima: uma sessão anterior
         // nesta aba (outro usuário) não pode ser usada para trocar a senha.
-        if (session && !(accessToken && refreshToken)) {
+        if (session && link.tipo !== "tokens") {
           finish(true);
         }
         // Sem sessão e sem PASSWORD_RECOVERY ainda → aguarda evento ou timeout

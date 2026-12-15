@@ -1,30 +1,26 @@
+import type { ComponentType } from "react";
 import { createBrowserRouter } from "react-router";
 import { ProtectedLayout } from "./components/layout/ProtectedLayout";
 import Login from "./pages/Login";
-import EsqueceuSenha from "./pages/EsqueceuSenha";
-import RedefinirSenha from "./pages/RedefinirSenha";
-import CriarConta from "./pages/CriarConta";
-import Dashboard from "./pages/Dashboard";
-import Departamentos from "./pages/Departamentos";
-import DepartamentoDetail from "./pages/DepartamentoDetail";
-import Workspace from "./pages/Workspace";
-import Tarefas from "./pages/Tarefas";
-import TarefasKanban from "./pages/TarefasKanban";
-import TarefaDetail from "./pages/TarefaDetail";
-import NovaTarefa from "./pages/NovaTarefa";
-import EditarTarefa from "./pages/EditarTarefa";
-import TarefasRecorrencias from "./pages/TarefasRecorrencias";
-import OKRs from "./pages/OKRs";
-import OKRDetail from "./pages/OKRDetail";
-import Perfil from "./pages/Perfil";
-import Messages from "./pages/Messages";
-import Documentos from "./pages/Documentos";
-import Relatorios from "./pages/Relatorios";
-import RelatorioDepartamento from "./pages/RelatorioDepartamento";
-import Hub from "./pages/Hub";
-import BI from "./pages/BI";
-import Tickets from "./pages/Tickets";
-import NotFound from "./pages/NotFound";
+
+/**
+ * Carrega cada página sob demanda (code splitting por rota).
+ * Se um deploy novo removeu o arquivo da versão antiga que a aba ainda usa,
+ * recarrega a página uma vez para buscar a versão atual.
+ */
+const pagina = (carregar: () => Promise<{ default: ComponentType }>) => async () => {
+  try {
+    const m = await carregar();
+    sessionStorage.removeItem("riseos-chunk-reload");
+    return { Component: m.default };
+  } catch (e) {
+    if (!sessionStorage.getItem("riseos-chunk-reload")) {
+      sessionStorage.setItem("riseos-chunk-reload", "1");
+      window.location.reload();
+    }
+    throw e;
+  }
+};
 
 /**
  * Router configuration for Rise Admin System
@@ -55,41 +51,41 @@ export const router = createBrowserRouter([
   },
   {
     path: "/esqueceu-senha",
-    Component: EsqueceuSenha,
+    lazy: pagina(() => import("./pages/EsqueceuSenha")),
   },
   {
     path: "/redefinir-senha",
-    Component: RedefinirSenha,
+    lazy: pagina(() => import("./pages/RedefinirSenha")),
   },
   {
     path: "/criar-conta",
-    Component: CriarConta,
+    lazy: pagina(() => import("./pages/CriarConta")),
   },
   {
     path: "/",
     Component: ProtectedLayout,
     children: [
-      { index: true, Component: Dashboard },
-      { path: "departamentos", Component: Departamentos },
-      { path: "departamentos/:id", Component: DepartamentoDetail },
-      { path: "workspace/:id", Component: Workspace },
-      { path: "tarefas", Component: Tarefas },
-      { path: "tarefas/kanban", Component: TarefasKanban },
-      { path: "tarefas/nova", Component: NovaTarefa },
-      { path: "tarefas/recorrencias", Component: TarefasRecorrencias },
-      { path: "tarefas/:id", Component: TarefaDetail },
-      { path: "tarefas/:id/editar", Component: EditarTarefa },
-      { path: "okrs", Component: OKRs },
-      { path: "okrs/:id", Component: OKRDetail },
-      { path: "perfil", Component: Perfil },
-      { path: "mensagens", Component: Messages },
-      { path: "documentos", Component: Documentos },
-      { path: "relatorios", Component: Relatorios },
-      { path: "relatorio/:id", Component: RelatorioDepartamento },
-      { path: "hub", Component: Hub },
-      { path: "bi", Component: BI },
-      { path: "tickets", Component: Tickets },
-      { path: "*", Component: NotFound },
+      { index: true, lazy: pagina(() => import("./pages/Dashboard")) },
+      { path: "departamentos", lazy: pagina(() => import("./pages/Departamentos")) },
+      { path: "departamentos/:id", lazy: pagina(() => import("./pages/DepartamentoDetail")) },
+      { path: "workspace/:id", lazy: pagina(() => import("./pages/Workspace")) },
+      { path: "tarefas", lazy: pagina(() => import("./pages/Tarefas")) },
+      { path: "tarefas/kanban", lazy: pagina(() => import("./pages/TarefasKanban")) },
+      { path: "tarefas/nova", lazy: pagina(() => import("./pages/NovaTarefa")) },
+      { path: "tarefas/recorrencias", lazy: pagina(() => import("./pages/TarefasRecorrencias")) },
+      { path: "tarefas/:id", lazy: pagina(() => import("./pages/TarefaDetail")) },
+      { path: "tarefas/:id/editar", lazy: pagina(() => import("./pages/EditarTarefa")) },
+      { path: "okrs", lazy: pagina(() => import("./pages/OKRs")) },
+      { path: "okrs/:id", lazy: pagina(() => import("./pages/OKRDetail")) },
+      { path: "perfil", lazy: pagina(() => import("./pages/Perfil")) },
+      { path: "mensagens", lazy: pagina(() => import("./pages/Messages")) },
+      { path: "documentos", lazy: pagina(() => import("./pages/Documentos")) },
+      { path: "relatorios", lazy: pagina(() => import("./pages/Relatorios")) },
+      { path: "relatorio/:id", lazy: pagina(() => import("./pages/RelatorioDepartamento")) },
+      { path: "hub", lazy: pagina(() => import("./pages/Hub")) },
+      { path: "bi", lazy: pagina(() => import("./pages/BI")) },
+      { path: "tickets", lazy: pagina(() => import("./pages/Tickets")) },
+      { path: "*", lazy: pagina(() => import("./pages/NotFound")) },
     ],
   },
 ]);
