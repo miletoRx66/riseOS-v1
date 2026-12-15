@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { LinksPublicosModal } from "../components/tickets/LinksPublicosModal";
+import { AnexosTicket } from "../components/tickets/AnexosTicket";
 import {
   getTickets, criarTicket, atualizarTicket, fecharTicket,
   type TicketDB,
@@ -9,7 +11,7 @@ import { useAuth } from "../context/AuthContext";
 import {
   Ticket, Plus, X, Filter, ChevronRight,
   AlertTriangle, Bug, Lightbulb, Wrench,
-  Clock, CheckCircle2, Loader2,
+  Clock, CheckCircle2, Loader2, Link2,
 } from "lucide-react";
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -57,6 +59,7 @@ export default function Tickets() {
   const [modalAberto, setModalAberto]   = useState(false);
   const [detalhe, setDetalhe]           = useState<TicketDB | null>(null);
   const [salvando, setSalvando]         = useState(false);
+  const [linksAberto, setLinksAberto]   = useState(false);
 
   const [form, setForm] = useState({
     titulo: "", descricao: "", tipo: "incidente" as TicketDB["tipo"],
@@ -147,13 +150,24 @@ export default function Tickets() {
               Acompanhamento de incidentes, bugs e solicitações
             </p>
           </div>
-          <button
-            onClick={() => setModalAberto(true)}
-            className="bg-[#14E9BC] text-[#000] px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors mt-1"
-          >
-            <Plus size={18} />
-            Novo Ticket
-          </button>
+          <div className="flex items-center gap-2 mt-1 flex-wrap">
+            {usuario?.isAdmin && (
+              <button
+                onClick={() => setLinksAberto(true)}
+                className="border border-rise-line text-rise-fg-2 px-4 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:border-[#14E9BC] hover:text-[#14E9BC] transition-colors"
+              >
+                <Link2 size={16} />
+                Links públicos
+              </button>
+            )}
+            <button
+              onClick={() => setModalAberto(true)}
+              className="bg-[#14E9BC] text-[#000] px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors"
+            >
+              <Plus size={18} />
+              Novo Ticket
+            </button>
+          </div>
         </div>
 
         {/* KPIs */}
@@ -248,13 +262,19 @@ export default function Tickets() {
                           </span>
                         </div>
 
+                        {ticket.origem === "publico" && (
+                          <span className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#6B8AFF]/15 text-[#6B8AFF] mb-1.5">
+                            Externo{ticket.protocolo ? ` · ${ticket.protocolo}` : ""}
+                          </span>
+                        )}
                         <h4 className="text-rise-fg text-[13px] font-semibold leading-snug mb-2 line-clamp-2">
                           {ticket.titulo}
                         </h4>
 
                         <div className="flex items-center justify-between pt-2 border-t border-rise-raised">
                           <span className="text-rise-fg-4 text-[10px]">
-                            {ticket.responsavel?.nome?.split(" ")[0] ?? "Sem responsável"}
+                            {ticket.responsavel?.nome?.split(" ")[0]
+                              ?? (ticket.origem === "publico" && ticket.solicitante_nome ? `de ${ticket.solicitante_nome.split(" ")[0]}` : "Sem responsável")}
                           </span>
                           <span className="text-rise-fg-4 text-[10px]">{fmtData(ticket.criado_em)}</span>
                         </div>
@@ -359,10 +379,14 @@ export default function Tickets() {
         </div>
       )}
 
+      {linksAberto && usuario && (
+        <LinksPublicosModal departamentos={departamentos} usuarioId={usuario.id} onFechar={() => setLinksAberto(false)} />
+      )}
+
       {/* Modal: Detalhe do Ticket */}
       {detalhe && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 w-full max-w-[560px]">
+          <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 w-full max-w-[560px] max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between mb-5">
               <div className="flex items-center gap-2">
                 {(() => { const TipoIcon = TIPO_CONFIG[detalhe.tipo]?.icon ?? AlertTriangle; return <TipoIcon size={16} style={{ color: TIPO_CONFIG[detalhe.tipo]?.color }} />; })()}
@@ -378,10 +402,27 @@ export default function Tickets() {
             <h2 className="text-rise-fg text-[18px] font-semibold mb-4">{detalhe.titulo}</h2>
 
             {detalhe.descricao && (
-              <p className="text-rise-fg-2 text-[14px] leading-relaxed mb-5 bg-rise-surface rounded-xl p-4">
+              <p className="text-rise-fg-2 text-[14px] leading-relaxed mb-5 bg-rise-surface rounded-xl p-4 whitespace-pre-wrap">
                 {detalhe.descricao}
               </p>
             )}
+
+            {detalhe.origem === "publico" && (
+              <div className="bg-[#6B8AFF]/10 border border-[#6B8AFF]/25 rounded-xl p-3 mb-5 text-[13px]">
+                <p className="text-[#6B8AFF] text-[11px] font-semibold mb-1">
+                  Solicitação externa{detalhe.protocolo ? ` · protocolo ${detalhe.protocolo}` : ""}
+                </p>
+                <p className="text-rise-fg font-semibold">{detalhe.solicitante_nome ?? "—"}</p>
+                {detalhe.solicitante_email && (
+                  <a href={`mailto:${detalhe.solicitante_email}?subject=${encodeURIComponent(`[${detalhe.protocolo ?? "RiseOS"}] ${detalhe.titulo}`)}`}
+                    className="text-[#14E9BC] hover:underline">
+                    {detalhe.solicitante_email}
+                  </a>
+                )}
+              </div>
+            )}
+
+            <AnexosTicket ticketId={detalhe.id} />
 
             <div className="grid grid-cols-2 gap-3 mb-5 text-[13px]">
               {[

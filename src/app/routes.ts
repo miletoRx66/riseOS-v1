@@ -62,6 +62,11 @@ export const router = createBrowserRouter([
     lazy: pagina(() => import("./pages/CriarConta")),
   },
   {
+    // Formulário público de solicitações (sem login)
+    path: "/solicitacao/:codigo",
+    lazy: pagina(() => import("./pages/SolicitacaoPublica")),
+  },
+  {
     path: "/",
     Component: ProtectedLayout,
     children: [

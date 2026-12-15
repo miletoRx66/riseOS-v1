@@ -17,6 +17,11 @@ export interface TicketDB {
   resolvido_em: string | null;
   criado_em: string;
   atualizado_em: string;
+  // Solicitações externas (link público, migration 013)
+  origem?: "interno" | "publico";
+  solicitante_nome?: string | null;
+  solicitante_email?: string | null;
+  protocolo?: string | null;
   responsavel?: { id: string; nome: string; avatar_url: string | null } | null;
   reportador?: { id: string; nome: string; avatar_url: string | null } | null;
 }
