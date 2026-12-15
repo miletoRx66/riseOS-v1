@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBRL, formatBRLCompact } from "./format";
+import { formatBRL, formatBRLCompact, paraData } from "./format";
 
 // Intl usa espaço não separável entre "R$" e o valor
 const norm = (s: string) => s.replace(/ /g, " ");
@@ -19,5 +19,16 @@ describe("formatBRLCompact", () => {
 
   it("mostra valores pequenos sem abreviar", () => {
     expect(norm(formatBRLCompact(950))).toBe("R$ 950");
+  });
+});
+
+describe("paraData", () => {
+  it("lê datas sem horário no fuso local, sem voltar um dia", () => {
+    const d = paraData("2026-12-15");
+    expect([d.getFullYear(), d.getMonth(), d.getDate()]).toEqual([2026, 11, 15]);
+  });
+
+  it("mantém timestamps completos", () => {
+    expect(paraData("2026-12-15T10:00:00Z").toISOString()).toBe("2026-12-15T10:00:00.000Z");
   });
 });

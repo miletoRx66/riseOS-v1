@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, ChangeEvent, DragEvent } from "react";
+import { paraData } from "../../lib/format";
+import { estaAtrasada, hojeISO } from "../../lib/indicadoresTarefas";
 import { Link } from "react-router";
 import { getTarefas, criarTarefa, atualizarTarefa, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
@@ -53,7 +55,7 @@ export default function Tarefas() {
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] = useState<string | null>(null);
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = hojeISO();
 
   const filteredTasks = tarefas.filter((task) => {
     if (activeTab === "minhas" && usuario) {
@@ -63,7 +65,9 @@ export default function Tarefas() {
     }
     if (selectedDept !== "todos" && task.departamento_id !== selectedDept) return false;
     if (selectedStatus === "atrasadas") {
-      if (!task.prazo || task.prazo >= today || task.status === "concluido") return false;
+      if (!estaAtrasada(task, today)) return false;
+    } else if (selectedStatus === "sem-responsavel") {
+      if (task.responsavel_id || task.status === "concluido") return false;
     } else if (selectedStatus !== "todos" && task.status !== selectedStatus) return false;
     if (selectedPrioridade !== "todos" && task.prioridade !== selectedPrioridade) return false;
     if (selectedTipo !== "todos" && task.tipo !== selectedTipo) return false;
@@ -82,7 +86,7 @@ export default function Tarefas() {
     planejamento: tarefas.filter((t) => t.status === "planejamento").length,
     "em-andamento": tarefas.filter((t) => t.status === "em-andamento").length,
     concluido: tarefas.filter((t) => t.status === "concluido").length,
-    atrasadas: tarefas.filter((t) => t.prazo && t.prazo < today && t.status !== "concluido").length,
+    atrasadas: tarefas.filter((t) => estaAtrasada(t, today)).length,
   };
 
   const toggleStatus = (status: string) =>
@@ -516,6 +520,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
               <option value="em-andamento">Em Andamento</option>
               <option value="concluido">Concluído</option>
               <option value="atrasadas">Atrasadas</option>
+              <option value="sem-responsavel">Sem responsável</option>
             </select>
 
             <select
@@ -862,7 +867,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                               {task.responsavel}
                             </td>
                             <td className="px-4 py-3 font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px]">
-                              {new Date(task.prazo).toLocaleDateString("pt-BR")}
+                              {paraData(task.prazo).toLocaleDateString("pt-BR")}
                             </td>
                           </tr>
                         ))}

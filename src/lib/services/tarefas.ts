@@ -16,6 +16,7 @@ export interface TarefaDB {
   visibilidade: string;
   deletado: boolean;
   recorrencia_id: string | null;
+  concluido_em?: string | null;
   criado_em: string;
   atualizado_em: string;
   // joins

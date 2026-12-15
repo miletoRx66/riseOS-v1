@@ -92,3 +92,21 @@ export async function atualizarProgresso(
 
   if (error) throw error;
 }
+
+/** Ponto da série histórica de um key result (gravado pelo banco a cada atualização). */
+export interface KrSnapshotDB {
+  id: string;
+  kr_id: string;
+  valor: number;
+  criado_em: string;
+}
+
+export async function getKrSnapshots(krIds: string[]): Promise<KrSnapshotDB[]> {
+  if (krIds.length === 0) return [];
+  const { data, error } = await db("kr_snapshots")
+    .select("id, kr_id, valor, criado_em")
+    .in("kr_id", krIds)
+    .order("criado_em", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as KrSnapshotDB[];
+}

@@ -6,7 +6,7 @@ import {
   uploadDocumento,
   criarDocumentoLink,
   deletarDocumento,
-  getDocumentoUrl,
+  abrirDocumento,
   formatarTamanho,
   type DocumentoDB,
 } from "../../lib/services/documentos";
@@ -148,14 +148,7 @@ export default function Documentos() {
 
   async function handleDownload(doc: DocumentoDB) {
     try {
-      if (doc.gitbook_url) {
-        window.open(doc.gitbook_url, "_blank");
-        return;
-      }
-      if (doc.storage_path) {
-        const url = await getDocumentoUrl(doc.storage_path);
-        window.open(url, "_blank");
-      }
+      await abrirDocumento(doc);
     } catch (err) {
       console.error("Erro ao abrir documento:", err);
     }

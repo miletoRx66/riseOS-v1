@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import { paraData } from "../../lib/format";
+import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { Link } from "react-router";
 import { getTarefas, atualizarTarefa, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
@@ -18,12 +20,11 @@ const PRIORIDADE_COLOR: Record<string, string> = {
 };
 
 function formatarData(data: string) {
-  return new Date(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+  return paraData(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 
 function isAtrasada(tarefa: TarefaDB): boolean {
-  if (!tarefa.prazo || tarefa.status === "concluido") return false;
-  return new Date(tarefa.prazo) < new Date();
+  return estaAtrasada(tarefa);
 }
 
 export default function TarefasKanban() {

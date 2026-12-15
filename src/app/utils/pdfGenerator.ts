@@ -1,6 +1,6 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
-import { kpisDepartamento } from "../data/mockData";
+import { calcularIndicadores } from "../../lib/indicadoresTarefas";
 import type { DepartamentoComStats } from "../../lib/services/departamentos";
 import type { TarefaDB } from "../../lib/services/tarefas";
 import type { OkrDB } from "../../lib/services/okrs";
@@ -230,7 +230,7 @@ export const exportarRelatorioDepartamento = (
 
   doc.setFontSize(12);
   doc.setTextColor(189, 189, 189);
-  doc.text("Período: Último mês", 40, yPosition + 5);
+  doc.text(`Posição em ${new Date().toLocaleDateString("pt-BR")} · todas as tarefas do departamento`, 40, yPosition + 5);
   yPosition += 20;
 
   // Seção 1: Métricas Principais
@@ -262,21 +262,26 @@ export const exportarRelatorioDepartamento = (
 
   yPosition = (doc as any).lastAutoTable.finalY + 15;
 
-  // Seção 2: KPIs (mock — sem tabela no DB)
-  const kpis = kpisDepartamento[dept.id as keyof typeof kpisDepartamento];
-  if (kpis) {
+  // Seção 2: Indicadores de execução (calculados das tarefas reais)
+  {
+    const ind = calcularIndicadores(deptTasks);
     doc.setFontSize(14);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(20, 233, 188);
-    doc.text("KPIs Específicos do Departamento", 20, yPosition);
+    doc.text("Indicadores de Execução", 20, yPosition);
     yPosition += 10;
-
-    const kpiData = Object.entries(kpis).map(([key, value]) => [key, String(value)]);
 
     autoTable(doc, {
       startY: yPosition,
       head: [["Indicador", "Valor Atual"]],
-      body: kpiData,
+      body: [
+        ["Tarefas abertas", `${ind.abertas}`],
+        ["Em andamento", `${ind.emAndamento}`],
+        ["Atrasadas", `${ind.atrasadas}`],
+        ["Abertas em dia", `${ind.emDia}%`],
+        ["Abertas sem responsável", `${ind.semResponsavel}`],
+        ["Concluídas (total)", `${ind.concluidas}`],
+      ],
       theme: "grid",
       styles: { fillColor: [26, 26, 26], textColor: [238, 238, 238], fontSize: 10, cellPadding: 5 },
       headStyles: { fillColor: [corRGB[0], corRGB[1], corRGB[2]], textColor: [0, 0, 0], fontStyle: "bold" },

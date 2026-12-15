@@ -5,6 +5,8 @@ import { getTarefas, type TarefaDB } from "../../lib/services/tarefas";
 import { getOkrs, type OkrDB } from "../../lib/services/okrs";
 import { ArrowLeft, TrendingUp, Users, FileText, CheckCircle2, Clock, Target, Download } from "lucide-react";
 import { exportarRelatorioDepartamento } from "../utils/pdfGenerator";
+import { concluidasPorMes } from "../../lib/indicadoresTarefas";
+import { paraData } from "../../lib/format";
 
 export default function RelatorioDepartamento() {
   const { id } = useParams<{ id: string }>();
@@ -73,15 +75,9 @@ export default function RelatorioDepartamento() {
   // Principal OKR para exibição (primeiro da lista)
   const principalOkr = okrs[0] ?? null;
 
-  // Dados de tendência mensal (mock fixo — sem tabela de histórico)
-  const monthlyTrend = [
-    { mes: "Set", valor: 45 },
-    { mes: "Out", valor: 52 },
-    { mes: "Nov", valor: 48 },
-    { mes: "Dez", valor: 61 },
-    { mes: "Jan", valor: 58 },
-    { mes: "Fev", atual: true, valor: parseInt(completionRate) },
-  ];
+  // Tarefas concluídas por mês (dados reais, campo concluido_em)
+  const monthlyTrend = concluidasPorMes(tarefas, 6);
+  const maxTrend = Math.max(1, ...monthlyTrend.map((p) => p.valor));
 
   return (
     <div className="min-h-screen bg-rise-bg p-8">
@@ -355,16 +351,17 @@ export default function RelatorioDepartamento() {
         {/* Tendência Mensal */}
         <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-8">
           <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[18px] mb-6">
-            Tendência de Conclusão (6 meses)
+            Tarefas concluídas por mês (6 meses)
           </h2>
           <div className="flex items-end gap-4 h-[200px]">
-            {monthlyTrend.map((item, index) => (
-              <div key={index} className="flex-1 flex flex-col items-center">
+            {monthlyTrend.map((item) => (
+              <div key={item.chave} className="flex-1 flex flex-col items-center h-full">
                 <div className="flex-1 flex items-end w-full">
                   <div
                     className="w-full rounded-t transition-all hover:opacity-80"
                     style={{
-                      height: `${item.valor}%`,
+                      height: `${(item.valor / maxTrend) * 100}%`,
+                      minHeight: item.valor > 0 ? 4 : 0,
                       backgroundColor: item.atual ? dept.cor : `${dept.cor}40`,
                     }}
                   />
@@ -373,7 +370,7 @@ export default function RelatorioDepartamento() {
                   {item.mes}
                 </p>
                 <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[11px]">
-                  {item.valor}%
+                  {item.valor}
                 </p>
               </div>
             ))}
@@ -411,7 +408,7 @@ export default function RelatorioDepartamento() {
                       </h3>
                       <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px] mt-1">
                         {tarefa.responsavel?.nome ?? "—"} • Prazo:{" "}
-                        {tarefa.prazo ? new Date(tarefa.prazo).toLocaleDateString("pt-BR") : "—"}
+                        {tarefa.prazo ? paraData(tarefa.prazo).toLocaleDateString("pt-BR") : "—"}
                       </p>
                     </div>
                   </div>

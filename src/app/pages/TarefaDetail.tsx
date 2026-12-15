@@ -6,6 +6,9 @@ import { criarComentario, type ComentarioDB } from "../../lib/services/comentari
 import { toggleSubtarefa, deletarTarefa, criarSubtarefas, excluirSubtarefa } from "../../lib/services/tarefas";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import { HistoricoTarefa } from "../components/tarefas/HistoricoTarefa";
+import { diasDeAtraso } from "../../lib/indicadoresTarefas";
+import { paraData } from "../../lib/format";
 import {
   ArrowLeft,
   Calendar,
@@ -94,6 +97,7 @@ export default function TarefaDetail() {
   const [novaSubtarefa, setNovaSubtarefa] = useState("");
   const [adicionandoSubtarefa, setAdicionandoSubtarefa] = useState(false);
   const [excluindoSubtarefa, setExcluindoSubtarefa] = useState<string | null>(null);
+  const [versaoHistorico, setVersaoHistorico] = useState(0);
 
   const [novoComentario, setNovoComentario] = useState("");
   const [enviandoComentario, setEnviandoComentario] = useState(false);
@@ -186,7 +190,7 @@ export default function TarefaDetail() {
   };
 
   const formatarData = (data: string) => {
-    return new Date(data).toLocaleDateString("pt-BR", {
+    return paraData(data).toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "short",
       year: "numeric",
@@ -262,6 +266,7 @@ export default function TarefaDetail() {
       console.error("Erro ao atualizar subtarefa:", err);
     } finally {
       setTogglingSubtarefa(null);
+      setVersaoHistorico((v) => v + 1);
     }
   };
 
@@ -710,7 +715,9 @@ export default function TarefaDetail() {
                     Responsável
                   </div>
                   <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
-                    {tarefa.responsavel?.nome ?? "—"}
+                    {tarefa.responsavel?.nome ?? (
+                      <span className="text-[#f59e0b]">Sem responsável</span>
+                    )}
                   </p>
                 </div>
                 <div>
@@ -720,6 +727,11 @@ export default function TarefaDetail() {
                   </div>
                   <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
                     {tarefa.prazo ? formatarData(tarefa.prazo) : "—"}
+                    {diasDeAtraso(tarefa) > 0 && (
+                      <span className="ml-2 text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ec5d5e]/15 text-[#ec5d5e]">
+                        Atrasada há {diasDeAtraso(tarefa)} {diasDeAtraso(tarefa) === 1 ? "dia" : "dias"}
+                      </span>
+                    )}
                   </p>
                 </div>
                 <div>
@@ -748,6 +760,8 @@ export default function TarefaDetail() {
                 )}
               </div>
             </div>
+
+            <HistoricoTarefa tarefaId={tarefa.id} versao={versaoHistorico} />
 
             {/* Progresso */}
             {tarefa.progresso !== undefined && (

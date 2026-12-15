@@ -1998,6 +1998,7 @@ export type Database = {
         Row: {
           aprovacao_id: string | null
           atualizado_em: string | null
+          concluido_em: string | null
           criado_em: string | null
           criado_por: string
           data_inicio: string | null
@@ -2021,6 +2022,7 @@ export type Database = {
         Insert: {
           aprovacao_id?: string | null
           atualizado_em?: string | null
+          concluido_em?: string | null
           criado_em?: string | null
           criado_por: string
           data_inicio?: string | null
@@ -2043,6 +2045,7 @@ export type Database = {
         Update: {
           aprovacao_id?: string | null
           atualizado_em?: string | null
+          concluido_em?: string | null
           criado_em?: string | null
           criado_por?: string
           data_inicio?: string | null

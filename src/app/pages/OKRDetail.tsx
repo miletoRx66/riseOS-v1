@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
-import { getOkrs, atualizarProgresso, deletarOkr, type OkrDB } from "../../lib/services/okrs";
+import { getOkrs, atualizarProgresso, deletarOkr, getKrSnapshots, type OkrDB, type KrSnapshotDB } from "../../lib/services/okrs";
+import { EvolucaoKR } from "../components/okrs/EvolucaoKR";
+import { paraData } from "../../lib/format";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { ArrowLeft, Target, Calendar, User, Trash2 } from "lucide-react";
 
@@ -11,6 +13,7 @@ export default function OKRDetail() {
   const [loading, setLoading] = useState(true);
   const [editingKr, setEditingKr] = useState<{ krId: string; valor: number } | null>(null);
   const [salvandoKr, setSalvandoKr] = useState(false);
+  const [snapshots, setSnapshots] = useState<KrSnapshotDB[]>([]);
 
   useEffect(() => {
     if (!id) return;
@@ -19,6 +22,10 @@ export default function OKRDetail() {
         const found = okrs.find((o) => o.id === id) ?? null;
         setOkr(found);
         if (found) setDept(depts.find((d) => d.id === found.departamento_id) ?? null);
+        // Histórico é complementar: se falhar, a página continua funcionando
+        getKrSnapshots((found?.key_results ?? []).map((kr) => kr.id))
+          .then(setSnapshots)
+          .catch(console.error);
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -37,6 +44,11 @@ export default function OKRDetail() {
         ? Math.round(krs.reduce((acc, kr) => acc + kr.progresso, 0) / krs.length)
         : okr.progresso;
       setOkr({ ...okr, key_results: krs, progresso: progressoOkr });
+      // O banco grava o snapshot; reflete o novo ponto sem recarregar
+      setSnapshots((prev) => [
+        ...prev,
+        { id: `local-${Date.now()}`, kr_id: krId, valor: editingKr.valor, criado_em: new Date().toISOString() },
+      ]);
       setEditingKr(null);
     } catch (err) {
       console.error("Erro ao atualizar progresso:", err);
@@ -70,7 +82,7 @@ export default function OKRDetail() {
 
   const formatarData = (data: string | null) => {
     if (!data) return "—";
-    return new Date(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+    return paraData(data).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
   };
 
   if (loading) {
@@ -219,6 +231,12 @@ export default function OKRDetail() {
                       {kr.valor_atual.toLocaleString("pt-BR")} / {kr.valor_meta.toLocaleString("pt-BR")} {kr.unidade}
                     </p>
                   </div>
+                  <EvolucaoKR
+                    pontos={snapshots.filter((p) => p.kr_id === kr.id)}
+                    meta={kr.valor_meta}
+                    cor={statusColor}
+                    unidade={kr.unidade}
+                  />
                   {isEditingThis ? (
                     <div className="flex items-center gap-2 mt-2">
                       <input

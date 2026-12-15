@@ -102,6 +102,18 @@ export async function getDocumentoUrl(storagePath: string): Promise<string> {
   return data.signedUrl;
 }
 
+/** Abre o documento: link externo (GitBook etc.) ou arquivo do storage com URL assinada. */
+export async function abrirDocumento(doc: Pick<DocumentoDB, "gitbook_url" | "storage_path">): Promise<void> {
+  if (doc.gitbook_url) {
+    window.open(doc.gitbook_url, "_blank", "noopener");
+    return;
+  }
+  if (doc.storage_path) {
+    const url = await getDocumentoUrl(doc.storage_path);
+    window.open(url, "_blank", "noopener");
+  }
+}
+
 export function formatarTamanho(bytes: number | null): string {
   if (!bytes) return "—";
   if (bytes < 1024) return `${bytes} B`;

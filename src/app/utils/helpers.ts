@@ -1,3 +1,4 @@
+import { paraData } from "../../lib/format";
 /**
  * Format a number as Brazilian currency
  */
@@ -19,7 +20,7 @@ export function formatPercentage(value: number, decimals: number = 1): string {
  * Format a date to Brazilian format
  */
 export function formatDate(date: string | Date): string {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  const dateObj = paraData(date);
   return dateObj.toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: 'short',
@@ -31,7 +32,7 @@ export function formatDate(date: string | Date): string {
  * Format a date to short Brazilian format (DD/MM)
  */
 export function formatShortDate(date: string | Date): string {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  const dateObj = paraData(date);
   return dateObj.toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: 'short',
@@ -42,7 +43,7 @@ export function formatShortDate(date: string | Date): string {
  * Format a date to relative time (e.g., "há 2 dias")
  */
 export function formatRelativeTime(date: string | Date): string {
-  const dateObj = typeof date === 'string' ? new Date(date) : date;
+  const dateObj = paraData(date);
   const now = new Date();
   const diffMs = now.getTime() - dateObj.getTime();
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));

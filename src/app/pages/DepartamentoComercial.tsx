@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { paraData } from "../../lib/format";
 import {
   getClientes, criarCliente, atualizarCliente,
   getOperacoes, criarOperacao, atualizarOperacao,
@@ -971,7 +972,7 @@ export default function DepartamentoComercial() {
               <div className="bg-rise-surface rounded-xl p-3 mb-4 flex items-center justify-between">
                 <span className="text-rise-fg-4 text-[12px] flex items-center gap-1"><Calendar size={11} />Prazo Final</span>
                 <span className="text-rise-fg font-semibold text-[13px]">
-                  {new Date(detalheOp.prazo).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
+                  {paraData(detalheOp.prazo).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                 </span>
               </div>
             )}

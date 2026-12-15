@@ -1,5 +1,7 @@
 import { Calendar, User, AlertCircle, Repeat } from "lucide-react";
 import { Link } from "react-router";
+import { paraData } from "../../../lib/format";
+import { diasDeAtraso } from "../../../lib/indicadoresTarefas";
 
 interface TaskCardProps {
   id: string;
@@ -40,9 +42,11 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
   const departamentoLabel = departamento;
 
   const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+    if (!dateStr) return "Sem prazo";
+    return paraData(dateStr).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
   };
+  const atraso = diasDeAtraso({ status, prazo: prazo || null });
+  const semResponsavel = (!responsavel || responsavel === "—") && status !== "concluido";
 
   return (
     <Link to={`/tarefas/${id}`}>
@@ -79,11 +83,21 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
         <div className="flex items-center justify-between text-rise-fg-2 text-[13px]">
           <div className="flex items-center gap-2">
             <User size={14} />
-            <span className="font-['Inter:Regular',sans-serif]">{responsavel}</span>
+            {semResponsavel ? (
+              <span className="text-[#f59e0b]">Sem responsável</span>
+            ) : (
+              <span className="font-['Inter:Regular',sans-serif]">{responsavel}</span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
+          <div
+            className={`flex items-center gap-2 ${atraso > 0 ? "text-[#ec5d5e]" : ""}`}
+            title={atraso > 0 ? `Atrasada há ${atraso} ${atraso === 1 ? "dia" : "dias"}` : undefined}
+          >
             <Calendar size={14} />
-            <span className="font-['Inter:Regular',sans-serif]">{formatDate(prazo)}</span>
+            <span className="font-['Inter:Regular',sans-serif]">
+              {formatDate(prazo)}
+              {atraso > 0 && ` · ${atraso}d atraso`}
+            </span>
           </div>
         </div>
       </div>

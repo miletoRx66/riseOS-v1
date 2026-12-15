@@ -3,7 +3,9 @@ import { useParams, Link } from "react-router";
 import { getDepartamentosComStats, type DepartamentoComStats } from "../../lib/services/departamentos";
 import { getTarefas, type TarefaDB } from "../../lib/services/tarefas";
 import { getOkrs, type OkrDB } from "../../lib/services/okrs";
-import { documentos } from "../data/mockData";
+import { DocumentosDepartamento } from "../components/documentos/DocumentosDepartamento";
+import { paraData } from "../../lib/format";
+import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { ArrowLeft, Users, CheckSquare, FileText, Target, Calendar, User, Lock } from "lucide-react";
 import { TaskCard } from "../components/common/TaskCard";
 import { ParceirosB2B } from "../components/common/ParceirosB2B";
@@ -79,24 +81,18 @@ export default function DepartamentoDetail() {
     );
   }
 
-  // Documentos mock filtrados por departamento (sem tabela no DB)
-  const deptDocs = documentos.filter((d) => (d as any).departamento === id);
-
   // KPIs calculados a partir de dados reais
   const total = tarefas.length;
   const concluidas = tarefas.filter((t) => t.status === "concluido").length;
   const emAndamento = tarefas.filter((t) => t.status === "em-andamento").length;
-  const atrasadas = tarefas.filter((t) => {
-    if (!t.prazo || t.status === "concluido") return false;
-    return new Date(t.prazo) < new Date();
-  }).length;
+  const atrasadas = tarefas.filter((t) => estaAtrasada(t)).length;
   const taxaConclusao = total > 0 ? Math.round((concluidas / total) * 100) : 0;
   const progressoMedioOkrs = okrs.length > 0
     ? Math.round(okrs.reduce((acc, o) => acc + o.progresso, 0) / okrs.length)
     : 0;
 
   const formatarData = (data: string) => {
-    const date = new Date(data);
+    const date = paraData(data);
     return date.toLocaleDateString("pt-BR", {
       day: "2-digit",
       month: "short",
@@ -331,40 +327,7 @@ export default function DepartamentoDetail() {
             <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[20px] mb-4">
               Documentos
             </h2>
-            {deptDocs.length > 0 ? (
-              <div className="space-y-3">
-                {deptDocs.map((doc) => (
-                  <div
-                    key={doc.id}
-                    className="bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-rise-fg-4 transition-all"
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-rise-raised rounded flex items-center justify-center">
-                        <FileText size={20} className="text-[#14E9BC]" />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[15px] mb-1">
-                          {doc.titulo}
-                        </h4>
-                        <div className="flex items-center gap-3 text-rise-fg-2 text-[13px]">
-                          <span className="font-['Inter:Regular',sans-serif]">{doc.autor}</span>
-                          <span>•</span>
-                          <span className="font-['Inter:Regular',sans-serif]">{doc.tamanho}</span>
-                          <span>•</span>
-                          <span className="font-['Inter:Regular',sans-serif]">{doc.tipo}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
-                <p className="text-rise-fg-2 font-['Inter:Regular',sans-serif]">
-                  Nenhum documento encontrado
-                </p>
-              </div>
-            )}
+            <DocumentosDepartamento departamentoId={departamento.id} cor={departamento.cor} limite={5} />
           </div>
         </div>
       </div>

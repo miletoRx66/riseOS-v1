@@ -20,6 +20,13 @@ export default function NovaTarefa() {
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [usuarios, setUsuarios] = useState<UsuarioDB[]>([]);
 
+  // Por padrão, quem cria é o responsável (pode trocar no formulário)
+  useEffect(() => {
+    if (usuario?.id) {
+      setFormData((prev) => (prev.responsavel_id ? prev : { ...prev, responsavel_id: usuario.id }));
+    }
+  }, [usuario?.id]);
+
   useEffect(() => {
     getDepartamentos().then(setDepartamentos).catch(console.error);
     getUsuarios().then(setUsuarios).catch(console.error);
@@ -64,6 +71,10 @@ export default function NovaTarefa() {
 
     if (!formData.departamento) {
       newErrors.departamento = "Selecione um departamento";
+    }
+
+    if (!formData.responsavel_id) {
+      newErrors.responsavel_id = "Toda tarefa precisa de um responsável";
     }
 
     if (!repetir && !formData.prazo) {
@@ -314,18 +325,25 @@ export default function NovaTarefa() {
 
                 <div>
                   <label className="block font-['Inter:Medium',sans-serif] text-rise-fg text-[14px] mb-2">
-                    Responsável
+                    Responsável *
                   </label>
                   <select
                     value={formData.responsavel_id}
                     onChange={(e) => handleChange("responsavel_id", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+                    className={`w-full bg-rise-raised border ${
+                      errors.responsavel_id ? "border-[#ff6b6b]" : "border-rise-line"
+                    } rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none`}
                   >
-                    <option value="">Sem responsável</option>
+                    <option value="">Selecione o responsável</option>
                     {usuarios.map((u) => (
                       <option key={u.id} value={u.id}>{u.nome}</option>
                     ))}
                   </select>
+                  {errors.responsavel_id && (
+                    <p className="text-[#ff6b6b] text-[12px] font-['Inter:Regular',sans-serif] mt-1">
+                      {errors.responsavel_id}
+                    </p>
+                  )}
                 </div>
               </div>
 

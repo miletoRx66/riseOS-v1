@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { MetricCard } from "../components/common/MetricCard";
 import { getTarefas, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
@@ -29,10 +30,7 @@ export default function Dashboard() {
   const total = tarefas.length;
   const concluidas = tarefas.filter((t) => t.status === "concluido").length;
   const emAndamento = tarefas.filter((t) => t.status === "em-andamento").length;
-  const atrasadas = tarefas.filter((t) => {
-    if (!t.prazo || t.status === "concluido") return false;
-    return new Date(t.prazo) < new Date();
-  }).length;
+  const atrasadas = tarefas.filter((t) => estaAtrasada(t)).length;
   const taxaConclusao = total > 0 ? Math.round((concluidas / total) * 100) : 0;
 
   const recentTasks = tarefas.filter((t) => t.status === "em-andamento").slice(0, 4);
