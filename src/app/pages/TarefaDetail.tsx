@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { getTarefaById, type TarefaDB } from "../../lib/services/tarefas";
+import { getTarefaById, atualizarTarefa, type TarefaDB } from "../../lib/services/tarefas";
+import { getEtapas } from "../../lib/services/etapas";
+import { mudancaDeEtapa, ordenarEtapas, STATUS_BASE, type Etapa } from "../../lib/etapas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { criarComentario, type ComentarioDB } from "../../lib/services/comentarios";
 import { toggleSubtarefa, deletarTarefa, criarSubtarefas, excluirSubtarefa, atualizarSubtarefa } from "../../lib/services/tarefas";
@@ -104,6 +106,8 @@ export default function TarefaDetail() {
   const [usuarios, setUsuarios] = useState<UsuarioDB[]>([]);
   const [novaSubResp, setNovaSubResp] = useState("");
   const [novaSubPrazo, setNovaSubPrazo] = useState("");
+  const [etapas, setEtapas] = useState<Etapa[]>([]);
+  const [salvandoEtapa, setSalvandoEtapa] = useState(false);
 
   const alvosMencao = useMemo<AlvoMencao[]>(
     () => [
@@ -137,10 +141,27 @@ export default function TarefaDetail() {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const rawSubtarefas = (t as any)?.subtarefas ?? [];
         setSubtarefas(rawSubtarefas);
+        if (t?.departamento_id) getEtapas(t.departamento_id).then(setEtapas).catch(() => setEtapas([]));
       })
       .catch(console.error)
       .finally(() => setLoading(false));
   }, [id]);
+
+  const handleMudarEtapa = async (etapaId: string) => {
+    if (!tarefa) return;
+    const etapa = etapas.find((e) => e.id === etapaId) ?? null;
+    setSalvandoEtapa(true);
+    try {
+      await atualizarTarefa(tarefa.id, mudancaDeEtapa(etapa, tarefa.status) as never);
+      const atualizada = await getTarefaById(tarefa.id);
+      if (atualizada) setTarefa((t) => (t ? { ...t, status: atualizada.status, etapa_id: atualizada.etapa_id, etapa: atualizada.etapa } : t));
+      setVersaoHistorico((v) => v + 1);
+    } catch (err) {
+      toast(`Não foi possível mudar a etapa: ${err instanceof Error ? err.message : (err as { message?: string })?.message ?? "erro desconhecido"}`, "error");
+    } finally {
+      setSalvandoEtapa(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -404,6 +425,29 @@ export default function TarefaDetail() {
                 >
                   {getStatusLabel(tarefa.status)}
                 </span>
+                {etapas.length > 0 && (
+                  <select
+                    value={tarefa.etapa_id ?? ""}
+                    onChange={(e) => handleMudarEtapa(e.target.value)}
+                    disabled={salvandoEtapa}
+                    title="Etapa do departamento"
+                    className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif] border border-rise-line bg-rise-raised focus:outline-none focus:border-[#14E9BC] disabled:opacity-50"
+                    style={{ color: tarefa.etapa?.cor ?? undefined }}
+                  >
+                    <option value="">Etapa: nenhuma</option>
+                    {STATUS_BASE.map((b) => {
+                      const doGrupo = ordenarEtapas(etapas).filter((e) => e.status_base === b.valor);
+                      if (!doGrupo.length) return null;
+                      return (
+                        <optgroup key={b.valor} label={b.rotulo}>
+                          {doGrupo.map((e) => (
+                            <option key={e.id} value={e.id}>{e.label}</option>
+                          ))}
+                        </optgroup>
+                      );
+                    })}
+                  </select>
+                )}
                 <span
                   className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif]"
                   style={{

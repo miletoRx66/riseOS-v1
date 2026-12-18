@@ -19,7 +19,9 @@ export interface TarefaDB {
   concluido_em?: string | null;
   criado_em: string;
   atualizado_em: string;
+  etapa_id?: string | null;
   // joins
+  etapa?: { id: string; label: string; cor: string } | null;
   responsavel?: { id: string; nome: string; avatar_url: string | null } | null;
   criador?: { id: string; nome: string } | null;
 }
@@ -49,7 +51,8 @@ export async function getTarefas(filtros?: {
     .select(`
       *,
       responsavel:profiles!tarefas_responsavel_id_fkey(id, nome, avatar_url),
-      criador:profiles!tarefas_criado_por_fkey(id, nome)
+      criador:profiles!tarefas_criado_por_fkey(id, nome),
+      etapa:status_config!tarefas_etapa_id_fkey(id, label, cor)
     `)
     .eq("deletado", false)
     .order("criado_em", { ascending: false });
@@ -60,7 +63,8 @@ export async function getTarefas(filtros?: {
 
   const { data, error } = await query;
   if (error) throw error;
-  return data ?? [];
+  // A coluna etapa_id ainda não está nos tipos gerados do banco
+  return (data ?? []) as unknown as TarefaDB[];
 }
 
 export async function getTarefaById(id: string): Promise<TarefaDB | null> {
@@ -70,6 +74,7 @@ export async function getTarefaById(id: string): Promise<TarefaDB | null> {
       *,
       responsavel:profiles!tarefas_responsavel_id_fkey(id, nome, avatar_url),
       criador:profiles!tarefas_criado_por_fkey(id, nome),
+      etapa:status_config!tarefas_etapa_id_fkey(id, label, cor),
       subtarefas(*, responsavel:profiles(id, nome)),
       comentarios(*, autor:profiles(id, nome, avatar_url)),
       tarefa_links(*)
@@ -79,7 +84,7 @@ export async function getTarefaById(id: string): Promise<TarefaDB | null> {
     .single();
 
   if (error) return null;
-  return data;
+  return data as unknown as TarefaDB;
 }
 
 export async function criarTarefa(input: NovaTarefaInput): Promise<TarefaDB> {

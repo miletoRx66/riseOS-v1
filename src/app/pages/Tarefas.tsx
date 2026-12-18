@@ -6,7 +6,8 @@ import { getTarefas, criarTarefa, atualizarTarefa, type TarefaDB } from "../../l
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { TaskCard } from "../components/common/TaskCard";
 import { CalendarioTarefas } from "../components/tarefas/CalendarioTarefas";
-import { Plus, Filter, LayoutGrid, List, Upload, X, CheckCircle, AlertCircle, FileSpreadsheet, Search, User, Repeat, CalendarDays, Columns3 } from "lucide-react";
+import { Plus, Filter, LayoutGrid, List, Upload, X, CheckCircle, AlertCircle, FileSpreadsheet, Search, User, Repeat, CalendarDays, Columns3, Workflow } from "lucide-react";
+import { GerenciarEtapas } from "../components/tarefas/GerenciarEtapas";
 import Papa from "papaparse";
 import { useAuth } from "../context/AuthContext";
 
@@ -31,12 +32,19 @@ export default function Tarefas() {
   const [tarefas, setTarefas] = useState<TarefaDB[]>([]);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
 
-  useEffect(() => {
+  const recarregarTarefas = () => {
     if (!usuario) return;
     const filtro = usuario.isAdmin ? {} : { departamento_id: usuario.departamento };
     getTarefas(filtro).then(setTarefas).catch(console.error);
+  };
+  useEffect(() => {
+    if (!usuario) return;
+    recarregarTarefas();
     getDepartamentos().then(setDepartamentos).catch(console.error);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [usuario?.id, usuario?.isAdmin, usuario?.departamento]);
+  const [etapasAberto, setEtapasAberto] = useState(false);
+  const podeVerEtapas = !!usuario && (usuario.isAdmin || usuario.permissoes.some((p) => p.startsWith("editar-")));
   const [activeTab, setActiveTab] = useState<"todas" | "minhas">("todas");
   const [visao, setVisao] = useState<"quadro" | "calendario">(() => {
     try { return localStorage.getItem("riseos.tarefas.visao") === "calendario" ? "calendario" : "quadro"; } catch { return "quadro"; }
@@ -429,7 +437,25 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             </button>
           ))}
         </div>
+        {podeVerEtapas && (
+          <button
+            onClick={() => setEtapasAberto(true)}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-rise-line bg-rise-surface text-rise-fg-2 hover:text-rise-fg text-[14px] w-fit"
+            title="Etapas próprias de cada departamento"
+          >
+            <Workflow size={16} />
+            Etapas
+          </button>
+        )}
         </div>
+        {etapasAberto && (
+          <GerenciarEtapas
+            departamentos={departamentos}
+            departamentoInicial={selectedDept !== "todos" ? selectedDept : usuario?.departamento || undefined}
+            onFechar={() => setEtapasAberto(false)}
+            onMudou={recarregarTarefas}
+          />
+        )}
 
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
@@ -664,6 +690,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                             prazo={task.prazo ?? ""}
                             descricao={task.descricao ?? undefined}
                             recorrente={!!task.recorrencia_id}
+                            etapa={task.etapa}
                           />
                         </div>
                       );

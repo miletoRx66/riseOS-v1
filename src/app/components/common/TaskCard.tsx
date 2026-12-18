@@ -13,6 +13,7 @@ interface TaskCardProps {
   prazo: string;
   descricao?: string;
   recorrente?: boolean;
+  etapa?: { label: string; cor: string } | null;
 }
 
 const statusColors = {
@@ -35,7 +36,7 @@ const statusLabels = {
   "pausado": "Pausado",
 };
 
-export function TaskCard({ id, titulo, departamento, status, prioridade, responsavel, prazo, descricao, recorrente }: TaskCardProps) {
+export function TaskCard({ id, titulo, departamento, status, prioridade, responsavel, prazo, descricao, recorrente, etapa }: TaskCardProps) {
   const statusColor = statusColors[status as keyof typeof statusColors] || "#6B8AFF";
   const prioridadeColor = prioridadeColors[prioridade as keyof typeof prioridadeColors] || "#6B8AFF";
   const statusLabel = statusLabels[status as keyof typeof statusLabels] || status;
@@ -64,6 +65,15 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
               >
                 {statusLabel}
               </span>
+              {etapa && (
+                <span
+                  className="px-2 py-1 rounded text-[12px] font-['Inter:Medium',sans-serif]"
+                  style={{ backgroundColor: `${etapa.cor}20`, color: etapa.cor }}
+                  title="Etapa do departamento"
+                >
+                  {etapa.label}
+                </span>
+              )}
               <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-['Inter:Regular',sans-serif]">
                 {departamentoLabel}
               </span>

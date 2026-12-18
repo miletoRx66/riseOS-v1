@@ -310,6 +310,7 @@ export default function DepartamentoDetail() {
                     prazo={task.prazo ?? ""}
                     descricao={task.descricao ?? undefined}
                     recorrente={!!task.recorrencia_id}
+                    etapa={task.etapa}
                   />
                 ))}
               </div>
