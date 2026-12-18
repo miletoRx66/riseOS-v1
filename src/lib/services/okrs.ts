@@ -93,20 +93,89 @@ export async function atualizarProgresso(
   if (error) throw error;
 }
 
-/** Ponto da série histórica de um key result (gravado pelo banco a cada atualização). */
+/** Ponto da série histórica de um key result (gravado pelo banco a cada atualização ou check-in). */
+export type Confianca = "alta" | "media" | "baixa";
+
 export interface KrSnapshotDB {
   id: string;
   kr_id: string;
   valor: number;
   criado_em: string;
+  confianca?: Confianca | null;
+  comentario?: string | null;
+  autor?: { id: string; nome: string } | null;
 }
 
 export async function getKrSnapshots(krIds: string[]): Promise<KrSnapshotDB[]> {
   if (krIds.length === 0) return [];
   const { data, error } = await db("kr_snapshots")
-    .select("id, kr_id, valor, criado_em")
+    .select("id, kr_id, valor, criado_em, confianca, comentario, autor:profiles(id, nome)")
     .in("kr_id", krIds)
     .order("criado_em", { ascending: true });
   if (error) throw error;
   return (data ?? []) as KrSnapshotDB[];
+}
+
+/** Check-in: grava valor, confiança e comentário numa chamada só (o banco valida a permissão). */
+export async function fazerCheckin(input: {
+  kr_id: string;
+  valor: number;
+  confianca: Confianca;
+  comentario?: string;
+}): Promise<void> {
+  const { error } = await supabase.rpc("checkin_kr" as never, {
+    p_kr: input.kr_id,
+    p_valor: input.valor,
+    p_confianca: input.confianca,
+    p_comentario: input.comentario ?? null,
+  } as never);
+  if (error) throw error;
+}
+
+export async function podeFazerCheckin(usuarioId: string, okrId: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc("pode_fazer_checkin" as never, {
+    p_usuario: usuarioId,
+    p_okr: okrId,
+  } as never);
+  if (error) return false;
+  return data === true;
+}
+
+export interface OkrComentarioDB {
+  id: string;
+  okr_id: string;
+  autor_id: string;
+  conteudo: string;
+  criado_em: string;
+  editado_em: string | null;
+  autor?: { id: string; nome: string; avatar_url: string | null } | null;
+}
+
+export async function getOkrComentarios(okrId: string): Promise<OkrComentarioDB[]> {
+  const { data, error } = await db("okr_comentarios")
+    .select("id, okr_id, autor_id, conteudo, criado_em, editado_em, autor:profiles(id, nome, avatar_url)")
+    .eq("okr_id", okrId)
+    .eq("deletado", false)
+    .order("criado_em", { ascending: true });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function criarOkrComentario(input: {
+  okr_id: string;
+  conteudo: string;
+  mencoes: string[];
+  departamentos_mencionados: string[];
+}): Promise<OkrComentarioDB> {
+  const { data, error } = await db("okr_comentarios")
+    .insert(input)
+    .select("id, okr_id, autor_id, conteudo, criado_em, editado_em, autor:profiles(id, nome, avatar_url)")
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function excluirOkrComentario(id: string): Promise<void> {
+  const { error } = await db("okr_comentarios").update({ deletado: true }).eq("id", id);
+  if (error) throw error;
 }
