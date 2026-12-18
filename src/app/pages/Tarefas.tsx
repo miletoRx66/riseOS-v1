@@ -5,7 +5,8 @@ import { Link } from "react-router";
 import { getTarefas, criarTarefa, atualizarTarefa, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { TaskCard } from "../components/common/TaskCard";
-import { Plus, Filter, LayoutGrid, List, Upload, X, CheckCircle, AlertCircle, FileSpreadsheet, Search, User, Repeat } from "lucide-react";
+import { CalendarioTarefas } from "../components/tarefas/CalendarioTarefas";
+import { Plus, Filter, LayoutGrid, List, Upload, X, CheckCircle, AlertCircle, FileSpreadsheet, Search, User, Repeat, CalendarDays, Columns3 } from "lucide-react";
 import Papa from "papaparse";
 import { useAuth } from "../context/AuthContext";
 
@@ -37,6 +38,13 @@ export default function Tarefas() {
     getDepartamentos().then(setDepartamentos).catch(console.error);
   }, [usuario?.id, usuario?.isAdmin, usuario?.departamento]);
   const [activeTab, setActiveTab] = useState<"todas" | "minhas">("todas");
+  const [visao, setVisao] = useState<"quadro" | "calendario">(() => {
+    try { return localStorage.getItem("riseos.tarefas.visao") === "calendario" ? "calendario" : "quadro"; } catch { return "quadro"; }
+  });
+  const trocarVisao = (v: "quadro" | "calendario") => {
+    setVisao(v);
+    try { localStorage.setItem("riseos.tarefas.visao", v); } catch { /* sem armazenamento */ }
+  };
   const [selectedDept, setSelectedDept] = useState<string>("todos");
   const [selectedStatus, setSelectedStatus] = useState<string>("todos");
   const [selectedPrioridade, setSelectedPrioridade] = useState<string>("todos");
@@ -380,7 +388,8 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center gap-1 mb-6 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
+        <div className="flex items-center justify-between gap-3 flex-wrap mb-6">
+        <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
           <button
             onClick={() => setActiveTab("todas")}
             className={`px-5 py-2 rounded-md font-['Inter:Medium',sans-serif] text-[14px] transition-colors ${
@@ -402,6 +411,24 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             <User size={16} />
             Minhas Tarefas
           </button>
+        </div>
+        <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
+          {([
+            ["quadro", "Quadro", Columns3],
+            ["calendario", "Calendário", CalendarDays],
+          ] as const).map(([v, label, Icon]) => (
+            <button
+              key={v}
+              onClick={() => trocarVisao(v)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-md text-[14px] transition-colors ${
+                visao === v ? "bg-rise-raised text-[#14E9BC]" : "text-rise-fg-2 hover:text-rise-fg"
+              }`}
+            >
+              <Icon size={16} />
+              {label}
+            </button>
+          ))}
+        </div>
         </div>
 
         {/* Stats */}
@@ -568,7 +595,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
           </div>
         </div>
 
+        {visao === "calendario" && <CalendarioTarefas tarefas={filteredTasks} />}
+
         {/* Kanban Board */}
+        {visao === "quadro" && (
         <div className="flex gap-4 overflow-x-auto pb-6 select-none">
           {KANBAN_COLUMNS.map((col) => {
             const colTasks = filteredTasks.filter((t) => t.status === col.status);
@@ -654,6 +684,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             );
           })}
         </div>
+        )}
       </div>
 
       {/* Modal de Importação */}

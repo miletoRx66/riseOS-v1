@@ -70,7 +70,7 @@ export async function getTarefaById(id: string): Promise<TarefaDB | null> {
       *,
       responsavel:profiles!tarefas_responsavel_id_fkey(id, nome, avatar_url),
       criador:profiles!tarefas_criado_por_fkey(id, nome),
-      subtarefas(*),
+      subtarefas(*, responsavel:profiles(id, nome)),
       comentarios(*, autor:profiles(id, nome, avatar_url)),
       tarefa_links(*)
     `)
@@ -137,7 +137,7 @@ export async function toggleSubtarefa(id: string, concluida: boolean): Promise<v
 
 export async function criarSubtarefas(
   tarefa_id: string,
-  subtarefas: Array<{ titulo: string; responsavel_id?: string }>,
+  subtarefas: Array<{ titulo: string; responsavel_id?: string; prazo?: string }>,
   ordemInicial = 0
 ): Promise<void> {
   if (subtarefas.length === 0) return;
@@ -145,10 +145,20 @@ export async function criarSubtarefas(
     tarefa_id,
     titulo: s.titulo,
     responsavel_id: s.responsavel_id || null,
+    prazo: s.prazo || null,
     ordem: ordemInicial + i + 1,
   }));
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { error } = await (supabase.from("subtarefas") as any).insert(rows);
+  if (error) throw error;
+}
+
+export async function atualizarSubtarefa(
+  id: string,
+  updates: { responsavel_id?: string | null; prazo?: string | null; titulo?: string },
+): Promise<void> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { error } = await (supabase.from("subtarefas") as any).update(updates).eq("id", id);
   if (error) throw error;
 }
 

@@ -1,9 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import { getTarefaById, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { criarComentario, type ComentarioDB } from "../../lib/services/comentarios";
-import { toggleSubtarefa, deletarTarefa, criarSubtarefas, excluirSubtarefa } from "../../lib/services/tarefas";
+import { toggleSubtarefa, deletarTarefa, criarSubtarefas, excluirSubtarefa, atualizarSubtarefa } from "../../lib/services/tarefas";
+import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
+import { CampoMencao, TextoComMencoes } from "../components/common/CampoMencao";
+import { extrairMencoes, type AlvoMencao } from "../../lib/mencoes";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { HistoricoTarefa } from "../components/tarefas/HistoricoTarefa";
@@ -98,6 +101,17 @@ export default function TarefaDetail() {
   const [adicionandoSubtarefa, setAdicionandoSubtarefa] = useState(false);
   const [excluindoSubtarefa, setExcluindoSubtarefa] = useState<string | null>(null);
   const [versaoHistorico, setVersaoHistorico] = useState(0);
+  const [usuarios, setUsuarios] = useState<UsuarioDB[]>([]);
+  const [novaSubResp, setNovaSubResp] = useState("");
+  const [novaSubPrazo, setNovaSubPrazo] = useState("");
+
+  const alvosMencao = useMemo<AlvoMencao[]>(
+    () => [
+      ...usuarios.map((u) => ({ tipo: "usuario" as const, id: u.id, nome: u.nome })),
+      ...departamentos.map((d) => ({ tipo: "departamento" as const, id: d.id, nome: d.nome })),
+    ],
+    [usuarios, departamentos],
+  );
 
   const [novoComentario, setNovoComentario] = useState("");
   const [enviandoComentario, setEnviandoComentario] = useState(false);
@@ -111,8 +125,10 @@ export default function TarefaDetail() {
     Promise.all([
       id ? getTarefaById(id) : Promise.resolve(null),
       getDepartamentos(),
+      getUsuarios().catch(() => [] as UsuarioDB[]),
     ])
-      .then(([t, depts]) => {
+      .then(([t, depts, users]) => {
+        setUsuarios(users);
         setTarefa(t);
         setDepartamentos(depts);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -216,6 +232,7 @@ export default function TarefaDetail() {
         tarefa_id: id,
         autor_id: usuario.id,
         conteudo: novoComentario.trim(),
+        ...extrairMencoes(novoComentario, alvosMencao),
       });
       // Garante que o join do autor está presente mesmo que o backend não retorne
       if (!novo.autor) {
@@ -241,6 +258,7 @@ export default function TarefaDetail() {
         autor_id: usuario.id,
         conteudo: texto,
         parent_id: parentId,
+        ...extrairMencoes(texto, alvosMencao),
       });
       if (!nova.autor) {
         nova.autor = { id: usuario.id, nome: usuario.nome, avatar_url: usuario.avatar };
@@ -274,15 +292,47 @@ export default function TarefaDetail() {
     if (!id || !novaSubtarefa.trim()) return;
     setAdicionandoSubtarefa(true);
     try {
-      await criarSubtarefas(id, [{ titulo: novaSubtarefa.trim() }], subtarefas.length);
+      await criarSubtarefas(
+        id,
+        [{ titulo: novaSubtarefa.trim(), responsavel_id: novaSubResp || undefined, prazo: novaSubPrazo || undefined }],
+        subtarefas.length,
+      );
       const t = await getTarefaById(id);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       setSubtarefas((t as any)?.subtarefas ?? []);
       setNovaSubtarefa("");
+      setNovaSubResp("");
+      setNovaSubPrazo("");
     } catch (err) {
       console.error("Erro ao adicionar subtarefa:", err);
+      toast("Não foi possível adicionar a subtarefa", "error");
     } finally {
       setAdicionandoSubtarefa(false);
+    }
+  };
+
+  const handleAtualizarSubtarefa = async (subId: string, updates: { responsavel_id?: string | null; prazo?: string | null }) => {
+    const anterior = subtarefas;
+    setSubtarefas((prev: any[]) =>
+      prev.map((s) =>
+        s.id === subId
+          ? {
+              ...s,
+              ...updates,
+              ...(updates.responsavel_id !== undefined
+                ? { responsavel: usuarios.find((u) => u.id === updates.responsavel_id) ?? null }
+                : {}),
+            }
+          : s,
+      ),
+    );
+    try {
+      await atualizarSubtarefa(subId, updates);
+      setVersaoHistorico((v) => v + 1);
+    } catch (err) {
+      console.error("Erro ao atualizar subtarefa:", err);
+      setSubtarefas(anterior);
+      toast("Não foi possível atualizar a subtarefa", "error");
     }
   };
 
@@ -476,7 +526,7 @@ export default function TarefaDetail() {
                   {subtarefas.map((subtarefa: any) => (
                     <div
                       key={subtarefa.id}
-                      className="w-full flex items-start gap-3 p-3 bg-rise-raised rounded-lg hover:bg-rise-subtle transition-colors"
+                      className="w-full flex flex-wrap items-center gap-3 p-3 bg-rise-raised rounded-lg hover:bg-rise-subtle transition-colors"
                     >
                       <button
                         onClick={() => handleToggleSubtarefa(subtarefa.id, subtarefa.concluida)}
@@ -496,6 +546,28 @@ export default function TarefaDetail() {
                           {subtarefa.titulo}
                         </span>
                       </button>
+                      <select
+                        value={subtarefa.responsavel_id ?? ""}
+                        onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { responsavel_id: e.target.value || null })}
+                        title="Responsável"
+                        className="bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] text-rise-fg-2 max-w-[150px] focus:border-[#14E9BC] focus:outline-none"
+                      >
+                        <option value="">Sem responsável</option>
+                        {usuarios.map((u) => (
+                          <option key={u.id} value={u.id}>{u.nome}</option>
+                        ))}
+                      </select>
+                      <input
+                        type="date"
+                        value={subtarefa.prazo ?? ""}
+                        onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { prazo: e.target.value || null })}
+                        title="Prazo"
+                        className={`bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] focus:border-[#14E9BC] focus:outline-none ${
+                          subtarefa.prazo && !subtarefa.concluida && subtarefa.prazo < new Date().toLocaleDateString("sv-SE")
+                            ? "text-[#ec5d5e]"
+                            : "text-rise-fg-2"
+                        }`}
+                      />
                       <button
                         onClick={() => handleExcluirSubtarefa(subtarefa.id)}
                         disabled={excluindoSubtarefa === subtarefa.id}
@@ -509,7 +581,7 @@ export default function TarefaDetail() {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_170px_150px_auto] gap-3">
                 <input
                   type="text"
                   value={novaSubtarefa}
@@ -522,6 +594,23 @@ export default function TarefaDetail() {
                   }}
                   placeholder="Título da subtarefa"
                   className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+                />
+                <select
+                  value={novaSubResp}
+                  onChange={(e) => setNovaSubResp(e.target.value)}
+                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-[#14E9BC] focus:outline-none"
+                >
+                  <option value="">Responsável</option>
+                  {usuarios.map((u) => (
+                    <option key={u.id} value={u.id}>{u.nome}</option>
+                  ))}
+                </select>
+                <input
+                  type="date"
+                  value={novaSubPrazo}
+                  onChange={(e) => setNovaSubPrazo(e.target.value)}
+                  title="Prazo (opcional)"
+                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-[#14E9BC] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -544,17 +633,12 @@ export default function TarefaDetail() {
 
               {/* Novo comentário */}
               <div className="mb-6">
-                <textarea
+                <CampoMencao
                   value={novoComentario}
-                  onChange={(e) => setNovoComentario(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-                      handleAdicionarComentario();
-                    }
-                  }}
-                  placeholder="Adicione um comentário... (Ctrl+Enter para enviar)"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg p-4 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none resize-none"
-                  rows={3}
+                  onChange={setNovoComentario}
+                  alvos={alvosMencao}
+                  onSubmit={handleAdicionarComentario}
+                  placeholder="Adicione um comentário... Use @ para mencionar pessoas ou departamentos (Ctrl+Enter envia)"
                   disabled={enviandoComentario}
                 />
                 {erroComentario && (
@@ -611,9 +695,11 @@ export default function TarefaDetail() {
                                   </span>
                                 )}
                               </div>
-                              <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] whitespace-pre-wrap">
-                                {comentario.conteudo}
-                              </p>
+                              <TextoComMencoes
+                                texto={comentario.conteudo}
+                                alvos={alvosMencao}
+                                className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] whitespace-pre-wrap break-words"
+                              />
                               <button
                                 onClick={() => setReplyingTo(isReplying ? null : comentario.id)}
                                 className="mt-2 flex items-center gap-1 text-rise-fg-4 hover:text-[#14E9BC] transition-colors text-[12px] font-['Inter:Medium',sans-serif]"
@@ -629,19 +715,18 @@ export default function TarefaDetail() {
                         {isReplying && (
                           <div className="ml-10 mt-2">
                             <div className="flex gap-2">
-                              <textarea
-                                value={replyTexts[comentario.id] || ""}
-                                onChange={(e) =>
-                                  setReplyTexts((prev) => ({
-                                    ...prev,
-                                    [comentario.id]: e.target.value,
-                                  }))
-                                }
-                                placeholder={`Respondendo a ${nomeAutor}...`}
-                                className="flex-1 bg-rise-raised border border-[#14E9BC]/30 rounded-lg p-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[13px] focus:border-[#14E9BC] focus:outline-none resize-none"
-                                rows={2}
-                                disabled={enviandoResposta === comentario.id}
-                              />
+                              <div className="flex-1">
+                                <CampoMencao
+                                  value={replyTexts[comentario.id] || ""}
+                                  onChange={(v) => setReplyTexts((prev) => ({ ...prev, [comentario.id]: v }))}
+                                  alvos={alvosMencao}
+                                  onSubmit={() => handleAdicionarResposta(comentario.id)}
+                                  placeholder={`Respondendo a ${nomeAutor}...`}
+                                  rows={2}
+                                  disabled={enviandoResposta === comentario.id}
+                                  className="w-full bg-rise-raised border border-[#14E9BC]/30 rounded-lg p-3 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none resize-none"
+                                />
+                              </div>
                               <button
                                 onClick={() => handleAdicionarResposta(comentario.id)}
                                 disabled={!replyTexts[comentario.id]?.trim() || enviandoResposta === comentario.id}
@@ -679,9 +764,11 @@ export default function TarefaDetail() {
                                           {formatarDataHora(resposta.criado_em)}
                                         </span>
                                       </div>
-                                      <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] whitespace-pre-wrap">
-                                        {resposta.conteudo}
-                                      </p>
+                                      <TextoComMencoes
+                                        texto={resposta.conteudo}
+                                        alvos={alvosMencao}
+                                        className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] whitespace-pre-wrap break-words"
+                                      />
                                     </div>
                                   </div>
                                 </div>

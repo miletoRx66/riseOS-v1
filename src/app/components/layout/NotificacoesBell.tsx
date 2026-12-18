@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import {
   Bell, MessageSquare, MessageCircle, Target,
-  FileText, AlertCircle, CheckCheck, X,
+  FileText, AlertCircle, CheckCheck, X, AtSign, ListChecks, Ticket,
 } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
 import {
@@ -18,6 +18,9 @@ const NOTIF_CONFIG: Record<string, { icon: typeof Bell; cor: string }> = {
   okr_atualizado: { icon: Target,        cor: "#E879F9" },
   novo_documento: { icon: FileText,      cor: "#f59e0b" },
   tarefa_atrasada:{ icon: AlertCircle,   cor: "#ec5d5e" },
+  mencao:         { icon: AtSign,        cor: "#14E9BC" },
+  subtarefa_atribuida: { icon: ListChecks, cor: "#6B8AFF" },
+  ticket_publico: { icon: Ticket,        cor: "#f59e0b" },
 };
 
 function tempoRelativo(iso: string): string {

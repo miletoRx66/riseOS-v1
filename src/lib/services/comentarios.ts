@@ -17,9 +17,11 @@ export async function criarComentario(input: {
   autor_id: string;
   conteudo: string;
   parent_id?: string;
+  mencoes?: string[];
+  departamentos_mencionados?: string[];
 }): Promise<ComentarioDB> {
-  const { data, error } = await supabase
-    .from("comentarios")
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, error } = await (supabase.from("comentarios") as any)
     .insert(input)
     .select("id, tarefa_id, autor_id, conteudo, parent_id, editado, criado_em, autor:profiles(id, nome, avatar_url)")
     .single();
