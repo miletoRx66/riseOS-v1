@@ -119,13 +119,6 @@ export default function DepartamentoDetail() {
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <Link
-            to="/departamentos"
-            className="flex items-center gap-2 text-brand hover:underline mb-4 font-medium text-[14px]"
-          >
-            <ArrowLeft size={16} />
-            Voltar para Departamentos
-          </Link>
           <div className="flex items-center gap-4">
             <div
               className="w-16 h-16 rounded-lg flex items-center justify-center text-[32px]"

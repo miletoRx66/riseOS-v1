@@ -176,9 +176,9 @@ export default function TarefaDetail() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
         <div className="max-w-[1200px] mx-auto">
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
               Tarefa não encontrada
             </p>
@@ -392,21 +392,14 @@ export default function TarefaDetail() {
   const comentariosRaiz = comentarios.filter((c) => !c.parent_id);
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <button
-            onClick={() => navigate("/tarefas")}
-            className="flex items-center gap-2 text-rise-fg-2 hover:text-brand transition-colors mb-4 font-medium text-[14px]"
-          >
-            <ArrowLeft size={20} />
-            Voltar para Tarefas
-          </button>
 
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <h1 className="font-bold text-rise-fg text-[32px] mb-2">
+              <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
                 {tarefa.titulo}
               </h1>
               <div className="flex items-center gap-3 flex-wrap">
@@ -487,7 +480,7 @@ export default function TarefaDetail() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Descrição */}
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Descrição
               </h2>
@@ -521,7 +514,7 @@ export default function TarefaDetail() {
 
             {/* Links Externos */}
             {tarefaExt.tarefa_links && tarefaExt.tarefa_links.length > 0 && (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+              <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
                 <h2 className="font-semibold text-rise-fg text-[18px] mb-4 flex items-center gap-2">
                   <ExternalLink size={20} />
                   Links ({tarefaExt.tarefa_links.length})
@@ -556,7 +549,7 @@ export default function TarefaDetail() {
             )}
 
             {/* Subtarefas */}
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="font-semibold text-rise-fg text-[18px]">
                   Subtarefas
@@ -597,7 +590,7 @@ export default function TarefaDetail() {
                         value={subtarefa.responsavel_id ?? ""}
                         onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { responsavel_id: e.target.value || null })}
                         title="Responsável"
-                        className="bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] text-rise-fg-2 max-w-[150px] focus:border-brand focus:outline-none"
+                        className="bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] text-rise-fg-2 max-w-[150px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                       >
                         <option value="">Sem responsável</option>
                         {usuarios.map((u) => (
@@ -609,7 +602,7 @@ export default function TarefaDetail() {
                         value={subtarefa.prazo ?? ""}
                         onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { prazo: e.target.value || null })}
                         title="Prazo"
-                        className={`bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] focus:border-brand focus:outline-none ${
+                        className={`bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 ${
                           subtarefa.prazo && !subtarefa.concluida && subtarefa.prazo < new Date().toLocaleDateString("sv-SE")
                             ? "text-neg"
                             : "text-rise-fg-2"
@@ -640,12 +633,12 @@ export default function TarefaDetail() {
                     }
                   }}
                   placeholder="Título da subtarefa"
-                  className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                  className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
                 <select
                   value={novaSubResp}
                   onChange={(e) => setNovaSubResp(e.target.value)}
-                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none"
+                  className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 >
                   <option value="">Responsável</option>
                   {usuarios.map((u) => (
@@ -657,7 +650,7 @@ export default function TarefaDetail() {
                   value={novaSubPrazo}
                   onChange={(e) => setNovaSubPrazo(e.target.value)}
                   title="Prazo (opcional)"
-                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none"
+                  className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
                 <button
                   type="button"
@@ -672,7 +665,7 @@ export default function TarefaDetail() {
             </div>
 
             {/* Comentários */}
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
                 <MessageSquare size={20} />
                 Comentários ({comentariosRaiz.length})
@@ -697,7 +690,7 @@ export default function TarefaDetail() {
                   <button
                     onClick={handleAdicionarComentario}
                     disabled={!novoComentario.trim() || enviandoComentario}
-                    className="bg-inverse text-on-inverse px-4 py-2 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-inverse text-on-inverse h-9 px-4 rounded-[8px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {enviandoComentario ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -771,7 +764,7 @@ export default function TarefaDetail() {
                                   placeholder={`Respondendo a ${nomeAutor}...`}
                                   rows={2}
                                   disabled={enviandoResposta === comentario.id}
-                                  className="w-full bg-rise-raised border border-brand/30 rounded-lg p-3 text-rise-fg text-[13px] focus:border-brand focus:outline-none resize-none"
+                                  className="w-full bg-rise-raised border border-brand/30 rounded-lg p-3 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 resize-none"
                                 />
                               </div>
                               <button
@@ -838,7 +831,7 @@ export default function TarefaDetail() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Detalhes */}
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Detalhes
               </h2>
@@ -899,7 +892,7 @@ export default function TarefaDetail() {
 
             {/* Progresso */}
             {tarefa.progresso !== undefined && (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+              <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
                 <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                   Progresso
                 </h2>
@@ -914,7 +907,7 @@ export default function TarefaDetail() {
                   </div>
                   <div className="w-full bg-rise-raised rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-brand h-full rounded-full transition-all duration-500"
+                      className="bg-brand h-full rounded-full transition-colors duration-500"
                       style={{ width: `${tarefa.progresso}%` }}
                     />
                   </div>
@@ -928,7 +921,7 @@ export default function TarefaDetail() {
             )}
 
             {/* Ações Rápidas */}
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Ações
               </h2>

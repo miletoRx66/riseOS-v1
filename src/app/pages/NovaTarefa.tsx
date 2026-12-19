@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, FormEvent } from "react";
-import { useNavigate, Link } from "react-router";
+import { useNavigate } from "react-router";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { criarTarefa, criarTarefaLinks, criarSubtarefas } from "../../lib/services/tarefas";
 import { criarRecorrencia } from "../../lib/services/tarefaRecorrencias";
@@ -7,7 +7,7 @@ import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { TarefaLink } from "../types";
-import { ArrowLeft, Save, X, Plus, ExternalLink, Trash2, CheckSquare } from "lucide-react";
+import { Save, X, Plus, ExternalLink, Trash2, CheckSquare } from "lucide-react";
 
 export default function NovaTarefa() {
   const navigate = useNavigate();
@@ -203,19 +203,12 @@ export default function NovaTarefa() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <Link
-            to="/tarefas"
-            className="flex items-center gap-2 text-rise-fg-2 hover:text-brand transition-colors mb-4 font-medium text-[14px]"
-          >
-            <ArrowLeft size={20} />
-            Voltar para Tarefas
-          </Link>
 
-          <h1 className="font-bold text-rise-fg text-[32px] mb-2">
+          <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
             Nova Tarefa
           </h1>
           <p className="font-normal text-rise-fg-2 text-[16px]">
@@ -225,7 +218,7 @@ export default function NovaTarefa() {
 
         {/* Form */}
         <form onSubmit={handleSubmit}>
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-8">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8">
             <div className="space-y-6">
               {/* Título */}
               <div>
@@ -239,7 +232,7 @@ export default function NovaTarefa() {
                   placeholder="Ex: Campanha de lançamento Q1"
                   className={`w-full bg-rise-raised border ${
                     errors.titulo ? "border-neg" : "border-rise-line"
-                  } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                  } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                 />
                 {errors.titulo && (
                   <p className="text-neg text-[12px] font-normal mt-1">
@@ -258,7 +251,7 @@ export default function NovaTarefa() {
                   onChange={(e) => handleChange("descricao", e.target.value)}
                   placeholder="Descreva os detalhes e objetivos da tarefa..."
                   rows={4}
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none resize-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 resize-none"
                 />
               </div>
 
@@ -273,7 +266,7 @@ export default function NovaTarefa() {
                     onChange={(e) => handleChange("departamento", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.departamento ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   >
                     <option value="">Selecione um departamento</option>
                     {departamentos.map((dept) => (
@@ -296,7 +289,7 @@ export default function NovaTarefa() {
                   <select
                     value={formData.status}
                     onChange={(e) => handleChange("status", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="planejamento">Planejamento</option>
                     <option value="em-andamento">Em Andamento</option>
@@ -315,7 +308,7 @@ export default function NovaTarefa() {
                   <select
                     value={formData.prioridade}
                     onChange={(e) => handleChange("prioridade", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="baixa">Baixa</option>
                     <option value="media">Média</option>
@@ -332,7 +325,7 @@ export default function NovaTarefa() {
                     onChange={(e) => handleChange("responsavel_id", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.responsavel_id ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   >
                     <option value="">Selecione o responsável</option>
                     {usuarios.map((u) => (
@@ -360,7 +353,7 @@ export default function NovaTarefa() {
                     min={new Date().toISOString().split("T")[0]}
                     className={`w-full bg-rise-raised border ${
                       errors.prazo ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   />
                   {errors.prazo && (
                     <p className="text-neg text-[12px] font-normal mt-1">
@@ -402,7 +395,7 @@ export default function NovaTarefa() {
                               frequencia: e.target.value as "diaria" | "semanal" | "mensal",
                             }))
                           }
-                          className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                          className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                         >
                           <option value="diaria">Diariamente</option>
                           <option value="semanal">Semanalmente</option>
@@ -420,7 +413,7 @@ export default function NovaTarefa() {
                             onChange={(e) =>
                               setRecorrencia((prev) => ({ ...prev, dia_semana: e.target.value }))
                             }
-                            className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                            className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                           >
                             <option value="0">Domingo</option>
                             <option value="1">Segunda-feira</option>
@@ -448,7 +441,7 @@ export default function NovaTarefa() {
                             }
                             className={`w-full bg-rise-raised border ${
                               errors.dia_mes ? "border-neg" : "border-rise-line"
-                            } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                            } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                           />
                           {errors.dia_mes && (
                             <p className="text-neg text-[12px] font-normal mt-1">
@@ -473,7 +466,7 @@ export default function NovaTarefa() {
                           }
                           className={`w-full bg-rise-raised border ${
                             errors.data_inicio ? "border-neg" : "border-rise-line"
-                          } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                          } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                         />
                         {errors.data_inicio && (
                           <p className="text-neg text-[12px] font-normal mt-1">
@@ -494,7 +487,7 @@ export default function NovaTarefa() {
                           }
                           className={`w-full bg-rise-raised border ${
                             errors.data_fim ? "border-neg" : "border-rise-line"
-                          } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                          } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                         />
                         {errors.data_fim && (
                           <p className="text-neg text-[12px] font-normal mt-1">
@@ -518,7 +511,7 @@ export default function NovaTarefa() {
                         onChange={(e) =>
                           setRecorrencia((prev) => ({ ...prev, antecedencia_dias: e.target.value }))
                         }
-                        className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                        className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                       />
                       <p className="text-rise-fg-3 text-[12px] font-normal mt-1">
                         Quantos dias antes da data a tarefa já deve aparecer criada. 0 = criada no próprio dia.
@@ -537,7 +530,7 @@ export default function NovaTarefa() {
                   <select
                     value={formData.tipo}
                     onChange={(e) => handleChange("tipo", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="backend">Backend</option>
                     <option value="frontend">Frontend</option>
@@ -558,7 +551,7 @@ export default function NovaTarefa() {
                   <select
                     value={formData.visibilidade}
                     onChange={(e) => handleChange("visibilidade", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="publica">Pública</option>
                     <option value="departamento">Departamento</option>
@@ -577,7 +570,7 @@ export default function NovaTarefa() {
                 {links.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {links.map((link) => (
-                      <div key={link.id} className="flex items-center gap-3 bg-rise-raised border border-rise-line rounded-lg px-4 py-2">
+                      <div key={link.id} className="flex items-center gap-3 bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2">
                         <ExternalLink size={14} className="text-brand shrink-0" />
                         <span className="text-rise-fg text-[13px] font-normal flex-1 truncate">
                           {link.titulo}
@@ -603,19 +596,19 @@ export default function NovaTarefa() {
                     value={novoLink.titulo}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, titulo: e.target.value }))}
                     placeholder="Título do link"
-                    className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                   <input
                     type="text"
                     value={novoLink.url}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, url: e.target.value }))}
                     placeholder="URL (ex: https://...)"
-                    className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                   <select
                     value={novoLink.tipo}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, tipo: e.target.value as TarefaLink["tipo"] }))}
-                    className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="figma">Figma</option>
                     <option value="drive">Drive</option>
@@ -646,7 +639,7 @@ export default function NovaTarefa() {
                 {subtarefas.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {subtarefas.map((titulo, index) => (
-                      <div key={index} className="flex items-center gap-3 bg-rise-raised border border-rise-line rounded-lg px-4 py-2">
+                      <div key={index} className="flex items-center gap-3 bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2">
                         <CheckSquare size={14} className="text-brand shrink-0" />
                         <span className="text-rise-fg text-[13px] font-normal flex-1">
                           {titulo}
@@ -675,7 +668,7 @@ export default function NovaTarefa() {
                       }
                     }}
                     placeholder="Título da subtarefa"
-                    className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                   <button
                     type="button"
@@ -699,7 +692,7 @@ export default function NovaTarefa() {
                   value={formData.tags}
                   onChange={(e) => handleChange("tags", e.target.value)}
                   placeholder="Separe as tags com vírgulas (ex: campanha, marketing, Q1)"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
                 <p className="text-rise-fg-3 text-[12px] font-normal mt-1">
                   Use vírgulas para separar múltiplas tags
@@ -713,7 +706,7 @@ export default function NovaTarefa() {
             <button
               type="submit"
               disabled={salvando}
-              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Save size={20} />
               {salvando ? "Salvando..." : repetir ? "Criar Recorrência" : "Criar Tarefa"}

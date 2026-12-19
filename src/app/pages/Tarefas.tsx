@@ -11,6 +11,8 @@ import { Plus, Filter, LayoutGrid, List, Upload, X, CheckCircle, AlertCircle, Fi
 import { GerenciarEtapas } from "../components/tarefas/GerenciarEtapas";
 import Papa from "papaparse";
 import { useAuth } from "../context/AuthContext";
+import { Pagina, CabecalhoPagina, Segmentado } from "../components/common/Pagina";
+import { botaoPrimarioCls, botaoSecundarioCls, filtroCls } from "../components/common/estilos";
 
 const KANBAN_COLUMNS = [
   { status: "planejamento", label: "Planejamento", color: "var(--rise-info)" },
@@ -352,275 +354,174 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
     }
   }
 
-  return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="font-bold text-rise-fg text-[32px] mb-2">
-              Tarefas
-            </h1>
-            <p className="font-normal text-rise-fg-2 text-[16px]">
-              Gerencie todas as tarefas dos departamentos
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              to="/tarefas/kanban"
-              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
-            >
-              <LayoutGrid size={18} />
-              Ver Kanban por Área
-            </Link>
-            <Link
-              to="/tarefas/recorrencias"
-              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
-            >
-              <Repeat size={18} />
-              Recorrências
-            </Link>
-            <button
-              onClick={handleOpenImportModal}
-              className="bg-rise-raised border border-rise-line text-rise-fg px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
-            >
-              <Upload size={18} />
-              Importar Tarefas
-            </button>
-            <Link to="/tarefas/nova">
-              <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
-                <Plus size={20} />
-                Nova Tarefa
-              </button>
-            </Link>
-          </div>
-        </div>
+  const filtrosAtivos =
+    selectedDept !== "todos" || selectedStatus !== "todos" || selectedPrioridade !== "todos" || selectedTipo !== "todos" || !!busca.trim();
 
-        {/* Tabs */}
-        <div className="flex items-center justify-between gap-3 flex-wrap mb-6">
-        <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
-          <button
-            onClick={() => setActiveTab("todas")}
-            className={`px-5 py-2 rounded-md font-medium text-[14px] transition-colors ${
-              activeTab === "todas"
-                ? "bg-inverse text-on-inverse"
-                : "text-rise-fg-2 hover:text-rise-fg"
-            }`}
-          >
-            Todas as Tarefas
-          </button>
-          <button
-            onClick={() => setActiveTab("minhas")}
-            className={`flex items-center gap-2 px-5 py-2 rounded-md font-medium text-[14px] transition-colors ${
-              activeTab === "minhas"
-                ? "bg-inverse text-on-inverse"
-                : "text-rise-fg-2 hover:text-rise-fg"
-            }`}
-          >
-            <User size={16} />
-            Minhas Tarefas
-          </button>
-        </div>
-        <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
-          {([
-            ["quadro", "Quadro", Columns3],
-            ["calendario", "Calendário", CalendarDays],
-          ] as const).map(([v, label, Icon]) => (
-            <button
-              key={v}
-              onClick={() => trocarVisao(v)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-md text-[14px] transition-colors ${
-                visao === v ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"
-              }`}
-            >
-              <Icon size={16} />
-              {label}
+  const cartoesStatus = [
+    { chave: "planejamento", rotulo: "Planejamento", valor: statusCount.planejamento, cor: "var(--rise-info)" },
+    { chave: "em-andamento", rotulo: "Em andamento", valor: statusCount["em-andamento"], cor: "var(--rise-pos)" },
+    { chave: "concluido", rotulo: "Concluídas", valor: statusCount.concluido, cor: "var(--rise-brand)" },
+    { chave: "atrasadas", rotulo: "Atrasadas", valor: statusCount.atrasadas, cor: "var(--rise-neg)" },
+  ];
+
+  return (
+    <Pagina>
+      <CabecalhoPagina
+        titulo="Tarefas"
+        descricao="Gerencie as tarefas dos departamentos"
+        acoes={
+          <>
+            <Link to="/tarefas/kanban" className={botaoSecundarioCls}>
+              <LayoutGrid size={16} /> Kanban por área
+            </Link>
+            <Link to="/tarefas/recorrencias" className={botaoSecundarioCls}>
+              <Repeat size={16} /> Recorrências
+            </Link>
+            <button type="button" onClick={handleOpenImportModal} className={botaoSecundarioCls}>
+              <Upload size={16} /> Importar
             </button>
-          ))}
-        </div>
+            <Link to="/tarefas/nova" className={botaoPrimarioCls}>
+              <Plus size={16} /> Nova tarefa
+            </Link>
+          </>
+        }
+      />
+
+      <div className="flex items-center gap-3 flex-wrap">
+        <Segmentado
+          rotulo="Quais tarefas"
+          valor={activeTab}
+          onChange={(v) => setActiveTab(v)}
+          opcoes={[
+            { valor: "todas", label: "Todas" },
+            { valor: "minhas", label: "Minhas", icone: <User size={15} /> },
+          ]}
+        />
+        <Segmentado
+          rotulo="Visualização"
+          valor={visao}
+          onChange={(v) => trocarVisao(v)}
+          opcoes={[
+            { valor: "quadro", label: "Quadro", icone: <Columns3 size={15} /> },
+            { valor: "calendario", label: "Calendário", icone: <CalendarDays size={15} /> },
+          ]}
+        />
+        <div className="flex-1" />
         {podeVerEtapas && (
           <button
+            type="button"
             onClick={() => setEtapasAberto(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-rise-line bg-rise-surface text-rise-fg-2 hover:text-rise-fg text-[14px] w-fit"
+            className="inline-flex items-center gap-2 h-9 px-3 rounded-[8px] text-rise-fg-2 hover:bg-rise-hover hover:text-rise-fg text-[13px] font-semibold"
             title="Etapas próprias de cada departamento"
           >
-            <Workflow size={16} />
-            Etapas
+            <Workflow size={16} /> Etapas
           </button>
         )}
-        </div>
-        {etapasAberto && (
-          <GerenciarEtapas
-            departamentos={departamentos}
-            departamentoInicial={selectedDept !== "todos" ? selectedDept : usuario?.departamento || undefined}
-            onFechar={() => setEtapasAberto(false)}
-            onMudou={recarregarTarefas}
+      </div>
+      {etapasAberto && (
+        <GerenciarEtapas
+          departamentos={departamentos}
+          departamentoInicial={selectedDept !== "todos" ? selectedDept : usuario?.departamento || undefined}
+          onFechar={() => setEtapasAberto(false)}
+          onMudou={recarregarTarefas}
+        />
+      )}
+
+      {/* Indicadores (clique para filtrar) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 bg-rise-surface border border-rise-line-2 rounded-[14px] overflow-hidden">
+        {cartoesStatus.map((c) => {
+          const on = selectedStatus === c.chave;
+          return (
+            <button
+              key={c.chave}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggleStatus(c.chave)}
+              className={`relative text-left px-4 py-4 sm:px-6 sm:py-5 flex flex-col gap-2 min-w-0 transition-colors shadow-[-1px_0_0_0_var(--rise-line),0_-1px_0_0_var(--rise-line)] ${
+                on ? "bg-rise-raised" : "hover:bg-rise-hover"
+              }`}
+            >
+              <span className="flex items-center gap-2 text-rise-fg-2 text-[13px] leading-4 font-medium">
+                <span className="size-2 rounded-full" style={{ backgroundColor: c.cor }} aria-hidden />
+                {c.rotulo}
+              </span>
+              <span className={`font-data num font-semibold text-[24px] leading-[28px] sm:text-[30px] sm:leading-[34px] tracking-[-0.02em] ${c.chave === "atrasadas" && c.valor > 0 ? "text-neg" : "text-rise-fg"}`}>
+                {c.valor}
+              </span>
+              {on && <span className="absolute inset-x-0 bottom-0 h-0.5" style={{ backgroundColor: c.cor }} aria-hidden />}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Filtros */}
+      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <label className="flex items-center gap-2 h-9 px-3 rounded-[8px] bg-rise-surface border border-rise-line-3 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/25 w-full sm:w-64 transition-colors">
+          <Search size={15} className="text-rise-fg-3 flex-shrink-0" aria-hidden />
+          <span className="sr-only">Buscar tarefas</span>
+          <input
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar tarefas…"
+            className="flex-1 min-w-0 bg-transparent border-0 outline-none text-rise-fg text-[13px]"
           />
+        </label>
+
+        <select aria-label="Departamento" value={selectedDept} onChange={(e) => setSelectedDept(e.target.value)} className={filtroCls}>
+          <option value="todos">Todos os departamentos</option>
+          {departamentos.map((dept) => (
+            <option key={dept.id} value={dept.id}>
+              {dept.nome}
+            </option>
+          ))}
+        </select>
+
+        <select aria-label="Status" value={selectedStatus} onChange={(e) => setSelectedStatus(e.target.value)} className={filtroCls}>
+          <option value="todos">Todos os status</option>
+          <option value="planejamento">Planejamento</option>
+          <option value="em-andamento">Em andamento</option>
+          <option value="concluido">Concluído</option>
+          <option value="atrasadas">Atrasadas</option>
+          <option value="sem-responsavel">Sem responsável</option>
+        </select>
+
+        <select aria-label="Prioridade" value={selectedPrioridade} onChange={(e) => setSelectedPrioridade(e.target.value)} className={filtroCls}>
+          <option value="todos">Todas as prioridades</option>
+          <option value="alta">Alta</option>
+          <option value="media">Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+
+        <select aria-label="Tipo" value={selectedTipo} onChange={(e) => setSelectedTipo(e.target.value)} className={filtroCls}>
+          <option value="todos">Todos os tipos</option>
+          <option value="backend">Backend</option>
+          <option value="frontend">Frontend</option>
+          <option value="infra">Infra</option>
+          <option value="design">Design</option>
+          <option value="marketing">Marketing</option>
+          <option value="comercial">Comercial</option>
+          <option value="ops">Operações</option>
+          <option value="pesquisa">Pesquisa</option>
+          <option value="outro">Outro</option>
+        </select>
+
+        {filtrosAtivos && (
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedDept("todos");
+              setSelectedStatus("todos");
+              setSelectedPrioridade("todos");
+              setSelectedTipo("todos");
+              setBusca("");
+            }}
+            className="text-brand hover:underline font-semibold text-[13px] px-1"
+          >
+            Limpar filtros
+          </button>
         )}
-
-        {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <button
-            onClick={() => toggleStatus("planejamento")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-info/60 ${selectedStatus === "planejamento" ? "border-info" : "border-rise-line"}`}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Planejamento
-              </p>
-              <span className="px-2 py-1 rounded bg-info/20 text-info text-[12px] font-semibold">
-                {statusCount.planejamento}
-              </span>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {statusCount.planejamento}
-            </p>
-          </button>
-
-          <button
-            onClick={() => toggleStatus("em-andamento")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-pos/60 ${selectedStatus === "em-andamento" ? "border-pos" : "border-rise-line"}`}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Em Andamento
-              </p>
-              <span className="px-2 py-1 rounded bg-pos/20 text-pos text-[12px] font-semibold">
-                {statusCount["em-andamento"]}
-              </span>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {statusCount["em-andamento"]}
-            </p>
-          </button>
-
-          <button
-            onClick={() => toggleStatus("concluido")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-rise-fg-3/60 ${selectedStatus === "concluido" ? "border-rise-fg-3" : "border-rise-line"}`}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Concluídas
-              </p>
-              <span className="px-2 py-1 rounded bg-rise-fg-3/20 text-rise-fg-2 text-[12px] font-semibold">
-                {statusCount.concluido}
-              </span>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {statusCount.concluido}
-            </p>
-          </button>
-
-          <button
-            onClick={() => toggleStatus("atrasadas")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-neg/60 ${selectedStatus === "atrasadas" ? "border-neg" : "border-rise-line"}`}
-          >
-            <div className="flex items-center justify-between mb-2">
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Atrasadas
-              </p>
-              <span className="px-2 py-1 rounded bg-neg/20 text-neg text-[12px] font-semibold">
-                {statusCount.atrasadas}
-              </span>
-            </div>
-            <p className="font-bold text-neg text-[28px]">
-              {statusCount.atrasadas}
-            </p>
-          </button>
-        </div>
-
-        {/* Filters */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-4 mb-6">
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <Filter size={20} className="text-rise-fg-2" />
-              <span className="font-medium text-rise-fg-2 text-[14px]">
-                Filtros:
-              </span>
-            </div>
-
-            {/* Search */}
-            <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-rise-fg-4" />
-              <input
-                type="text"
-                value={busca}
-                onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar tarefas..."
-                className="bg-rise-raised border border-rise-line rounded pl-9 pr-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none w-52"
-              />
-            </div>
-
-            <select
-              value={selectedDept}
-              onChange={(e) => setSelectedDept(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todos os Departamentos</option>
-              {departamentos.map((dept) => (
-                <option key={dept.id} value={dept.id}>
-                  {dept.nome}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todos os Status</option>
-              <option value="planejamento">Planejamento</option>
-              <option value="em-andamento">Em Andamento</option>
-              <option value="concluido">Concluído</option>
-              <option value="atrasadas">Atrasadas</option>
-              <option value="sem-responsavel">Sem responsável</option>
-            </select>
-
-            <select
-              value={selectedPrioridade}
-              onChange={(e) => setSelectedPrioridade(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todas as Prioridades</option>
-              <option value="alta">Alta</option>
-              <option value="media">Média</option>
-              <option value="baixa">Baixa</option>
-            </select>
-
-            <select
-              value={selectedTipo}
-              onChange={(e) => setSelectedTipo(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todos os Tipos</option>
-              <option value="backend">Backend</option>
-              <option value="frontend">Frontend</option>
-              <option value="infra">Infra</option>
-              <option value="design">Design</option>
-              <option value="marketing">Marketing</option>
-              <option value="comercial">Comercial</option>
-              <option value="ops">Operações</option>
-              <option value="pesquisa">Pesquisa</option>
-              <option value="outro">Outro</option>
-            </select>
-
-            {(selectedDept !== "todos" || selectedStatus !== "todos" || selectedPrioridade !== "todos" || selectedTipo !== "todos" || busca.trim()) && (
-              <button
-                onClick={() => {
-                  setSelectedDept("todos");
-                  setSelectedStatus("todos");
-                  setSelectedPrioridade("todos");
-                  setSelectedTipo("todos");
-                  setBusca("");
-                }}
-                className="text-brand hover:underline font-medium text-[14px]"
-              >
-                Limpar filtros
-              </button>
-            )}
-          </div>
-        </div>
+      </div>
 
         {visao === "calendario" && <CalendarioTarefas tarefas={filteredTasks} />}
 
@@ -635,39 +536,31 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
               <div
                 key={col.status}
                 className="flex-shrink-0 flex flex-col"
-                style={{ width: "340px" }}
+                style={{ width: "min(320px, 85vw)" }}
                 onDragOver={(e) => handleKanbanDragOver(e, col.status)}
                 onDragLeave={() => setDragOverStatus(null)}
                 onDrop={(e) => handleKanbanDrop(e, col.status)}
               >
                 {/* Column header */}
                 <div
-                  className="rounded-xl p-3.5 mb-3 border transition-colors"
-                  style={{
-                    backgroundColor: `${tint(col.color, 0x08)}`,
-                    borderColor: isOver || isHighlighted ? col.color : `${tint(col.color, 0x30)}`,
-                  }}
+                  className={`flex items-center justify-between px-3 h-10 mb-2 rounded-[10px] border transition-colors ${
+                    isOver || isHighlighted ? "bg-rise-raised" : "bg-rise-surface border-rise-line-2"
+                  }`}
+                  style={isOver || isHighlighted ? { borderColor: col.color } : undefined}
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col.color }} />
-                      <span className="font-semibold text-[14px]" style={{ color: col.color }}>
-                        {col.label}
-                      </span>
-                    </div>
-                    <span
-                      className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: `${tint(col.color, 0x20)}`, color: col.color }}
-                    >
-                      {colTasks.length}
-                    </span>
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full" style={{ backgroundColor: col.color }} aria-hidden />
+                    <span className="font-semibold text-[13px] text-rise-fg">{col.label}</span>
                   </div>
+                  <span className="num inline-flex items-center h-5 px-1.5 rounded-[5px] border bg-neu-bg border-neu-bd text-neu-tx text-[11px] font-semibold">
+                    {colTasks.length}
+                  </span>
                 </div>
 
                 {/* Drop zone */}
                 <div
-                  className={`flex-1 space-y-2.5 min-h-[200px] rounded-xl p-2 transition-colors ${
-                    isOver ? "bg-brand/5 ring-1 ring-brand/25" : ""
+                  className={`flex-1 space-y-2.5 min-h-[200px] rounded-[12px] p-1 transition-colors ${
+                    isOver ? "bg-brand-subtle/40 ring-1 ring-brand/30" : ""
                   }`}
                 >
                   {colTasks.length > 0 ? (
@@ -679,7 +572,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                           draggable
                           onDragStart={(e) => handleKanbanDragStart(e, task.id)}
                           onDragEnd={handleKanbanDragEnd}
-                          className={`transition-all ${draggingId === task.id ? "opacity-40 scale-95" : ""}`}
+                          className={`transition-colors ${draggingId === task.id ? "opacity-40 scale-95" : ""}`}
                         >
                           <TaskCard
                             id={task.id}
@@ -698,11 +591,11 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                     })
                   ) : (
                     <div
-                      className={`border border-dashed rounded-xl p-8 text-center transition-colors ${
-                        isOver ? "border-brand/40 bg-brand/5" : "border-rise-line-2"
+                      className={`border border-dashed rounded-[12px] p-8 text-center transition-colors ${
+                        isOver ? "border-brand/50" : "border-rise-line-3"
                       }`}
                     >
-                      <p className="text-rise-fg-4 text-[13px]">
+                      <p className="text-rise-fg-3 text-[13px]">
                         {isOver ? "Soltar aqui" : "Nenhuma tarefa"}
                       </p>
                     </div>
@@ -713,12 +606,11 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
           })}
         </div>
         )}
-      </div>
 
       {/* Modal de Importação */}
       {isImportModalOpen && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-xl max-w-[900px] w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-center justify-center z-50 p-4">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] max-w-[900px] w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div>
@@ -769,10 +661,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   onDragOver={handleDragOver}
                   onDragLeave={handleDragLeave}
                   onDrop={handleDrop}
-                  className={`border-2 border-dashed rounded-lg p-10 text-center transition-all cursor-pointer ${
+                  className={`border-2 border-dashed rounded-lg p-10 text-center transition-colors cursor-pointer ${
                     isDragging
                       ? "border-brand bg-brand/10"
-                      : "border-rise-line hover:border-rise-fg-4 hover:bg-rise-raised"
+                      : "border-rise-line hover:border-rise-line-3 hover:bg-rise-raised"
                   }`}
                 >
                   <input
@@ -986,6 +878,6 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
           </div>
         </div>
       )}
-    </div>
+    </Pagina>
   );
 }

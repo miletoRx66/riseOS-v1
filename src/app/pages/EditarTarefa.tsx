@@ -4,7 +4,7 @@ import { getTarefaById, atualizarTarefa, type TarefaDB } from "../../lib/service
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { TarefaLink } from "../types";
-import { ArrowLeft, Save, X, Plus, ExternalLink, Trash2 } from "lucide-react";
+import { Save, X, Plus, ExternalLink, Trash2 } from "lucide-react";
 
 export default function EditarTarefa() {
   const { id } = useParams();
@@ -59,9 +59,9 @@ export default function EditarTarefa() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
         <div className="max-w-[900px] mx-auto">
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
               Tarefa não encontrada
             </p>
@@ -146,19 +146,12 @@ export default function EditarTarefa() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <Link
-            to={`/tarefas/${id}`}
-            className="flex items-center gap-2 text-rise-fg-2 hover:text-brand transition-colors mb-4 font-medium text-[14px]"
-          >
-            <ArrowLeft size={20} />
-            Voltar para Detalhes
-          </Link>
 
-          <h1 className="font-bold text-rise-fg text-[32px] mb-2">
+          <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
             Editar Tarefa
           </h1>
           <p className="font-normal text-rise-fg-2 text-[16px]">
@@ -168,7 +161,7 @@ export default function EditarTarefa() {
 
         {/* Form */}
         <form onSubmit={handleSubmit}>
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-8">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8">
             <div className="space-y-6">
               {/* Título */}
               <div>
@@ -182,7 +175,7 @@ export default function EditarTarefa() {
                   placeholder="Ex: Campanha de lançamento Q1"
                   className={`w-full bg-rise-raised border ${
                     errors.titulo ? "border-neg" : "border-rise-line"
-                  } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                  } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                 />
                 {errors.titulo && (
                   <p className="text-neg text-[12px] font-normal mt-1">
@@ -201,7 +194,7 @@ export default function EditarTarefa() {
                   onChange={(e) => handleChange("descricao", e.target.value)}
                   placeholder="Descreva os detalhes e objetivos da tarefa..."
                   rows={4}
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none resize-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 resize-none"
                 />
               </div>
 
@@ -216,7 +209,7 @@ export default function EditarTarefa() {
                     onChange={(e) => handleChange("departamento", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.departamento ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   >
                     <option value="">Selecione um departamento</option>
                     {departamentos.map((dept) => (
@@ -239,7 +232,7 @@ export default function EditarTarefa() {
                   <select
                     value={formData.status}
                     onChange={(e) => handleChange("status", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="planejamento">Planejamento</option>
                     <option value="em-andamento">Em Andamento</option>
@@ -258,7 +251,7 @@ export default function EditarTarefa() {
                   <select
                     value={formData.prioridade}
                     onChange={(e) => handleChange("prioridade", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="baixa">Baixa</option>
                     <option value="media">Média</option>
@@ -275,7 +268,7 @@ export default function EditarTarefa() {
                     onChange={(e) => handleChange("responsavel_id", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.responsavel_id ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   >
                     <option value="">Selecione o responsável</option>
                     {usuarios.map((u) => (
@@ -302,7 +295,7 @@ export default function EditarTarefa() {
                     onChange={(e) => handleChange("prazo", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.prazo ? "border-neg" : "border-rise-line"
-                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none`}
+                    } rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25`}
                   />
                   {errors.prazo && (
                     <p className="text-neg text-[12px] font-normal mt-1">
@@ -343,7 +336,7 @@ export default function EditarTarefa() {
                   <select
                     value={formData.tipo}
                     onChange={(e) => handleChange("tipo", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="backend">Backend</option>
                     <option value="frontend">Frontend</option>
@@ -364,7 +357,7 @@ export default function EditarTarefa() {
                   <select
                     value={formData.visibilidade}
                     onChange={(e) => handleChange("visibilidade", e.target.value)}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="publica">Pública</option>
                     <option value="departamento">Departamento</option>
@@ -382,7 +375,7 @@ export default function EditarTarefa() {
                 {links.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {links.map((link) => (
-                      <div key={link.id} className="flex items-center gap-3 bg-rise-raised border border-rise-line rounded-lg px-4 py-2">
+                      <div key={link.id} className="flex items-center gap-3 bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2">
                         <ExternalLink size={14} className="text-brand shrink-0" />
                         <span className="text-rise-fg text-[13px] font-normal flex-1 truncate">
                           {link.titulo}
@@ -408,19 +401,19 @@ export default function EditarTarefa() {
                     value={novoLink.titulo}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, titulo: e.target.value }))}
                     placeholder="Título do link"
-                    className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                   <input
                     type="text"
                     value={novoLink.url}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, url: e.target.value }))}
                     placeholder="URL (ex: https://...)"
-                    className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                   <select
                     value={novoLink.tipo}
                     onChange={(e) => setNovoLink((prev) => ({ ...prev, tipo: e.target.value as TarefaLink["tipo"] }))}
-                    className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     <option value="figma">Figma</option>
                     <option value="drive">Drive</option>
@@ -450,7 +443,7 @@ export default function EditarTarefa() {
                   value={formData.tags}
                   onChange={(e) => handleChange("tags", e.target.value)}
                   placeholder="Separe as tags com vírgulas (ex: campanha, marketing, Q1)"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
                 <p className="text-rise-fg-3 text-[12px] font-normal mt-1">
                   Use vírgulas para separar múltiplas tags
@@ -463,7 +456,7 @@ export default function EditarTarefa() {
           <div className="flex items-center gap-4 mt-6">
             <button
               type="submit"
-              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
+              className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors"
             >
               <Save size={20} />
               Salvar Alterações

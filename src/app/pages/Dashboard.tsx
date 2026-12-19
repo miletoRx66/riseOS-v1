@@ -1,13 +1,15 @@
-import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
+import { BookOpen, Building2, CheckCircle2, Clock, FileText, Plus, Target, TriangleAlert, ListChecks, ArrowUpRight } from "lucide-react";
 import { estaAtrasada } from "../../lib/indicadoresTarefas";
-import { MetricCard } from "../components/common/MetricCard";
 import { getTarefas, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { TaskCard } from "../components/common/TaskCard";
-import { FileText, TrendingUp, Building2, CheckCircle, Clock, AlertCircle } from "lucide-react";
-import { Link } from "react-router";
+import { Pagina, CabecalhoPagina, Painel, Kpis, Kpi } from "../components/common/Pagina";
+import { EmptyState } from "../components/common/EmptyState";
+import { Skeleton } from "../components/common/Loading";
 import { useAuth } from "../context/AuthContext";
+import { botaoPrimarioCls } from "../components/common/estilos";
 
 export default function Dashboard() {
   const { usuario } = useAuth();
@@ -31,257 +33,155 @@ export default function Dashboard() {
   const total = tarefas.length;
   const concluidas = tarefas.filter((t) => t.status === "concluido").length;
   const emAndamento = tarefas.filter((t) => t.status === "em-andamento").length;
+  const ativas = total - concluidas;
   const atrasadas = tarefas.filter((t) => estaAtrasada(t)).length;
   const taxaConclusao = total > 0 ? Math.round((concluidas / total) * 100) : 0;
 
-  const recentTasks = tarefas.filter((t) => t.status === "em-andamento").slice(0, 4);
+  const recentTasks = tarefas.filter((t) => t.status === "em-andamento").slice(0, 5);
+  const primeiroNome = usuario?.nome?.trim().split(/\s+/)[0];
+
+  const distribuicao = [
+    { label: "Planejamento", count: tarefas.filter((t) => t.status === "planejamento").length, cor: "var(--rise-info)" },
+    { label: "Em andamento", count: emAndamento, cor: "var(--rise-pos)" },
+    { label: "Pausado", count: tarefas.filter((t) => t.status === "pausado").length, cor: "var(--rise-warn)" },
+    { label: "Concluído", count: concluidas, cor: "var(--rise-brand)" },
+  ];
+
+  const atalhos = [
+    { label: "Tarefas", desc: "Gerenciar tarefas", icon: ListChecks, to: "/tarefas" },
+    { label: "OKRs", desc: "Objetivos e resultados", icon: Target, to: "/okrs" },
+    { label: "Relatórios", desc: "Análises e métricas", icon: FileText, to: "/relatorios" },
+    { label: "Departamentos", desc: "Gestão de times", icon: Building2, to: "/departamentos" },
+  ];
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div className="mb-6 sm:mb-8">
-          <h1 className="font-bold text-rise-fg text-[24px] sm:text-[32px] mb-1 sm:mb-2">
-            Dashboard
-          </h1>
-          <p className="font-normal text-rise-fg-2 text-[14px] sm:text-[16px]">
-            Visão geral do sistema administrativo Rise
-          </p>
-        </div>
-
-        {/* KPIs Reais */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <MetricCard
-            title="Total de Tarefas"
-            value={loading ? "—" : total}
-            variation="Total cadastradas no sistema"
-            isPositive={true}
-          />
-          <MetricCard
-            title="Taxa de Conclusão"
-            value={loading ? "—" : `${taxaConclusao}%`}
-            variation={`${concluidas} de ${total} concluídas`}
-            isPositive={taxaConclusao >= 50}
-            gradient={true}
-          />
-          <MetricCard
-            title="Em Andamento"
-            value={loading ? "—" : emAndamento}
-            variation="Tarefas sendo executadas"
-            isPositive={true}
-          />
-          <MetricCard
-            title="Atrasadas"
-            value={loading ? "—" : atrasadas}
-            variation="Prazo vencido e não concluídas"
-            isPositive={atrasadas === 0}
-          />
-        </div>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+    <Pagina>
+      <CabecalhoPagina
+        titulo={primeiroNome ? `Olá, ${primeiroNome}` : "Início"}
+        descricao={usuario?.isAdmin ? "Visão geral das tarefas de todos os departamentos" : "Visão geral das tarefas do seu departamento"}
+        acoes={
           <Link
-            to="/tarefas"
-            className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
+            to="/tarefas/nova"
+            className={botaoPrimarioCls}
           >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-pos/20 rounded-lg flex items-center justify-center">
-                <TrendingUp size={24} className="text-pos" />
-              </div>
-              <div>
-                <p className="font-medium text-rise-fg-2 text-[14px]">
-                  Tarefas Ativas
-                </p>
-                <p className="font-bold text-rise-fg text-[24px]">
-                  {loading ? "—" : tarefas.filter((t) => t.status !== "concluido").length}
-                </p>
-              </div>
-            </div>
+            <Plus size={16} /> Nova tarefa
           </Link>
+        }
+      />
 
-          <Link
-            to="/tarefas"
-            className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center">
-                <CheckCircle size={24} className="text-brand" />
-              </div>
-              <div>
-                <p className="font-medium text-rise-fg-2 text-[14px]">
-                  Concluídas
-                </p>
-                <p className="font-bold text-rise-fg text-[24px]">
-                  {loading ? "—" : concluidas}
-                </p>
-              </div>
+      <Kpis>
+        <Kpi rotulo="Tarefas ativas" icone={<ListChecks size={16} />} valor={ativas} apoio={`${total} no total`} carregando={loading} />
+        <Kpi rotulo="Em andamento" icone={<Clock size={16} />} valor={emAndamento} apoio="Sendo executadas agora" carregando={loading} />
+        <Kpi rotulo="Concluídas" icone={<CheckCircle2 size={16} />} valor={`${taxaConclusao}%`} apoio={`${concluidas} de ${total} tarefas`} carregando={loading} />
+        <Kpi
+          rotulo="Atrasadas"
+          icone={<TriangleAlert size={16} />}
+          valor={atrasadas}
+          tom={atrasadas > 0 ? "neg" : undefined}
+          apoio="Prazo vencido e não concluídas"
+          carregando={loading}
+        />
+      </Kpis>
+
+      <div className="grid gap-5 sm:gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_clamp(360px,26vw,440px)]">
+        <Painel
+          titulo="Tarefas em andamento"
+          descricao="As mais recentes que estão sendo executadas"
+          acoes={<Link to="/tarefas" className="text-brand text-[13px] font-semibold hover:underline">Ver todas</Link>}
+        >
+          {loading ? (
+            <div className="flex flex-col gap-3">
+              {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[88px]" />)}
             </div>
-          </Link>
-
-          <Link
-            to="/departamentos"
-            className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-info/20 rounded-lg flex items-center justify-center">
-                <Building2 size={24} className="text-info" />
-              </div>
-              <div>
-                <p className="font-medium text-rise-fg-2 text-[14px]">
-                  Departamentos
-                </p>
-                <p className="font-bold text-rise-fg text-[24px]">
-                  {loading ? "—" : departamentos.length}
-                </p>
-              </div>
-            </div>
-          </Link>
-        </div>
-
-        {/* Distribuição por Status */}
-        {!loading && total > 0 && (
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-8">
-            <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
-              Distribuição por Status
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { label: "Planejamento", status: "planejamento", color: "var(--rise-info)", icon: Clock },
-                { label: "Em Andamento", status: "em-andamento", color: "var(--rise-pos)", icon: TrendingUp },
-                { label: "Concluído", status: "concluido", color: "var(--rise-brand)", icon: CheckCircle },
-                { label: "Atrasadas", status: "_atrasadas", color: "var(--rise-neg)", icon: AlertCircle },
-              ].map(({ label, status, color, icon: Icon }) => {
-                const count = status === "_atrasadas"
-                  ? atrasadas
-                  : tarefas.filter((t) => t.status === status).length;
-                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          ) : recentTasks.length > 0 ? (
+            <div className="flex flex-col gap-3">
+              {recentTasks.map((task) => {
+                const dept = departamentos.find((d) => d.id === task.departamento_id);
                 return (
-                  <div key={status} className="bg-rise-raised rounded-lg p-4">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Icon size={16} style={{ color }} />
-                      <span className="text-rise-fg-2 text-[13px] font-medium">
-                        {label}
-                      </span>
-                    </div>
-                    <p className="text-rise-fg text-[24px] font-bold">{count}</p>
-                    <div className="mt-2 w-full bg-rise-line rounded-full h-1.5">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{ width: `${pct}%`, backgroundColor: color }}
-                      />
-                    </div>
-                    <p className="text-rise-fg-4 text-[11px] mt-1 font-normal">
-                      {pct}% do total
-                    </p>
-                  </div>
+                  <TaskCard
+                    key={task.id}
+                    id={task.id}
+                    titulo={task.titulo}
+                    departamento={dept?.nome ?? task.departamento_id}
+                    status={task.status}
+                    prioridade={task.prioridade}
+                    responsavel={task.responsavel?.nome ?? "—"}
+                    prazo={task.prazo ?? ""}
+                    descricao={task.descricao ?? undefined}
+                    recorrente={!!task.recorrencia_id}
+                  />
                 );
               })}
             </div>
-          </div>
-        )}
+          ) : (
+            <EmptyState compact icon={<Clock size={20} />} title="Nenhuma tarefa em andamento" description="Quando uma tarefa começar, ela aparece aqui." />
+          )}
+        </Painel>
 
-        {/* Tarefas em Andamento + Links Rápidos */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          {/* Tarefas em andamento */}
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-rise-fg text-[20px]">
-                Tarefas em Andamento
-              </h2>
-              <Link to="/tarefas" className="font-medium text-brand text-[14px] hover:underline">
-                Ver todas
-              </Link>
-            </div>
+        <div className="flex flex-col gap-5 sm:gap-6 min-w-0">
+          <Painel titulo="Distribuição por status" descricao={loading ? undefined : `${total} tarefas`}>
             {loading ? (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
-                <p className="text-rise-fg-4 text-[14px]">Carregando...</p>
-              </div>
-            ) : recentTasks.length > 0 ? (
-              <div className="space-y-3">
-                {recentTasks.map((task) => {
-                  const dept = departamentos.find((d) => d.id === task.departamento_id);
-                  return (
-                    <TaskCard
-                      key={task.id}
-                      id={task.id}
-                      titulo={task.titulo}
-                      departamento={dept?.nome ?? task.departamento_id}
-                      status={task.status}
-                      prioridade={task.prioridade}
-                      responsavel={task.responsavel?.nome ?? "—"}
-                      prazo={task.prazo ?? ""}
-                      descricao={task.descricao ?? undefined}
-                      recorrente={!!task.recorrencia_id}
-                    />
-                  );
-                })}
-              </div>
+              <Skeleton className="h-32" />
             ) : (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
-                <p className="text-rise-fg-4 text-[14px] font-normal">
-                  Nenhuma tarefa em andamento
-                </p>
-              </div>
+              <>
+                <div className="flex h-2 rounded-full overflow-hidden bg-rise-raised mb-5" aria-hidden>
+                  {distribuicao.map((d) =>
+                    d.count > 0 ? <span key={d.label} style={{ width: `${(d.count / Math.max(total, 1)) * 100}%`, backgroundColor: d.cor }} /> : null,
+                  )}
+                </div>
+                <ul className="flex flex-col gap-3">
+                  {distribuicao.map((d) => {
+                    const pct = total > 0 ? Math.round((d.count / total) * 100) : 0;
+                    return (
+                      <li key={d.label} className="flex items-center gap-3 text-[13px]">
+                        <span className="size-2 rounded-full flex-shrink-0" style={{ backgroundColor: d.cor }} />
+                        <span className="text-rise-fg-2 flex-1">{d.label}</span>
+                        <span className="num text-rise-fg font-medium">{d.count}</span>
+                        <span className="num text-rise-fg-3 w-10 text-right">{pct}%</span>
+                      </li>
+                    );
+                  })}
+                  <li className="flex items-center gap-3 text-[13px] pt-3 border-t border-rise-line">
+                    <span className="size-2 rounded-full flex-shrink-0 bg-neg" />
+                    <span className="text-rise-fg-2 flex-1">Atrasadas</span>
+                    <span className={`num font-medium ${atrasadas > 0 ? "text-neg" : "text-rise-fg"}`}>{atrasadas}</span>
+                    <span className="w-10" />
+                  </li>
+                </ul>
+              </>
             )}
-          </div>
+          </Painel>
 
-          {/* Links rápidos / Conteúdos */}
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-rise-fg text-[20px]">
-                Conteúdos em Destaque
-              </h2>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { label: "Tarefas", icon: TrendingUp, color: "var(--rise-pos)", to: "/tarefas", desc: "Gerenciar tarefas" },
-                { label: "OKRs", icon: CheckCircle, color: "var(--rise-brand)", to: "/okrs", desc: "Objetivos e resultados" },
-                { label: "Relatórios", icon: FileText, color: "var(--rise-info)", to: "/relatorios", desc: "Análises e métricas" },
-                { label: "Departamentos", icon: Building2, color: "var(--rise-s4)", to: "/departamentos", desc: "Gestão de times" },
-              ].map(({ label, icon: Icon, color, to, desc }) => (
+          <Painel titulo="Acesso rápido">
+            <div className="grid grid-cols-2 gap-2">
+              {atalhos.map(({ label, desc, icon: Icon, to }) => (
                 <Link
                   key={label}
                   to={to}
-                  className="bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-rise-fg-4 transition-all group"
+                  className="group rounded-[10px] border border-rise-line p-3 hover:bg-rise-hover hover:border-rise-line-3 transition-colors"
                 >
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center mb-3"
-                    style={{ backgroundColor: `${tint(color, 0x20)}` }}
-                  >
-                    <Icon size={20} style={{ color }} />
-                  </div>
-                  <p className="font-semibold text-rise-fg text-[14px] group-hover:text-brand transition-colors">
-                    {label}
-                  </p>
-                  <p className="text-rise-fg-4 text-[12px] font-normal mt-1">
-                    {desc}
-                  </p>
+                  <Icon size={18} className="text-rise-fg-3 group-hover:text-brand transition-colors mb-2" />
+                  <p className="text-rise-fg text-[13px] font-semibold">{label}</p>
+                  <p className="text-rise-fg-3 text-[12px] mt-0.5">{desc}</p>
                 </Link>
               ))}
             </div>
-
-            {/* Governança */}
             <a
               href="https://rise-finance-2.gitbook.io/rise-l-internal/93hIPck7wPVGbXmFrkis"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-3 bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-brand transition-all group"
+              className="group mt-2 flex items-center gap-3 rounded-[10px] border border-rise-line p-3 hover:bg-rise-hover hover:border-rise-line-3 transition-colors"
             >
-              <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center text-[20px]">
-                📋
-              </div>
-              <div>
-                <p className="font-semibold text-rise-fg text-[14px] group-hover:text-brand transition-colors">
-                  Governança
-                </p>
-                <p className="text-rise-fg-4 text-[12px] font-normal">
-                  Documentação interna · GitBook
-                </p>
-              </div>
+              <BookOpen size={18} className="text-rise-fg-3 group-hover:text-brand transition-colors" />
+              <span className="flex-1 min-w-0">
+                <span className="block text-rise-fg text-[13px] font-semibold">Governança</span>
+                <span className="block text-rise-fg-3 text-[12px]">Documentação interna · GitBook</span>
+              </span>
+              <ArrowUpRight size={16} className="text-rise-fg-4" />
             </a>
-          </div>
+          </Painel>
         </div>
       </div>
-    </div>
+    </Pagina>
   );
 }

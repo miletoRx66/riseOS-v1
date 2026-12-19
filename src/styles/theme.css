@@ -351,3 +351,20 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Rise Design System — tabela (use: <table className="tabela">) */
+@layer components {
+  .tabela { width: 100%; border-collapse: collapse; }
+  .tabela th {
+    font: 600 11px/14px var(--font-data); letter-spacing: .04em; text-transform: uppercase;
+    color: var(--rise-fg-3); text-align: left; padding: 12px 16px;
+    border-block: 1px solid var(--rise-line); white-space: nowrap;
+  }
+  .tabela td {
+    padding: 14px 16px; border-bottom: 1px solid var(--rise-line);
+    font: 400 13px/18px var(--font-data); color: var(--rise-fg); vertical-align: middle;
+  }
+  .tabela th.r, .tabela td.r { text-align: right; }
+  .tabela tbody tr:hover { background: var(--rise-hover); }
+  .tabela tbody tr:last-child td { border-bottom: 0; }
+}

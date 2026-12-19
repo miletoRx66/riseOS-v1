@@ -1,6 +1,6 @@
 import { tint } from "../../lib/cor";
 import { useState, useEffect, useMemo } from "react";
-import { useParams, Link } from "react-router";
+import { useParams } from "react-router";
 import {
   getOkrs, deletarOkr, getKrSnapshots, fazerCheckin, podeFazerCheckin,
   getOkrComentarios, criarOkrComentario, excluirOkrComentario,
@@ -15,7 +15,7 @@ import { getDepartamentos, type DepartamentoDB } from "../../lib/services/depart
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { ArrowLeft, Target, Calendar, User, Trash2, MessageCircle, Send } from "lucide-react";
+import { Target, Calendar, User, Trash2, MessageCircle, Send } from "lucide-react";
 import { useTituloPagina } from "../context/TituloPaginaContext";
 
 interface CheckinEmEdicao {
@@ -191,19 +191,10 @@ export default function OKRDetail() {
   const cor = dept?.cor ?? "var(--rise-brand)";
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
       <div className="max-w-[900px] mx-auto">
-        {/* Back */}
-        <Link
-          to="/okrs"
-          className="flex items-center gap-2 text-brand hover:underline mb-6 font-medium text-[14px]"
-        >
-          <ArrowLeft size={16} />
-          Voltar para OKRs
-        </Link>
-
         {/* Header */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-6">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-start gap-4 flex-1">
               <div
@@ -213,7 +204,7 @@ export default function OKRDetail() {
                 <Target size={28} />
               </div>
               <div className="flex-1">
-                <h1 className="font-bold text-rise-fg text-[28px] mb-2">
+                <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
                   {okr.titulo}
                 </h1>
                 <div className="flex items-center gap-4 flex-wrap text-[14px] text-rise-fg-2">
@@ -256,7 +247,7 @@ export default function OKRDetail() {
               </span>
               <div className="flex items-center gap-3">
                 <span
-                  className="px-3 py-1 rounded-full text-[11px] font-medium"
+                  className="inline-flex items-center h-[22px] px-2 rounded-[6px] text-[11px] font-semibold"
                   style={{
                     backgroundColor: `${tint(getStatusColor(okr.progresso), 0x20)}`,
                     color: getStatusColor(okr.progresso),
@@ -271,7 +262,7 @@ export default function OKRDetail() {
             </div>
             <div className="w-full bg-rise-raised rounded-full h-3">
               <div
-                className="h-3 rounded-full transition-all duration-500"
+                className="h-3 rounded-full transition-colors duration-500"
                 style={{ width: `${okr.progresso}%`, backgroundColor: cor }}
               />
             </div>
@@ -279,7 +270,7 @@ export default function OKRDetail() {
         </div>
 
         {/* Key Results */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
           <h2 className="font-semibold text-rise-fg text-[18px] mb-6 uppercase tracking-wider text-[14px]">
             Key Results
           </h2>
@@ -308,7 +299,7 @@ export default function OKRDetail() {
                   <div className="flex items-center gap-3 mb-2">
                     <div className="flex-1 bg-rise-raised rounded-full h-2">
                       <div
-                        className="h-2 rounded-full transition-all duration-500"
+                        className="h-2 rounded-full transition-colors duration-500"
                         style={{ width: `${kr.progresso}%`, backgroundColor: statusColor }}
                       />
                     </div>
@@ -339,7 +330,7 @@ export default function OKRDetail() {
                           step="any"
                           value={checkin.valor}
                           onChange={(e) => setCheckin({ ...checkin, valor: e.target.value })}
-                          className="w-32 bg-rise-surface border border-rise-line rounded px-3 py-1.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                          className="w-32 bg-rise-surface border border-rise-line rounded px-3 py-1.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                           autoFocus
                         />
                         <span className="text-rise-fg-2 text-[12px]">/ {kr.valor_meta.toLocaleString("pt-BR")} {kr.unidade}</span>
@@ -372,14 +363,14 @@ export default function OKRDetail() {
                         placeholder="O que mudou? Algum bloqueio? (opcional)"
                         value={checkin.comentario}
                         onChange={(e) => setCheckin({ ...checkin, comentario: e.target.value })}
-                        className="w-full bg-rise-surface border border-rise-line rounded px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none resize-none"
+                        className="w-full bg-rise-surface border border-rise-line rounded px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 resize-none"
                       />
                       {erroCheckin && <p className="text-neg text-[12px]">{erroCheckin}</p>}
                       <div className="flex items-center gap-2">
                         <button
                           onClick={handleSalvarCheckin}
                           disabled={salvandoKr}
-                          className="bg-inverse text-on-inverse px-3 py-1.5 rounded text-[13px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50"
+                          className="bg-inverse text-on-inverse h-8 px-3 rounded-[8px] text-[13px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50"
                         >
                           {salvandoKr ? "Salvando..." : "Registrar check-in"}
                         </button>
@@ -414,7 +405,7 @@ export default function OKRDetail() {
         </div>
 
         {/* Comentários */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mt-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mt-6">
           <h2 className="font-semibold text-rise-fg mb-4 uppercase tracking-wider text-[14px] flex items-center gap-2">
             <MessageCircle size={16} /> Comentários
             {comentarios.length > 0 && <span className="text-rise-fg-4 normal-case">({comentarios.length})</span>}
@@ -473,7 +464,7 @@ export default function OKRDetail() {
                 type="button"
                 onClick={handleEnviarComentario}
                 disabled={!novoComentario.trim() || enviandoComentario}
-                className="flex items-center gap-2 bg-inverse text-on-inverse px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-inverse-hover disabled:opacity-50"
+                className="flex items-center gap-2 bg-inverse text-on-inverse h-9 px-4 rounded-[8px] text-[13px] font-semibold hover:bg-inverse-hover disabled:opacity-50"
               >
                 <Send size={14} /> {enviandoComentario ? "Enviando..." : "Comentar"}
               </button>

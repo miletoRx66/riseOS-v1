@@ -9,6 +9,11 @@ import { useToast } from "../context/ToastContext";
 import { Modal } from "../components/common/Modal";
 import { Button } from "../components/common/Button";
 import { Input, Select, TextArea } from "../components/common/FormFields";
+import { Pagina, CabecalhoPagina } from "../components/common/Pagina";
+import { Alert } from "../components/common/Alert";
+import { EmptyState } from "../components/common/EmptyState";
+import { Skeleton } from "../components/common/Loading";
+import { tint } from "../../lib/cor";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import {
   atualizarHubLink, criarHubLink, excluirHubLink, getHubLinks, reordenarHubLinks,
@@ -162,63 +167,51 @@ export default function Hub() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-4 md:p-8">
-      <div className="max-w-[1200px] mx-auto">
-        {/* Header */}
-        <div className="mb-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-info flex items-center justify-center flex-shrink-0">
-                <Globe size={22} className="text-on-inverse" />
-              </div>
-              <div>
-                <h1 className="font-bold text-rise-fg text-[32px] leading-tight">Hub de Links</h1>
-                <p className="text-rise-fg-4 text-[14px]">O escritório central da Rise Finance</p>
-              </div>
-            </div>
-            <p className="text-rise-fg-2 text-[16px] max-w-[600px]">
-              Todos os sistemas, plataformas e ferramentas da Rise em um único lugar.
-              Acesse rapidamente o que precisa sem sair do Rise OS.
-            </p>
-          </div>
-          {podeEditarAlgo && (
-            <div className="flex gap-2 flex-shrink-0">
+    <Pagina>
+      <CabecalhoPagina
+        titulo="Hub de links"
+        descricao="Todos os sistemas, plataformas e ferramentas da Rise em um único lugar."
+        acoes={
+          podeEditarAlgo && (
+            <>
               {editando && (
-                <Button size="sm" onClick={abrirNovo}>
+                <Button onClick={abrirNovo}>
                   <Plus size={16} /> Novo atalho
                 </Button>
               )}
-              <Button size="sm" variant={editando ? "secondary" : "outline"} onClick={() => setEditando((v) => !v)}>
+              <Button variant="secondary" onClick={() => setEditando((v) => !v)}>
                 {editando ? <><X size={16} /> Concluir</> : <><Pencil size={16} /> Editar atalhos</>}
               </Button>
-            </div>
-          )}
-        </div>
+            </>
+          )
+        }
+      />
 
-        {/* Busca */}
-        <div className="relative mb-10 max-w-[480px]">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-rise-fg-4" />
-          <input
-            type="text"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar links..."
-            className="w-full bg-rise-surface border border-rise-line rounded-xl pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:outline-none focus:border-brand"
-          />
-        </div>
+      <label className="flex items-center gap-2 h-10 px-3 rounded-[10px] bg-rise-surface border border-rise-line-3 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/25 w-full max-w-[420px] transition-colors">
+        <Search size={16} className="text-rise-fg-3 flex-shrink-0" aria-hidden />
+        <span className="sr-only">Buscar links</span>
+        <input
+          type="search"
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar links…"
+          className="flex-1 min-w-0 bg-transparent border-0 outline-none text-rise-fg text-[14px]"
+        />
+      </label>
 
         {carregando ? (
-          <p className="text-rise-fg-4 text-[14px]">Carregando links...</p>
-        ) : erroCarga ? (
-          <div className="bg-rise-surface border border-neg/40 rounded-xl p-6 text-[14px]">
-            <p className="text-rise-fg mb-2">Não foi possível carregar os links.</p>
-            <p className="text-rise-fg-4 mb-4">{erroCarga}</p>
-            <Button size="sm" variant="outline" onClick={carregar}>Tentar de novo</Button>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {[0, 1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-[168px] rounded-[14px]" />)}
           </div>
+        ) : erroCarga ? (
+          <Alert tone="error" title="Não foi possível carregar os links.">
+            <p className="mb-3">{erroCarga}</p>
+            <Button size="sm" variant="secondary" onClick={carregar}>Tentar de novo</Button>
+          </Alert>
         ) : (
           <>
             {busca && !visiveis.length && (
-              <p className="text-rise-fg-4 text-[14px] mb-10">Nenhum link encontrado para "{busca}".</p>
+              <EmptyState compact icon={<Search size={20} />} title="Nenhum link encontrado" description={`Nada corresponde a “${busca}”.`} />
             )}
 
             {corporativos.length > 0 && (
@@ -242,19 +235,16 @@ export default function Hub() {
             )}
 
             {!busca && !links.length && (
-              <div className="bg-rise-surface border border-rise-line-2 border-dashed rounded-xl p-8 text-center text-rise-fg-4 text-[14px]">
-                Nenhum atalho cadastrado ainda.
-              </div>
+              <EmptyState icon={<Link2 size={20} />} title="Nenhum atalho cadastrado ainda" />
             )}
 
             {editando && !isAdmin && (
-              <p className="text-rise-fg-4 text-[13px]">
+              <p className="text-rise-fg-3 text-[13px]">
                 Você pode criar e editar atalhos do(s) seu(s) departamento(s). Links corporativos são editados por admins.
               </p>
             )}
           </>
         )}
-      </div>
 
       {formAberto && (
         <FormularioLink
@@ -269,7 +259,7 @@ export default function Hub() {
           onSalvar={salvar}
         />
       )}
-    </div>
+    </Pagina>
   );
 }
 
@@ -283,19 +273,19 @@ function Secao({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-12">
-      <div className="flex items-center gap-3 mb-5">
-        {cor && <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cor }} />}
-        <h2 className={`${apagado ? "text-rise-fg-4" : "text-rise-fg"} text-[18px] font-semibold`}>{titulo}</h2>
+    <section className="flex flex-col gap-4">
+      <div className="flex items-center gap-2.5">
+        {cor && <span className="size-2 rounded-full" style={{ backgroundColor: cor }} />}
+        <h2 className={`${apagado ? "text-rise-fg-3" : "text-rise-fg"} text-[16px] leading-[22px] font-semibold`}>{titulo}</h2>
         <span
-          className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-            apagado ? "bg-rise-line text-rise-fg-4" : "bg-brand/10 text-brand"
+          className={`num inline-flex items-center h-5 px-1.5 rounded-[5px] border text-[11px] font-semibold ${
+            apagado ? "bg-neu-bg border-neu-bd text-neu-tx" : "bg-brand-subtle border-brand-bd text-brand"
           }`}
         >
           {contador}
         </span>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{children}</div>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">{children}</div>
     </section>
   );
 }
@@ -318,54 +308,53 @@ function CartaoLink({
     <>
       <div className="flex items-start justify-between">
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: `${link.cor}${ativo ? "18" : "10"}`, color: ativo ? link.cor : `${link.cor}60` }}
+          className="size-10 rounded-[10px] flex items-center justify-center flex-shrink-0"
+          style={{ backgroundColor: tint(link.cor, ativo ? 0.14 : 0.07), color: ativo ? link.cor : tint(link.cor, 0.4) }}
         >
-          <Icon size={22} />
+          <Icon size={20} />
         </div>
         {ativo ? (
           <ExternalLink size={16} className="text-rise-fg-4 mt-0.5" />
         ) : (
-          <div className="flex items-center gap-1.5 bg-rise-raised border border-rise-line-2 rounded-full px-2.5 py-1">
-            <Clock size={10} className="text-rise-fg-4" />
-            <span className="text-rise-fg-4 text-[10px] font-semibold">Em breve</span>
-          </div>
+          <span className="inline-flex items-center gap-1 h-[22px] px-2 rounded-[6px] border bg-neu-bg border-neu-bd text-neu-tx text-[11px] font-semibold">
+            <Clock size={11} /> Em breve
+          </span>
         )}
       </div>
 
       <div className="flex-1">
-        <p className={`${ativo ? "text-rise-fg" : "text-rise-fg-4"} text-[16px] font-semibold mb-1`}>{link.nome}</p>
+        <p className={`${ativo ? "text-rise-fg" : "text-rise-fg-3"} text-[15px] leading-5 font-semibold mb-1`}>{link.nome}</p>
         <p className={`${ativo ? "text-rise-fg-3" : "text-rise-fg-4"} text-[13px] leading-relaxed`}>{link.descricao}</p>
       </div>
 
       <div className="flex items-center justify-between gap-2">
         <span
-          className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${ativo ? "" : "opacity-40"}`}
-          style={{ backgroundColor: `${link.cor}15`, color: link.cor }}
+          className={`inline-flex items-center h-[22px] px-2 rounded-[6px] border text-[11px] font-semibold ${ativo ? "" : "opacity-50"}`}
+          style={{ backgroundColor: tint(link.cor, 0.12), borderColor: tint(link.cor, 0.3), color: link.cor }}
         >
           {link.categoria}
         </span>
         {link.url && (
-          <span className="text-rise-fg-4 text-[11px] truncate max-w-[160px]">{urlCurta(link.url)}</span>
+          <span className="text-rise-fg-3 text-[12px] truncate max-w-[180px]">{urlCurta(link.url)}</span>
         )}
       </div>
     </>
   );
 
-  const base = "relative bg-rise-surface border rounded-xl p-6 flex flex-col gap-4 transition-all duration-200";
+  const base = "relative bg-rise-surface border rounded-[14px] p-5 flex flex-col gap-4 transition-colors";
 
   if (editavel) {
-    const botao = "p-1.5 rounded-md text-rise-fg-3 hover:text-rise-fg hover:bg-rise-raised disabled:opacity-30 disabled:hover:bg-transparent";
+    const botao = "size-7 grid place-items-center rounded-[6px] text-rise-fg-3 hover:text-rise-fg hover:bg-rise-hover disabled:opacity-30 disabled:hover:bg-transparent";
     return (
       <div className={`${base} border-dashed border-rise-line-3`}>
-        <div className="absolute top-2 right-2 flex gap-0.5 bg-rise-surface rounded-lg border border-rise-line px-1 py-0.5 z-10">
-          <button type="button" className={botao} title="Mover para trás" disabled={primeiro} onClick={() => onMover(-1)}>
+        <div className="absolute top-2 right-2 flex gap-0.5 bg-rise-raised rounded-[8px] border border-rise-line-3 p-0.5 z-10">
+          <button type="button" className={botao} title="Mover para trás" aria-label="Mover para trás" disabled={primeiro} onClick={() => onMover(-1)}>
             <ArrowUp size={14} />
           </button>
-          <button type="button" className={botao} title="Mover para frente" disabled={ultimo} onClick={() => onMover(1)}>
+          <button type="button" className={botao} title="Mover para frente" aria-label="Mover para frente" disabled={ultimo} onClick={() => onMover(1)}>
             <ArrowDown size={14} />
           </button>
-          <button type="button" className={botao} title="Editar" onClick={onEditar}>
+          <button type="button" className={botao} title="Editar" aria-label="Editar" onClick={onEditar}>
             <Pencil size={14} />
           </button>
           <button type="button" className={`${botao} hover:!text-neg`} title="Excluir" onClick={onExcluir}>
@@ -386,7 +375,7 @@ function CartaoLink({
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group ${base} border-rise-line hover:border-rise-line-3 cursor-pointer`}
+      className={`group ${base} border-rise-line-2 hover:border-rise-line-3 hover:bg-rise-hover cursor-pointer`}
     >
       {conteudo}
     </a>

@@ -5,6 +5,9 @@ import { getOkrs, criarOkr, criarKeyResult, deletarOkr, atualizarProgresso, type
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
+import { EmptyState } from "../components/common/EmptyState";
+import { Pagina, CabecalhoPagina, Kpis, Kpi, Segmentado } from "../components/common/Pagina";
+import { botaoPrimarioCls, filtroCls } from "../components/common/estilos";
 import { Target, TrendingUp, Calendar, User, Plus, Filter, X, Trash2, LayoutList, CalendarDays, LayoutGrid, ChevronDown, ChevronUp, ListPlus } from "lucide-react";
 
 interface KeyResult {
@@ -230,161 +233,68 @@ export default function OKRs() {
     setExpandedOKRs(newExpandedOKRs);
   };
 
+  const noCaminho = okrs.filter((o) => o.progresso >= 80).length;
+  const atencao = okrs.filter((o) => o.progresso >= 50 && o.progresso < 80).length;
+  const emRisco = okrs.filter((o) => o.progresso < 50).length;
+
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="font-bold text-rise-fg text-[32px] mb-2">
-                Gestão de OKRs
-              </h1>
-              <p className="font-normal text-rise-fg-2 text-[16px]">
-                Orquestre objetivos e resultados-chave por departamento
-              </p>
-            </div>
-            <button 
-              onClick={() => setIsModalOpen(true)}
-              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
-            >
-              <Plus size={20} />
-              Novo OKR
-            </button>
-          </div>
+    <Pagina>
+      <CabecalhoPagina
+        titulo="OKRs"
+        descricao="Objetivos e resultados-chave por departamento"
+        acoes={
+          <button type="button" onClick={() => setIsModalOpen(true)} className={botaoPrimarioCls}>
+            <Plus size={16} /> Novo OKR
+          </button>
+        }
+      />
 
-          {/* Filtros */}
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <Filter size={18} className="text-rise-fg-2" />
-              <span className="font-medium text-rise-fg-2 text-[14px]">
-                Filtros:
-              </span>
-            </div>
-            <select
-              value={selectedDepartment}
-              onChange={(e) => setSelectedDepartment(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todos os Departamentos</option>
-              {departamentos.map((dept) => (
-                <option key={dept.id} value={dept.id}>
-                  {dept.nome}
-                </option>
-              ))}
-            </select>
-            <select
-              value={selectedPeriod}
-              onChange={(e) => setSelectedPeriod(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
-            >
-              <option value="todos">Todos os Períodos</option>
-              <option value="Q1 2026">Q1 2026</option>
-              <option value="Q2 2026">Q2 2026</option>
-              <option value="Q3 2026">Q3 2026</option>
-              <option value="Q4 2026">Q4 2026</option>
-            </select>
+      <Kpis>
+        <Kpi rotulo="Total de OKRs" icone={<Target size={16} />} valor={okrs.length} />
+        <Kpi rotulo="No caminho" icone={<TrendingUp size={16} />} valor={noCaminho} tom={noCaminho ? "pos" : undefined} apoio="Progresso de 80% ou mais" />
+        <Kpi rotulo="Atenção" icone={<Target size={16} />} valor={atencao} tom={atencao ? "warn" : undefined} apoio="Entre 50% e 79%" />
+        <Kpi rotulo="Em risco" icone={<Target size={16} />} valor={emRisco} tom={emRisco ? "neg" : undefined} apoio="Abaixo de 50%" />
+      </Kpis>
 
-            {/* Divisor */}
-            <div className="h-6 w-px bg-rise-line"></div>
-
-            {/* Modo de Visualização */}
-            <div className="flex items-center gap-2 bg-rise-raised border border-rise-line rounded-lg p-1">
-              <button
-                onClick={() => setViewMode("lista")}
-                className={`px-3 py-1.5 rounded-md flex items-center gap-2 font-medium text-[13px] transition-all ${
-                  viewMode === "lista"
-                    ? "bg-inverse text-on-inverse"
-                    : "text-rise-fg-2 hover:text-rise-fg"
-                }`}
-              >
-                <LayoutList size={16} />
-                Lista
-              </button>
-              <button
-                onClick={() => setViewMode("calendario")}
-                className={`px-3 py-1.5 rounded-md flex items-center gap-2 font-medium text-[13px] transition-all ${
-                  viewMode === "calendario"
-                    ? "bg-inverse text-on-inverse"
-                    : "text-rise-fg-2 hover:text-rise-fg"
-                }`}
-              >
-                <CalendarDays size={16} />
-                Calendário
-              </button>
-              <button
-                onClick={() => setViewMode("kanban")}
-                className={`px-3 py-1.5 rounded-md flex items-center gap-2 font-medium text-[13px] transition-all ${
-                  viewMode === "kanban"
-                    ? "bg-inverse text-on-inverse"
-                    : "text-rise-fg-2 hover:text-rise-fg"
-                }`}
-              >
-                <LayoutGrid size={16} />
-                Kanban
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-brand/15 flex items-center justify-center">
-                <Target size={20} className="text-brand" />
-              </div>
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Total de OKRs
-              </p>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {okrs.length}
-            </p>
-          </div>
-
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-pos/15 flex items-center justify-center">
-                <TrendingUp size={20} className="text-pos" />
-              </div>
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                No Caminho
-              </p>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {okrs.filter((o) => o.progresso >= 80).length}
-            </p>
-          </div>
-
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-warn/15 flex items-center justify-center">
-                <Target size={20} className="text-warn" />
-              </div>
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Atenção
-              </p>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {okrs.filter((o) => o.progresso >= 50 && o.progresso < 80).length}
-            </p>
-          </div>
-
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-neg/15 flex items-center justify-center">
-                <Target size={20} className="text-neg" />
-              </div>
-              <p className="font-medium text-rise-fg-2 text-[14px]">
-                Em Risco
-              </p>
-            </div>
-            <p className="font-bold text-rise-fg text-[28px]">
-              {okrs.filter((o) => o.progresso < 50).length}
-            </p>
-          </div>
-        </div>
+      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <Filter size={16} className="text-rise-fg-3" aria-hidden />
+        <select
+          aria-label="Departamento"
+          value={selectedDepartment}
+          onChange={(e) => setSelectedDepartment(e.target.value)}
+          className={filtroCls}
+        >
+          <option value="todos">Todos os departamentos</option>
+          {departamentos.map((dept) => (
+            <option key={dept.id} value={dept.id}>
+              {dept.nome}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Período"
+          value={selectedPeriod}
+          onChange={(e) => setSelectedPeriod(e.target.value)}
+          className={filtroCls}
+        >
+          <option value="todos">Todos os períodos</option>
+          <option value="Q1 2026">Q1 2026</option>
+          <option value="Q2 2026">Q2 2026</option>
+          <option value="Q3 2026">Q3 2026</option>
+          <option value="Q4 2026">Q4 2026</option>
+        </select>
+        <div className="flex-1" />
+        <Segmentado
+          rotulo="Modo de visualização"
+          valor={viewMode}
+          onChange={setViewMode}
+          opcoes={[
+            { valor: "lista", label: "Lista", icone: <LayoutList size={15} /> },
+            { valor: "calendario", label: "Calendário", icone: <CalendarDays size={15} /> },
+            { valor: "kanban", label: "Kanban", icone: <LayoutGrid size={15} /> },
+          ]}
+        />
+      </div>
 
         {/* Lista de OKRs */}
         <div className="space-y-6">
@@ -397,7 +307,7 @@ export default function OKRs() {
             return (
               <div
                 key={okr.id}
-                className="bg-rise-surface border border-rise-line rounded-lg hover:border-rise-fg-4 transition-all overflow-hidden"
+                className="bg-rise-surface border border-rise-line-2 rounded-[14px] hover:border-rise-line-3 transition-colors overflow-hidden"
               >
                 {/* Header do OKR - Clicável */}
                 <div
@@ -421,7 +331,7 @@ export default function OKRs() {
                           {okr.titulo}
                         </Link>
                         <span
-                          className="px-3 py-1 rounded-full text-[11px] font-medium"
+                          className="inline-flex items-center h-[22px] px-2 rounded-[6px] text-[11px] font-semibold"
                           style={{
                             backgroundColor: `${tint(getStatusColor(okr.progresso), 0x20)}`,
                             color: getStatusColor(okr.progresso),
@@ -456,7 +366,7 @@ export default function OKRs() {
                       <p className="font-normal text-rise-fg-2 text-[12px] mb-1">
                         Progresso Geral
                       </p>
-                      <p className="font-bold text-rise-fg text-[32px]">
+                      <p className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em]">
                         {okr.progresso}%
                       </p>
                     </div>
@@ -490,7 +400,7 @@ export default function OKRs() {
                 <div className="px-6 pb-6">
                   <div className="w-full bg-rise-raised rounded-full h-3">
                     <div
-                      className="h-3 rounded-full transition-all"
+                      className="h-3 rounded-full transition-colors"
                       style={{
                         width: `${okr.progresso}%`,
                         backgroundColor: dept.cor,
@@ -504,7 +414,7 @@ export default function OKRs() {
                   <div className="px-6 pb-6 space-y-6 border-t border-rise-line pt-6">
                     {/* Key Results */}
                     <div>
-                      <h3 className="font-semibold text-rise-fg text-[14px] mb-4 uppercase tracking-wider">
+                      <h3 className="font-semibold text-rise-fg-3 text-[11px] mb-4 uppercase tracking-[0.08em]">
                         Key Results
                       </h3>
                       <div className="space-y-4">
@@ -529,7 +439,7 @@ export default function OKRs() {
                               <div className="flex items-center gap-3 mb-2">
                                 <div className="flex-1 bg-rise-raised rounded-full h-2">
                                   <div
-                                    className="h-2 rounded-full transition-all"
+                                    className="h-2 rounded-full transition-colors"
                                     style={{ width: `${kr.progresso}%`, backgroundColor: dept.cor }}
                                   />
                                 </div>
@@ -552,13 +462,13 @@ export default function OKRs() {
                                     max={kr.valor_meta}
                                     value={editingKr.valor}
                                     onChange={(e) => setEditingKr({ ...editingKr, valor: parseFloat(e.target.value) || 0 })}
-                                    className="w-28 bg-rise-raised border border-rise-line rounded px-3 py-1.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                                    className="w-28 bg-rise-bg border border-rise-line-3 rounded-[8px] px-3 py-1.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                                   />
                                   <span className="text-rise-fg-2 text-[12px]">/ {kr.valor_meta} {kr.unidade}</span>
                                   <button
                                     onClick={() => handleSalvarProgresso(okr.id, kr.id, kr.valor_meta)}
                                     disabled={salvandoKr}
-                                    className="bg-inverse text-on-inverse px-3 py-1.5 rounded text-[12px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50"
+                                    className="bg-inverse text-on-inverse h-8 px-3 rounded-[8px] text-[12px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50"
                                   >
                                     {salvandoKr ? "..." : "Salvar"}
                                   </button>
@@ -592,7 +502,7 @@ export default function OKRs() {
                             value={novoKr.descricao}
                             onChange={(e) => setNovoKr((prev) => ({ ...prev, descricao: e.target.value }))}
                             placeholder="Ex: QTD de gestoras homologadas em produção"
-                            className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                            className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                           />
                           <div className="grid grid-cols-3 gap-3">
                             <input
@@ -600,21 +510,21 @@ export default function OKRs() {
                               value={novoKr.valor_inicial}
                               onChange={(e) => setNovoKr((prev) => ({ ...prev, valor_inicial: e.target.value }))}
                               placeholder="Valor inicial"
-                              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                             <input
                               type="number"
                               value={novoKr.valor_meta}
                               onChange={(e) => setNovoKr((prev) => ({ ...prev, valor_meta: e.target.value }))}
                               placeholder="Meta *"
-                              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                             <input
                               type="text"
                               value={novoKr.unidade}
                               onChange={(e) => setNovoKr((prev) => ({ ...prev, unidade: e.target.value }))}
                               placeholder="Unidade (ex: gestoras)"
-                              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
                           <input
@@ -622,13 +532,13 @@ export default function OKRs() {
                             value={novoKr.metrica}
                             onChange={(e) => setNovoKr((prev) => ({ ...prev, metrica: e.target.value }))}
                             placeholder="Métrica (opcional)"
-                            className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
+                            className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                           />
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleAdicionarKeyResult(okr.id)}
                               disabled={salvandoNovoKr || !novoKr.descricao.trim() || !novoKr.valor_meta}
-                              className="bg-inverse text-on-inverse px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center gap-2"
+                              className="bg-inverse text-on-inverse h-9 px-4 rounded-[8px] text-[13px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center gap-2"
                             >
                               <Plus size={14} />
                               {salvandoNovoKr ? "Adicionando..." : "Adicionar Key Result"}
@@ -653,29 +563,18 @@ export default function OKRs() {
 
         {/* Empty State */}
         {filteredOKRs.length === 0 && (
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
-            <Target size={48} className="text-rise-fg-4 mx-auto mb-4" />
-            <h3 className="font-semibold text-rise-fg text-[18px] mb-2">
-              Nenhum OKR encontrado
-            </h3>
-            <p className="font-normal text-rise-fg-2 text-[14px] mb-6">
-              Tente ajustar os filtros ou crie um novo OKR
-            </p>
-            <button 
-              onClick={() => setIsModalOpen(true)}
-              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors mx-auto"
-            >
-              <Plus size={20} />
-              Criar Primeiro OKR
-            </button>
-          </div>
+          <EmptyState
+            icon={<Target size={20} />}
+            title="Nenhum OKR encontrado"
+            description="Ajuste os filtros ou crie um novo OKR."
+            action={{ label: "Criar OKR", onClick: () => setIsModalOpen(true) }}
+          />
         )}
-      </div>
 
       {/* Modal - Novo OKR */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-rise-bg/80 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-rise-surface border border-rise-line rounded-lg max-w-[900px] w-full my-8">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] max-w-[900px] w-full my-8">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div className="flex items-center gap-3">
@@ -710,7 +609,7 @@ export default function OKRs() {
                       value={formData.titulo}
                       onChange={(e) => setFormData({ ...formData, titulo: e.target.value })}
                       placeholder="Ex: Aumentar Brand Awareness no mercado B2B"
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     />
                   </div>
 
@@ -723,7 +622,7 @@ export default function OKRs() {
                       required
                       value={formData.departamento}
                       onChange={(e) => setFormData({ ...formData, departamento: e.target.value })}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     >
                       <option value="">Selecione um departamento</option>
                       {departamentos.map((dept) => (
@@ -743,7 +642,7 @@ export default function OKRs() {
                       required
                       value={formData.periodo}
                       onChange={(e) => setFormData({ ...formData, periodo: e.target.value })}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     >
                       <option value="Q1 2026">Q1 2026</option>
                       <option value="Q2 2026">Q2 2026</option>
@@ -762,7 +661,7 @@ export default function OKRs() {
                       required
                       value={formData.responsavel_id}
                       onChange={(e) => setFormData({ ...formData, responsavel_id: e.target.value })}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     >
                       <option value="">Selecione o responsável</option>
                       {usuarios.map((u) => (
@@ -781,7 +680,7 @@ export default function OKRs() {
                       required
                       value={formData.dataInicio}
                       onChange={(e) => setFormData({ ...formData, dataInicio: e.target.value })}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     />
                   </div>
 
@@ -795,7 +694,7 @@ export default function OKRs() {
                       required
                       value={formData.dataFim}
                       onChange={(e) => setFormData({ ...formData, dataFim: e.target.value })}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                      className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                     />
                   </div>
                 </div>
@@ -851,7 +750,7 @@ export default function OKRs() {
                               value={kr.descricao}
                               onChange={(e) => handleKeyResultChange(kr.id, "descricao", e.target.value)}
                               placeholder="Ex: Alcançar 100k seguidores nas redes sociais"
-                              className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none"
+                              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
 
@@ -866,7 +765,7 @@ export default function OKRs() {
                               value={kr.metrica}
                               onChange={(e) => handleKeyResultChange(kr.id, "metrica", e.target.value)}
                               placeholder="Ex: Seguidores"
-                              className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none"
+                              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
 
@@ -881,7 +780,7 @@ export default function OKRs() {
                               value={kr.unidade}
                               onChange={(e) => handleKeyResultChange(kr.id, "unidade", e.target.value)}
                               placeholder="Ex: seguidores, %, R$, leads"
-                              className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none"
+                              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
 
@@ -896,7 +795,7 @@ export default function OKRs() {
                               value={kr.valorInicial}
                               onChange={(e) => handleKeyResultChange(kr.id, "valorInicial", parseFloat(e.target.value) || 0)}
                               placeholder="0"
-                              className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none"
+                              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
 
@@ -911,7 +810,7 @@ export default function OKRs() {
                               value={kr.valorMeta}
                               onChange={(e) => handleKeyResultChange(kr.id, "valorMeta", parseFloat(e.target.value) || 0)}
                               placeholder="100000"
-                              className="w-full bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none"
+                              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg font-normal text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                             />
                           </div>
                         </div>
@@ -932,7 +831,7 @@ export default function OKRs() {
                 </button>
                 <button
                   type="submit"
-                  className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors flex items-center gap-2"
+                  className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center hover:bg-inverse-hover transition-colors flex items-center gap-2"
                 >
                   <Target size={18} />
                   Criar OKR
@@ -942,6 +841,6 @@ export default function OKRs() {
           </div>
         </div>
       )}
-    </div>
+    </Pagina>
   );
 }
