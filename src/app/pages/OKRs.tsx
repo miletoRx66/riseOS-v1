@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, FormEvent, MouseEvent } from "react";
 import { Link } from "react-router";
 import { getOkrs, criarOkr, criarKeyResult, deletarOkr, atualizarProgresso, type OkrDB } from "../../lib/services/okrs";
@@ -59,9 +60,9 @@ export default function OKRs() {
   });
 
   const getStatusColor = (progresso: number) => {
-    if (progresso >= 80) return "#4ADE80";
-    if (progresso >= 50) return "#F5A524";
-    return "#F87171";
+    if (progresso >= 80) return "var(--rise-pos)";
+    if (progresso >= 50) return "var(--rise-warn)";
+    return "var(--rise-neg)";
   };
 
   const getStatusLabel = (progresso: number) => {
@@ -406,7 +407,7 @@ export default function OKRs() {
                   <div className="flex items-start gap-4 flex-1">
                     <div
                       className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: `${dept.cor}20`, color: dept.cor }}
+                      style={{ backgroundColor: `${tint(dept.cor, 0x20)}`, color: dept.cor }}
                     >
                       <Target size={24} />
                     </div>
@@ -422,7 +423,7 @@ export default function OKRs() {
                         <span
                           className="px-3 py-1 rounded-full text-[11px] font-medium"
                           style={{
-                            backgroundColor: `${getStatusColor(okr.progresso)}20`,
+                            backgroundColor: `${tint(getStatusColor(okr.progresso), 0x20)}`,
                             color: getStatusColor(okr.progresso),
                           }}
                         >

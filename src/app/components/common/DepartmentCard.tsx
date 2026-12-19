@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { Link } from "react-router";
 import { Megaphone, Settings, TrendingUp, Package, Users, CheckSquare, FileText, DollarSign, Briefcase, Lightbulb, HeadphonesIcon, Lock } from "lucide-react";
 
@@ -44,7 +45,7 @@ export function DepartmentCard({ id, nome, cor, icon, membros, tarefasAbertas, d
       <div className="flex items-start justify-between mb-4">
         <div
           className="w-12 h-12 rounded-lg flex items-center justify-center"
-          style={{ backgroundColor: locked ? "var(--rise-raised)" : `${cor}20` }}
+          style={{ backgroundColor: locked ? "var(--rise-raised)" : `${tint(cor, 0x20)}` }}
         >
           {locked
             ? <Lock size={20} className="text-rise-fg-4" />

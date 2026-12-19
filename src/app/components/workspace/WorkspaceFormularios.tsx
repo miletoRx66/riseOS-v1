@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useState } from "react";
 import { Plus, FileText, Edit2, Trash2, Copy, Eye } from "lucide-react";
 
@@ -63,7 +64,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
               <div className="flex items-start gap-4 flex-1">
                 <div
                   className="w-12 h-12 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: `${departamento.cor}20`, color: departamento.cor }}
+                  style={{ backgroundColor: `${tint(departamento.cor, 0x20)}`, color: departamento.cor }}
                 >
                   <FileText size={24} />
                 </div>

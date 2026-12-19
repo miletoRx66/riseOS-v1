@@ -1,10 +1,11 @@
+import { tint } from "../../../lib/cor";
 import { useState } from "react";
 import type { Confianca, KrSnapshotDB } from "../../../lib/services/okrs";
 
 export const CONFIANCA: Record<Confianca, { rotulo: string; cor: string }> = {
-  alta: { rotulo: "Confiança alta", cor: "#4ADE80" },
-  media: { rotulo: "Confiança média", cor: "#F5A524" },
-  baixa: { rotulo: "Confiança baixa", cor: "#F87171" },
+  alta: { rotulo: "Confiança alta", cor: "var(--rise-pos)" },
+  media: { rotulo: "Confiança média", cor: "var(--rise-warn)" },
+  baixa: { rotulo: "Confiança baixa", cor: "var(--rise-neg)" },
 };
 
 function dataHora(iso: string): string {
@@ -40,7 +41,7 @@ export function HistoricoCheckins({ pontos, unidade }: { pontos: KrSnapshotDB[];
               {conf && (
                 <span
                   className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
-                  style={{ backgroundColor: `${conf.cor}20`, color: conf.cor }}
+                  style={{ backgroundColor: `${tint(conf.cor, 0x20)}`, color: conf.cor }}
                 >
                   {conf.rotulo}
                 </span>

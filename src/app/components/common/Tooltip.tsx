@@ -49,6 +49,8 @@ export function Tooltip({ content, children, position = "top" }: TooltipProps) {
         ref={triggerRef}
         onMouseEnter={() => setIsVisible(true)}
         onMouseLeave={() => setIsVisible(false)}
+        onFocus={() => setIsVisible(true)}
+        onBlur={() => setIsVisible(false)}
         className="inline-flex"
       >
         {children}
@@ -57,7 +59,8 @@ export function Tooltip({ content, children, position = "top" }: TooltipProps) {
       {isVisible && (
         <div
           ref={tooltipRef}
-          className="fixed z-[1070] px-3 py-2 bg-rise-raised border border-rise-line rounded text-rise-fg font-normal text-[12px] whitespace-nowrap pointer-events-none"
+          role="tooltip"
+          className="fixed z-[1070] px-2.5 py-1.5 bg-inverse text-on-inverse rounded-[6px] font-medium text-[12px] whitespace-nowrap pointer-events-none shadow-lg"
           style={{
             top: `${coords.top}px`,
             left: `${coords.left}px`,

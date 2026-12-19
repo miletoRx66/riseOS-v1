@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useRef } from "react";
 import { paraData } from "../../lib/format";
 import {
@@ -25,14 +26,14 @@ import PipelineParceiros from "./PipelineParceiros";
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const CLIENTE_STATUS = {
-  lead:        { label: "Lead",        color: "#7C9CFF" },
-  prospecto:   { label: "Prospecto",   color: "#F5A524" },
-  qualificado: { label: "Qualificado", color: "#4ACEAD" },
-  ativo:       { label: "Ativo",       color: "#4ADE80" },
+  lead:        { label: "Lead",        color: "var(--rise-info)" },
+  prospecto:   { label: "Prospecto",   color: "var(--rise-warn)" },
+  qualificado: { label: "Qualificado", color: "var(--rise-brand)" },
+  ativo:       { label: "Ativo",       color: "var(--rise-pos)" },
   inativo:     { label: "Inativo",     color: "#555"    },
 };
 
-const PRIORIDADE_COLOR = { baixa: "#7C9CFF", media: "#F5A524", alta: "#F87171" };
+const PRIORIDADE_COLOR = { baixa: "var(--rise-info)", media: "var(--rise-warn)", alta: "var(--rise-neg)" };
 
 function opVE(op: CRMOperacao): number {
   return Number(op.valor_estruturado ?? op.valor) || 0;
@@ -57,7 +58,7 @@ function DistributionProgress({
 }) {
   if (estruturado <= 0) return null;
   const pct = Math.min(Math.round((distribuido / estruturado) * 100), 100);
-  const color = pct >= 100 ? "#4ADE80" : pct >= 50 ? "#4ACEAD" : "#F5A524";
+  const color = pct >= 100 ? "var(--rise-pos)" : pct >= 50 ? "var(--rise-brand)" : "var(--rise-warn)";
 
   if (size === "lg") {
     return (
@@ -445,15 +446,15 @@ export default function DepartamentoComercial() {
                         isActive ? "border-current" : "border-transparent text-rise-fg-4 hover:text-rise-fg-2 hover:bg-rise-raised"
                       }`}
                       style={isActive ? {
-                        backgroundColor: cfg ? `${cfg.color}15` : "var(--rise-raised)",
+                        backgroundColor: cfg ? `${tint(cfg.color, 0x15)}` : "var(--rise-raised)",
                         color: cfg ? cfg.color : "var(--rise-fg)",
-                        borderColor: cfg ? `${cfg.color}40` : "var(--rise-line)",
+                        borderColor: cfg ? `${tint(cfg.color, 0x40)}` : "var(--rise-line)",
                       } : undefined}
                     >
                       {cat === "todos" ? "Todos" : cat === "sem" ? "A classificar" : cfg!.label}
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
                         style={{
-                          backgroundColor: isActive ? (cfg ? `${cfg.color}25` : "var(--rise-line)") : "var(--rise-raised)",
+                          backgroundColor: isActive ? (cfg ? `${tint(cfg.color, 0x25)}` : "var(--rise-line)") : "var(--rise-raised)",
                           color: isActive ? (cfg ? cfg.color : "var(--rise-fg)") : "var(--rise-fg-4)",
                         }}>{count}</span>
                     </button>
@@ -491,14 +492,14 @@ export default function DepartamentoComercial() {
                   <div
                     className="rounded-xl p-3 mb-3 border transition-all"
                     style={{
-                      borderColor: isOver ? stCfg.color : `${stCfg.color}30`,
-                      backgroundColor: isOver ? `${stCfg.color}18` : `${stCfg.color}08`,
+                      borderColor: isOver ? stCfg.color : `${tint(stCfg.color, 0x30)}`,
+                      backgroundColor: isOver ? `${tint(stCfg.color, 0x18)}` : `${tint(stCfg.color, 0x08)}`,
                     }}
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-[13px]" style={{ color: stCfg.color }}>{stCfg.label}</span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                        style={{ backgroundColor: `${stCfg.color}20`, color: stCfg.color }}>
+                        style={{ backgroundColor: `${tint(stCfg.color, 0x20)}`, color: stCfg.color }}>
                         {colClientes.length}
                       </span>
                     </div>
@@ -509,7 +510,7 @@ export default function DepartamentoComercial() {
                     {colClientes.length === 0 ? (
                       <div
                         className="border border-dashed rounded-xl p-5 text-center transition-all"
-                        style={{ borderColor: isOver ? stCfg.color : "var(--rise-line-2)", backgroundColor: isOver ? `${stCfg.color}08` : "transparent" }}
+                        style={{ borderColor: isOver ? stCfg.color : "var(--rise-line-2)", backgroundColor: isOver ? `${tint(stCfg.color, 0x08)}` : "transparent" }}
                       >
                         <p className="text-rise-fg-4 text-[12px]">{isOver ? "Soltar aqui" : "Sem assessores"}</p>
                       </div>
@@ -534,7 +535,7 @@ export default function DepartamentoComercial() {
                             </div>
                             <span className="text-[9px] font-bold px-1.5 py-0.5 rounded flex-shrink-0"
                               style={catCfg
-                                ? { backgroundColor: `${catCfg.color}18`, color: catCfg.color }
+                                ? { backgroundColor: `${tint(catCfg.color, 0x18)}`, color: catCfg.color }
                                 : { backgroundColor: "var(--rise-raised)", color: "var(--rise-fg-4)" }}>
                               {catCfg?.label ?? "A classificar"}
                             </span>
@@ -609,7 +610,7 @@ export default function DepartamentoComercial() {
                       className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-all ${
                         formCliente.categoria_assessor === v ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
                       }`}
-                      style={formCliente.categoria_assessor === v ? { backgroundColor: `${cfg.color}15`, borderColor: `${cfg.color}50`, color: cfg.color } : undefined}>
+                      style={formCliente.categoria_assessor === v ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
                       {cfg.label}
                     </button>
                   ))}
@@ -762,7 +763,7 @@ export default function DepartamentoComercial() {
                       className={`py-2 rounded-lg text-[11px] font-semibold border transition-all ${
                         formOp.status === v ? "border-current" : "bg-rise-raised border-rise-line-2 text-rise-fg-4 hover:border-rise-line-3"
                       }`}
-                      style={formOp.status === v ? { backgroundColor: `${cfg.color}15`, borderColor: `${cfg.color}50`, color: cfg.color } : undefined}>
+                      style={formOp.status === v ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
                       {cfg.label}
                     </button>
                   ))}
@@ -911,9 +912,9 @@ export default function DepartamentoComercial() {
                   <div key={sk} className="flex items-center gap-1 flex-shrink-0">
                     <div className="px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all"
                       style={{
-                        backgroundColor: isCurrent ? sc.color : isPast ? `${sc.color}30` : "var(--rise-raised)",
+                        backgroundColor: isCurrent ? sc.color : isPast ? `${tint(sc.color, 0x30)}` : "var(--rise-raised)",
                         color: isCurrent ? "#000" : isPast ? sc.color : "var(--rise-fg-4)",
-                        border: `1px solid ${isCurrent ? sc.color : isPast ? `${sc.color}40` : "var(--rise-line-2)"}`,
+                        border: `1px solid ${isCurrent ? sc.color : isPast ? `${tint(sc.color, 0x40)}` : "var(--rise-line-2)"}`,
                       }}>
                       {sc.label}
                     </div>
@@ -929,7 +930,7 @@ export default function DepartamentoComercial() {
                 { label: "Cliente",     value: detalheOp.cliente?.nome ?? "—",             color: "#eee" },
                 { label: "Prioridade",  value: detalheOp.prioridade.charAt(0).toUpperCase() + detalheOp.prioridade.slice(1), color: PRIORIDADE_COLOR[detalheOp.prioridade as keyof typeof PRIORIDADE_COLOR] ?? "#eee" },
                 { label: "Responsável", value: detalheOp.responsavel?.nome ?? "—",         color: "#eee" },
-                { label: "Originador",  value: detalheOp.originador?.nome ?? "—",          color: "#8A8A8A" },
+                { label: "Originador",  value: detalheOp.originador?.nome ?? "—",          color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
                   <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
@@ -1092,7 +1093,7 @@ export default function DepartamentoComercial() {
               {[
                 { label: "Status",       value: CLIENTE_STATUS[detalheCliente.status]?.label, color: CLIENTE_STATUS[detalheCliente.status]?.color },
                 { label: "Responsável",  value: detalheCliente.responsavel?.nome ?? "—",      color: "#eee" },
-                { label: "Originador",   value: detalheCliente.originador?.nome ?? "—",       color: "#8A8A8A" },
+                { label: "Originador",   value: detalheCliente.originador?.nome ?? "—",       color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
                   <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
@@ -1113,7 +1114,7 @@ export default function DepartamentoComercial() {
                       className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-all ${
                         ativo ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
                       }`}
-                      style={ativo ? { backgroundColor: `${cfg.color}15`, borderColor: `${cfg.color}50`, color: cfg.color } : undefined}>
+                      style={ativo ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
                       {cfg.label}
                     </button>
                   );
@@ -1165,7 +1166,7 @@ export default function DepartamentoComercial() {
                               <span className="text-pos text-[11px] font-semibold">{fmtValor(opVE(op))}</span>
                             )}
                             <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold"
-                              style={{ backgroundColor: `${stCfg.color}18`, color: stCfg.color }}>
+                              style={{ backgroundColor: `${tint(stCfg.color, 0x18)}`, color: stCfg.color }}>
                               {stCfg.label}
                             </span>
                           </div>

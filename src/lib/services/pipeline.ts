@@ -87,13 +87,13 @@ export interface PipelineComentario {
 
 export const PIPELINE_STATUS: Record<PipelineStatus, { label: string; color: string; bg: string }> = {
   on_hold:                  { label: "On Hold",                  color: "#888",    bg: "rgba(136,136,136,0.12)" },
-  conversa:                 { label: "Em Conversa",              color: "#7C9CFF", bg: "rgba(107,138,255,0.12)" },
-  em_avanco:                { label: "Em Avanço",                color: "#F5A524", bg: "rgba(245,158,11,0.12)" },
-  em_listagem:              { label: "Em Listagem",              color: "#E4739A", bg: "rgba(232,121,249,0.12)" },
-  em_producao:              { label: "Em Produção",              color: "#4ACEAD", bg: "rgba(20,233,188,0.12)" },
-  lancado:                  { label: "Lançado",                  color: "#4ADE80", bg: "rgba(40,217,57,0.12)" },
-  distribuicao_consolidada: { label: "Distribuição Consolidada", color: "#4ADE80", bg: "rgba(4,217,95,0.12)"  },
-  perdido:                  { label: "Perdido",                  color: "#F87171", bg: "rgba(236,93,94,0.12)" },
+  conversa:                 { label: "Em Conversa",              color: "var(--rise-info)", bg: "rgba(107,138,255,0.12)" },
+  em_avanco:                { label: "Em Avanço",                color: "var(--rise-warn)", bg: "rgba(245,158,11,0.12)" },
+  em_listagem:              { label: "Em Listagem",              color: "var(--rise-s4)", bg: "rgba(232,121,249,0.12)" },
+  em_producao:              { label: "Em Produção",              color: "var(--rise-brand)", bg: "rgba(20,233,188,0.12)" },
+  lancado:                  { label: "Lançado",                  color: "var(--rise-pos)", bg: "rgba(40,217,57,0.12)" },
+  distribuicao_consolidada: { label: "Distribuição Consolidada", color: "var(--rise-pos)", bg: "rgba(4,217,95,0.12)"  },
+  perdido:                  { label: "Perdido",                  color: "var(--rise-neg)", bg: "rgba(236,93,94,0.12)" },
 };
 
 export const CLASSIFICACAO_LABEL: Record<Classificacao, string> = {
@@ -103,30 +103,30 @@ export const CLASSIFICACAO_LABEL: Record<Classificacao, string> = {
 };
 
 export const TRILHA_CONFIG: Record<Trilha, { label: string; color: string }> = {
-  infraestrutura: { label: "Infraestrutura",         color: "#7C9CFF" },
-  assessores:     { label: "Comercial & Assessores", color: "#4ACEAD" },
-  fidc_like:      { label: "FIDC Like",              color: "#F5A524" },
+  infraestrutura: { label: "Infraestrutura",         color: "var(--rise-info)" },
+  assessores:     { label: "Comercial & Assessores", color: "var(--rise-brand)" },
+  fidc_like:      { label: "FIDC Like",              color: "var(--rise-warn)" },
 };
 
 export const MODULO_INFRA: Record<ModuloInfra, { label: string; color: string }> = {
-  administracao: { label: "Módulo de Administração",          color: "#7C9CFF" },
-  gestao:        { label: "Módulo de Gestão",                 color: "#4ACEAD" },
-  pagamento:     { label: "Módulo de Pagamento (Pix & Swap)", color: "#E4739A" },
-  distribuicao:  { label: "Módulo de Distribuição",           color: "#F5A524" },
+  administracao: { label: "Módulo de Administração",          color: "var(--rise-info)" },
+  gestao:        { label: "Módulo de Gestão",                 color: "var(--rise-brand)" },
+  pagamento:     { label: "Módulo de Pagamento (Pix & Swap)", color: "var(--rise-s4)" },
+  distribuicao:  { label: "Módulo de Distribuição",           color: "var(--rise-warn)" },
 };
 
 export const TIPO_INTERACAO: Record<TipoInteracao, { label: string; color: string }> = {
   nota:     { label: "Nota",     color: "#888"    },
-  reuniao:  { label: "Reunião",  color: "#7C9CFF" },
-  ligacao:  { label: "Ligação",  color: "#4ACEAD" },
-  whatsapp: { label: "WhatsApp", color: "#4ADE80" },
-  email:    { label: "E-mail",   color: "#F5A524" },
+  reuniao:  { label: "Reunião",  color: "var(--rise-info)" },
+  ligacao:  { label: "Ligação",  color: "var(--rise-brand)" },
+  whatsapp: { label: "WhatsApp", color: "var(--rise-pos)" },
+  email:    { label: "E-mail",   color: "var(--rise-warn)" },
 };
 
 export const IMPACTO_COLOR: Record<Impacto, string> = {
-  alto:  "#F87171",
-  medio: "#F5A524",
-  baixo: "#7C9CFF",
+  alto:  "var(--rise-neg)",
+  medio: "var(--rise-warn)",
+  baixo: "var(--rise-info)",
 };
 
 export async function getParceiros(filtros?: {

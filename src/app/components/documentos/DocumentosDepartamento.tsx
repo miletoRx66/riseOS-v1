@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { ExternalLink, FileText, Loader2, Search } from "lucide-react";
@@ -15,7 +16,7 @@ import { useToast } from "../../context/ToastContext";
  */
 export function DocumentosDepartamento({
   departamentoId,
-  cor = "#4ACEAD",
+  cor = "var(--rise-brand)",
   busca = false,
   limite,
 }: {
@@ -86,7 +87,7 @@ export function DocumentosDepartamento({
               <div className="flex items-center gap-4 min-w-0">
                 <div
                   className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: `${cor}20`, color: cor }}
+                  style={{ backgroundColor: `${tint(cor, 0x20)}`, color: cor }}
                 >
                   <FileText size={20} />
                 </div>

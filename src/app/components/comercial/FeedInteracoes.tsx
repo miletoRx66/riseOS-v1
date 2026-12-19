@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useState } from "react";
 import { Loader2, MessageCircle, Send } from "lucide-react";
 import { TIPO_INTERACAO, type TipoInteracao } from "../../../lib/services/pipeline";
@@ -59,7 +60,7 @@ export function FeedInteracoes({
                 <span className="text-rise-fg-2 text-[13px] font-semibold">{c.usuario?.nome ?? "Usuário"}</span>
                 {c.tipo !== "nota" && (
                   <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
-                    style={{ background: `${t.color}22`, color: t.color }}>
+                    style={{ background: `${tint(t.color, 0x22)}`, color: t.color }}>
                     {t.label}
                   </span>
                 )}
@@ -83,7 +84,7 @@ export function FeedInteracoes({
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                 tipo === v ? "" : "border-transparent text-rise-fg-4 hover:text-rise-fg-2"
               }`}
-              style={tipo === v ? { background: `${cfg.color}18`, borderColor: `${cfg.color}50`, color: cfg.color } : undefined}>
+              style={tipo === v ? { background: `${tint(cfg.color, 0x18)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
               {cfg.label}
             </button>
           ))}

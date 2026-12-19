@@ -1,28 +1,28 @@
 // Brand Colors
 export const COLORS = {
   // Primary
-  primary: "#4ACEAD",
-  primaryDark: "#2FAE8E",
+  primary: "var(--rise-brand)",
+  primaryDark: "var(--rise-brand-bd)",
   primaryLight: "#1ffcd4",
   
   // Success
-  success: "#4ADE80",
+  success: "var(--rise-pos)",
   successLight: "#3ef04e",
   
   // Error
-  error: "#F87171",
+  error: "var(--rise-neg)",
   errorLight: "#ff6b6c",
   
   // Warning
-  warning: "#F5A524",
+  warning: "var(--rise-warn)",
   warningLight: "#fbbf24",
   
   // Info
-  info: "#7C9CFF",
+  info: "var(--rise-info)",
   infoLight: "#8aa4ff",
   
   // Accent
-  accent: "#E4739A",
+  accent: "var(--rise-s4)",
   accentLight: "#f0a0fc",
   
   // Neutrals
@@ -36,7 +36,7 @@ export const COLORS = {
   
   // Text
   text: "#eee",
-  textSecondary: "#8A8A8A",
+  textSecondary: "var(--rise-fg-3)",
   textMuted: "#999",
   textDisabled: "#666",
   
@@ -62,10 +62,10 @@ export const PRIORITY_COLORS = {
 
 // Department Colors
 export const DEPARTMENT_COLORS = {
-  marketing: "#4ADE80",
-  ops: "#4ACEAD",
-  comercial: "#7C9CFF",
-  produto: "#E4739A",
+  marketing: "var(--rise-pos)",
+  ops: "var(--rise-brand)",
+  comercial: "var(--rise-info)",
+  produto: "var(--rise-s4)",
 } as const;
 
 // Status Labels

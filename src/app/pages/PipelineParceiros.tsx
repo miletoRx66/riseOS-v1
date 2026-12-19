@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useRef } from "react";
 import {
   getParceiros, criarParceiro, atualizarParceiro, deletarParceiro,
@@ -26,9 +27,9 @@ const KANBAN_COLUNAS: PipelineStatus[] = [
 ];
 
 const CLASSIFICACAO_COLOR: Record<Classificacao, string> = {
-  originador:   "#4ACEAD",
-  distribuidor: "#7C9CFF",
-  infra_outros: "#E4739A",
+  originador:   "var(--rise-brand)",
+  distribuidor: "var(--rise-info)",
+  infra_outros: "var(--rise-s4)",
 };
 
 const FORM_INICIAL = {
@@ -70,7 +71,7 @@ function CamposModulos({
               className={`px-3 py-2 rounded-lg text-[12px] font-semibold border text-left transition-all ${
                 ativo ? "" : "bg-rise-bg border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
               }`}
-              style={ativo ? { background: `${cfg.color}15`, borderColor: `${cfg.color}50`, color: cfg.color } : undefined}>
+              style={ativo ? { background: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
               {ativo && <span className="mr-1">✓</span>}{cfg.label}
             </button>
           );
@@ -235,7 +236,7 @@ function KanbanCard({
         <div className="flex gap-1 flex-wrap mb-3">
           {p.modulos_infra.map((m) => (
             <span key={m} className="text-[9px] font-semibold px-1.5 py-0.5 rounded"
-              style={{ background: `${MODULO_INFRA[m].color}18`, color: MODULO_INFRA[m].color }}>
+              style={{ background: `${tint(MODULO_INFRA[m].color, 0x18)}`, color: MODULO_INFRA[m].color }}>
               {MODULO_INFRA[m].label.replace("Módulo de ", "")}
             </span>
           ))}
@@ -606,10 +607,10 @@ function ModalDetalhe({
               {/* KPIs financeiros */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { label: "AuM Total",       value: fmtAum(parceiro.aum),                 color: "#4ACEAD" },
-                  { label: "Forecast Anual",  value: fmtForecast(parceiro.forecast_anual),  color: "#4ADE80" },
-                  { label: "Fee Parceiro",    value: fmtForecast(parceiro.fee_parceiro),    color: "#F5A524" },
-                  { label: "Forecast YTD",    value: fmtForecast(parceiro.forecast_ytd),    color: "#7C9CFF" },
+                  { label: "AuM Total",       value: fmtAum(parceiro.aum),                 color: "var(--rise-brand)" },
+                  { label: "Forecast Anual",  value: fmtForecast(parceiro.forecast_anual),  color: "var(--rise-pos)" },
+                  { label: "Fee Parceiro",    value: fmtForecast(parceiro.fee_parceiro),    color: "var(--rise-warn)" },
+                  { label: "Forecast YTD",    value: fmtForecast(parceiro.forecast_ytd),    color: "var(--rise-info)" },
                 ].map((k) => (
                   <div key={k.label} className="bg-rise-bg border border-rise-line-2 rounded-xl p-3">
                     <p className="text-rise-fg-4 text-[11px] mb-1">{k.label}</p>
@@ -624,7 +625,7 @@ function ModalDetalhe({
                 <Row label="Classificação" value={CLASSIFICACAO_LABEL[parceiro.classificacao]} />
                 <Row label="NDA" value={parceiro.nda_assinado ? "✓ Assinado" : "Não assinado"} />
                 <Row label="Contrato" value={parceiro.contrato_assinado ? "✓ Assinado" : "Não assinado"}
-                  valueColor={parceiro.contrato_assinado ? undefined : "#F5A524"} />
+                  valueColor={parceiro.contrato_assinado ? undefined : "var(--rise-warn)"} />
                 <Row label="API em produção" value={parceiro.api_em_uso ? "Sim" : "Não"} />
                 {parceiro.trilha === "infraestrutura" && (
                   <Row label="Módulos"
@@ -637,7 +638,7 @@ function ModalDetalhe({
                 <Row label="Impacto" value={parceiro.impacto.charAt(0).toUpperCase() + parceiro.impacto.slice(1)} valueColor={IMPACTO_COLOR[parceiro.impacto]} />
                 <Row label="Data Inicial" value={fmtData(parceiro.data_inicial)} />
                 <Row label="Estimativa Lançamento" value={fmtData(parceiro.estimativa_lancamento)} />
-                {parceiro.despesas > 0 && <Row label="Despesas" value={fmtForecast(parceiro.despesas)} valueColor="#F87171" />}
+                {parceiro.despesas > 0 && <Row label="Despesas" value={fmtForecast(parceiro.despesas)} valueColor="var(--rise-neg)" />}
               </div>
 
               {parceiro.gargalo && (
@@ -931,14 +932,14 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                   isActive ? "border-current" : "border-transparent text-rise-fg-4 hover:text-rise-fg-2 hover:bg-rise-raised"
                 }`}
                 style={isActive ? {
-                  backgroundColor: cfg ? `${cfg.color}15` : "var(--rise-raised)",
+                  backgroundColor: cfg ? `${tint(cfg.color, 0x15)}` : "var(--rise-raised)",
                   color: cfg ? cfg.color : "var(--rise-fg)",
-                  borderColor: cfg ? `${cfg.color}40` : "var(--rise-line)",
+                  borderColor: cfg ? `${tint(cfg.color, 0x40)}` : "var(--rise-line)",
                 } : undefined}>
                 {m === "todos" ? "Todos os módulos" : m === "sem" ? "A classificar" : cfg!.label}
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
                   style={{
-                    backgroundColor: isActive ? (cfg ? `${cfg.color}25` : "var(--rise-line)") : "var(--rise-raised)",
+                    backgroundColor: isActive ? (cfg ? `${tint(cfg.color, 0x25)}` : "var(--rise-line)") : "var(--rise-raised)",
                     color: isActive ? (cfg ? cfg.color : "var(--rise-fg)") : "var(--rise-fg-4)",
                   }}>{count}</span>
               </button>
@@ -1105,7 +1106,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                 {/* Header coluna */}
                 <div
                   className="flex items-center justify-between px-4 py-3 rounded-t-xl mb-1"
-                  style={{ background: st.bg, borderBottom: `2px solid ${st.color}40` }}
+                  style={{ background: st.bg, borderBottom: `2px solid ${tint(st.color, 0x40)}` }}
                 >
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full" style={{ background: st.color }} />
@@ -1113,7 +1114,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                   </div>
                   <span
                     className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                    style={{ background: st.color + "33", color: st.color }}
+                    style={{ background: tint(st.color, 0x33), color: st.color }}
                   >
                     {cards.length}
                   </span>

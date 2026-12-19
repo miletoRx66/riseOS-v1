@@ -40,30 +40,30 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const ICONS = { success: CheckCircle, error: XCircle, info: Info };
   const COLORS = {
-    success: { bg: "#0d2e1a", border: "#4ADE80", icon: "#4ADE80" },
-    error: { bg: "#2e0d0d", border: "#F87171", icon: "#F87171" },
-    info: { bg: "#0d1f2e", border: "#4ACEAD", icon: "#4ACEAD" },
+    success: "text-pos",
+    error: "text-neg",
+    info: "text-brand",
   };
 
   return (
     <ToastContext.Provider value={ctx}>
       {children}
       {/* Toast container */}
-      <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2 max-w-[360px]">
+      <div aria-live="polite" className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-[9999] flex flex-col gap-2 sm:max-w-[380px]">
         {toasts.map((t) => {
           const Icon = ICONS[t.type];
           const c = COLORS[t.type];
           return (
             <div
               key={t.id}
-              className="flex items-start gap-3 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-sm animate-in slide-in-from-right-4"
-              style={{ backgroundColor: c.bg, borderColor: c.border }}
+              role={t.type === "error" ? "alert" : "status"}
+              className="flex items-start gap-3 px-4 py-3 rounded-[12px] border border-rise-line-3 bg-rise-raised shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45)] animate-in slide-in-from-right-4"
             >
-              <Icon size={18} style={{ color: c.icon }} className="flex-shrink-0 mt-0.5" />
+              <Icon size={18} className={`flex-shrink-0 mt-0.5 ${c}`} />
               <p className="text-rise-fg text-[13px] font-normal flex-1 leading-relaxed">
                 {t.message}
               </p>
-              <button onClick={() => dismiss(t.id)} className="text-rise-fg-4 hover:text-rise-fg transition-colors flex-shrink-0">
+              <button type="button" aria-label="Fechar" onClick={() => dismiss(t.id)} className="text-rise-fg-4 hover:text-rise-fg transition-colors flex-shrink-0">
                 <X size={14} />
               </button>
             </div>

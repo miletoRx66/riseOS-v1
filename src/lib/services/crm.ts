@@ -8,18 +8,18 @@ const db = (table: string) => (supabase.from as any)(table);
 export type CRMSegmento = "b2b_ofertas" | "b2b_infra" | "b2c";
 
 export const SEGMENTO_CONFIG: Record<CRMSegmento, { label: string; color: string }> = {
-  b2b_ofertas: { label: "B2B Ofertas", color: "#4ACEAD" },
-  b2b_infra:   { label: "B2B Infra",   color: "#7C9CFF" },
-  b2c:         { label: "B2C",         color: "#F5A524" },
+  b2b_ofertas: { label: "B2B Ofertas", color: "var(--rise-brand)" },
+  b2b_infra:   { label: "B2B Infra",   color: "var(--rise-info)" },
+  b2c:         { label: "B2C",         color: "var(--rise-warn)" },
 };
 
 // Classificação qualitativa dos assessores (PRD Comercial & CRM, Módulo 2)
 export type CategoriaAssessor = "nativo" | "comprometido" | "potencial";
 
 export const CATEGORIA_ASSESSOR: Record<CategoriaAssessor, { label: string; color: string; descricao: string }> = {
-  nativo:       { label: "Nativo",       color: "#4ACEAD", descricao: "Opera exclusivamente dentro da esteira Rise" },
-  comprometido: { label: "Comprometido", color: "#7C9CFF", descricao: "Possui carteira alocada e fluxo contínuo" },
-  potencial:    { label: "Potencial",    color: "#F5A524", descricao: "Em fase de ativação ou mapeamento de base" },
+  nativo:       { label: "Nativo",       color: "var(--rise-brand)", descricao: "Opera exclusivamente dentro da esteira Rise" },
+  comprometido: { label: "Comprometido", color: "var(--rise-info)", descricao: "Possui carteira alocada e fluxo contínuo" },
+  potencial:    { label: "Potencial",    color: "var(--rise-warn)", descricao: "Em fase de ativação ou mapeamento de base" },
 };
 
 export interface CRMCliente {
@@ -56,11 +56,11 @@ export type CRMOpStatus =
   | "encerrada";
 
 export const OP_STATUS_CONFIG: Record<CRMOpStatus, { label: string; color: string }> = {
-  em_estruturacao: { label: "Em Estruturação", color: "#7C9CFF" },
-  lancada:         { label: "Lançada",          color: "#F5A524" },
-  distribuindo:    { label: "Distribuindo",      color: "#4ACEAD" },
-  meta_atingida:   { label: "Meta Atingida",     color: "#4ADE80" },
-  pausada:         { label: "Pausada",           color: "#F87171" },
+  em_estruturacao: { label: "Em Estruturação", color: "var(--rise-info)" },
+  lancada:         { label: "Lançada",          color: "var(--rise-warn)" },
+  distribuindo:    { label: "Distribuindo",      color: "var(--rise-brand)" },
+  meta_atingida:   { label: "Meta Atingida",     color: "var(--rise-pos)" },
+  pausada:         { label: "Pausada",           color: "var(--rise-neg)" },
   encerrada:       { label: "Encerrada",         color: "#555"    },
 };
 

@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useRef, ChangeEvent, DragEvent } from "react";
 import { paraData } from "../../lib/format";
 import { estaAtrasada, hojeISO } from "../../lib/indicadoresTarefas";
@@ -12,9 +13,9 @@ import Papa from "papaparse";
 import { useAuth } from "../context/AuthContext";
 
 const KANBAN_COLUMNS = [
-  { status: "planejamento", label: "Planejamento", color: "#7C9CFF" },
-  { status: "em-andamento", label: "Em Andamento", color: "#4ADE80" },
-  { status: "concluido",    label: "Concluído",    color: "#8A8A8A" },
+  { status: "planejamento", label: "Planejamento", color: "var(--rise-info)" },
+  { status: "em-andamento", label: "Em Andamento", color: "var(--rise-pos)" },
+  { status: "concluido",    label: "Concluído",    color: "var(--rise-fg-3)" },
 ] as const;
 
 interface CSVTarefa {
@@ -643,8 +644,8 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                 <div
                   className="rounded-xl p-3.5 mb-3 border transition-colors"
                   style={{
-                    backgroundColor: `${col.color}08`,
-                    borderColor: isOver || isHighlighted ? col.color : `${col.color}30`,
+                    backgroundColor: `${tint(col.color, 0x08)}`,
+                    borderColor: isOver || isHighlighted ? col.color : `${tint(col.color, 0x30)}`,
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -656,7 +657,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                     </div>
                     <span
                       className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: `${col.color}20`, color: col.color }}
+                      style={{ backgroundColor: `${tint(col.color, 0x20)}`, color: col.color }}
                     >
                       {colTasks.length}
                     </span>
@@ -894,8 +895,8 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                                   <span
                                     className="px-2 py-1 rounded text-[11px] font-medium"
                                     style={{
-                                      backgroundColor: `${dept?.cor ?? "#4ACEAD"}20`,
-                                      color: dept?.cor ?? "#4ACEAD",
+                                      backgroundColor: `${tint(dept?.cor ?? "var(--rise-brand)", 0x20)}`,
+                                      color: dept?.cor ?? "var(--rise-brand)",
                                     }}
                                   >
                                     {dept?.nome ?? task.departamento}

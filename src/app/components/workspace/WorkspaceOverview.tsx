@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useState, useEffect } from "react";
 import { Users, CheckSquare, FileText, TrendingUp, Target, Zap } from "lucide-react";
 import { getTarefas, type TarefaDB } from "../../../lib/services/tarefas";
@@ -36,42 +37,42 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
       label: "Membros do Time",
       valor: departamento.membros,
       icon: Users,
-      cor: "#4ACEAD",
+      cor: "var(--rise-brand)",
       descricao: "colaboradores ativos",
     },
     {
       label: "Tarefas em Andamento",
       valor: tarefasEmAndamento,
       icon: CheckSquare,
-      cor: "#4ADE80",
+      cor: "var(--rise-pos)",
       descricao: "tarefas ativas",
     },
     {
       label: "Tarefas Concluídas",
       valor: tarefasConcluidas,
       icon: TrendingUp,
-      cor: "#7C9CFF",
+      cor: "var(--rise-info)",
       descricao: "tarefas finalizadas",
     },
     {
       label: "Documentos",
       valor: departamento.documentos,
       icon: FileText,
-      cor: "#E4739A",
+      cor: "var(--rise-s4)",
       descricao: "documentos disponíveis",
     },
     {
       label: "OKRs Ativos",
       valor: okrs.length,
       icon: Target,
-      cor: "#F5A524",
+      cor: "var(--rise-warn)",
       descricao: `${progressoMedioOKRs.toFixed(0)}% de progresso médio`,
     },
     {
       label: "Automações",
       valor: 0,
       icon: Zap,
-      cor: "#F87171",
+      cor: "var(--rise-neg)",
       descricao: "automações configuradas",
     },
   ];
@@ -106,7 +107,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
                 <div className="flex items-start justify-between mb-4">
                   <div
                     className="w-12 h-12 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: `${stat.cor}20` }}
+                    style={{ backgroundColor: `${tint(stat.cor, 0x20)}` }}
                   >
                     <Icon size={24} style={{ color: stat.cor }} />
                   </div>

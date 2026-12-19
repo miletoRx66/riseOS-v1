@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { getDepartamentosComStats, type DepartamentoComStats } from "../../lib/services/departamentos";
@@ -126,7 +127,7 @@ export default function DepartamentoDetail() {
           <div className="flex items-center gap-4">
             <div
               className="w-16 h-16 rounded-lg flex items-center justify-center text-[32px]"
-              style={{ backgroundColor: `${departamento.cor}20`, color: departamento.cor }}
+              style={{ backgroundColor: `${tint(departamento.cor, 0x20)}`, color: departamento.cor }}
             >
               {departamento.nome[0]}
             </div>

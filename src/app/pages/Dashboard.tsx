@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { MetricCard } from "../components/common/MetricCard";
@@ -145,10 +146,10 @@ export default function Dashboard() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Planejamento", status: "planejamento", color: "#7C9CFF", icon: Clock },
-                { label: "Em Andamento", status: "em-andamento", color: "#4ADE80", icon: TrendingUp },
-                { label: "Concluído", status: "concluido", color: "#4ACEAD", icon: CheckCircle },
-                { label: "Atrasadas", status: "_atrasadas", color: "#F87171", icon: AlertCircle },
+                { label: "Planejamento", status: "planejamento", color: "var(--rise-info)", icon: Clock },
+                { label: "Em Andamento", status: "em-andamento", color: "var(--rise-pos)", icon: TrendingUp },
+                { label: "Concluído", status: "concluido", color: "var(--rise-brand)", icon: CheckCircle },
+                { label: "Atrasadas", status: "_atrasadas", color: "var(--rise-neg)", icon: AlertCircle },
               ].map(({ label, status, color, icon: Icon }) => {
                 const count = status === "_atrasadas"
                   ? atrasadas
@@ -233,10 +234,10 @@ export default function Dashboard() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "Tarefas", icon: TrendingUp, color: "#4ADE80", to: "/tarefas", desc: "Gerenciar tarefas" },
-                { label: "OKRs", icon: CheckCircle, color: "#4ACEAD", to: "/okrs", desc: "Objetivos e resultados" },
-                { label: "Relatórios", icon: FileText, color: "#7C9CFF", to: "/relatorios", desc: "Análises e métricas" },
-                { label: "Departamentos", icon: Building2, color: "#E4739A", to: "/departamentos", desc: "Gestão de times" },
+                { label: "Tarefas", icon: TrendingUp, color: "var(--rise-pos)", to: "/tarefas", desc: "Gerenciar tarefas" },
+                { label: "OKRs", icon: CheckCircle, color: "var(--rise-brand)", to: "/okrs", desc: "Objetivos e resultados" },
+                { label: "Relatórios", icon: FileText, color: "var(--rise-info)", to: "/relatorios", desc: "Análises e métricas" },
+                { label: "Departamentos", icon: Building2, color: "var(--rise-s4)", to: "/departamentos", desc: "Gestão de times" },
               ].map(({ label, icon: Icon, color, to, desc }) => (
                 <Link
                   key={label}
@@ -245,7 +246,7 @@ export default function Dashboard() {
                 >
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center mb-3"
-                    style={{ backgroundColor: `${color}20` }}
+                    style={{ backgroundColor: `${tint(color, 0x20)}` }}
                   >
                     <Icon size={20} style={{ color }} />
                   </div>

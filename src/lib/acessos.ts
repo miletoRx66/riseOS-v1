@@ -7,17 +7,17 @@ export const ACESSOS = ["admin", "manager", "member", "viewer"] as const;
 export type Acesso = (typeof ACESSOS)[number];
 
 export const ACESSO_CONFIG: Record<Acesso | "nenhum", { label: string; descricao: string; color: string }> = {
-  admin:   { label: "Administrador", descricao: "Vê e edita todos os departamentos e gerencia usuários", color: "#4ACEAD" },
-  manager: { label: "Gestor",        descricao: "Edita o próprio departamento e vê os demais",          color: "#7C9CFF" },
-  member:  { label: "Membro",        descricao: "Edita o próprio departamento e vê os demais",          color: "#F5A524" },
-  viewer:  { label: "Leitor",        descricao: "Apenas visualiza",                                     color: "#8A8A8A" },
-  nenhum:  { label: "Sem acesso",    descricao: "Ainda sem permissão definida",                         color: "#F87171" },
+  admin:   { label: "Administrador", descricao: "Vê e edita todos os departamentos e gerencia usuários", color: "var(--rise-brand)" },
+  manager: { label: "Gestor",        descricao: "Edita o próprio departamento e vê os demais",          color: "var(--rise-info)" },
+  member:  { label: "Membro",        descricao: "Edita o próprio departamento e vê os demais",          color: "var(--rise-warn)" },
+  viewer:  { label: "Leitor",        descricao: "Apenas visualiza",                                     color: "var(--rise-fg-3)" },
+  nenhum:  { label: "Sem acesso",    descricao: "Ainda sem permissão definida",                         color: "var(--rise-neg)" },
 };
 
 export const STATUS_USUARIO_CONFIG = {
-  ativo:            { label: "Ativo",            color: "#4ADE80" },
-  convite_pendente: { label: "Convite pendente", color: "#F5A524" },
-  desativado:       { label: "Desativado",       color: "#F87171" },
+  ativo:            { label: "Ativo",            color: "var(--rise-pos)" },
+  convite_pendente: { label: "Convite pendente", color: "var(--rise-warn)" },
+  desativado:       { label: "Desativado",       color: "var(--rise-neg)" },
 } as const;
 
 export interface FormularioUsuario {

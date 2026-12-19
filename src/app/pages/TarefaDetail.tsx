@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import { getTarefaById, atualizarTarefa, type TarefaDB } from "../../lib/services/tarefas";
@@ -199,11 +200,11 @@ export default function TarefaDetail() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "planejamento": return "#7C9CFF";
-      case "em-andamento": return "#4ADE80";
-      case "concluido": return "#8A8A8A";
-      case "pausado": return "#F87171";
-      default: return "#8A8A8A";
+      case "planejamento": return "var(--rise-info)";
+      case "em-andamento": return "var(--rise-pos)";
+      case "concluido": return "var(--rise-fg-3)";
+      case "pausado": return "var(--rise-neg)";
+      default: return "var(--rise-fg-3)";
     }
   };
 
@@ -219,10 +220,10 @@ export default function TarefaDetail() {
 
   const getPrioridadeColor = (prioridade: string) => {
     switch (prioridade) {
-      case "alta": return "#F87171";
-      case "media": return "#F5A524";
-      case "baixa": return "#7C9CFF";
-      default: return "#8A8A8A";
+      case "alta": return "var(--rise-neg)";
+      case "media": return "var(--rise-warn)";
+      case "baixa": return "var(--rise-info)";
+      default: return "var(--rise-fg-3)";
     }
   };
 
@@ -410,7 +411,7 @@ export default function TarefaDetail() {
                 <span
                   className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    backgroundColor: `${departamento?.cor}20`,
+                    backgroundColor: `${tint(departamento?.cor, 0x20)}`,
                     color: departamento?.cor,
                   }}
                 >
@@ -419,7 +420,7 @@ export default function TarefaDetail() {
                 <span
                   className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    backgroundColor: `${getStatusColor(tarefa.status)}20`,
+                    backgroundColor: `${tint(getStatusColor(tarefa.status), 0x20)}`,
                     color: getStatusColor(tarefa.status),
                   }}
                 >
@@ -451,7 +452,7 @@ export default function TarefaDetail() {
                 <span
                   className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
-                    backgroundColor: `${getPrioridadeColor(tarefa.prioridade)}20`,
+                    backgroundColor: `${tint(getPrioridadeColor(tarefa.prioridade), 0x20)}`,
                     color: getPrioridadeColor(tarefa.prioridade),
                   }}
                 >

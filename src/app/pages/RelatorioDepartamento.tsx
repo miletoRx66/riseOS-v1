@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router";
 import { getDepartamentosComStats, type DepartamentoComStats } from "../../lib/services/departamentos";
@@ -95,7 +96,7 @@ export default function RelatorioDepartamento() {
             <div className="flex items-center gap-4">
               <div
                 className="w-16 h-16 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${dept.cor}20`, color: dept.cor }}
+                style={{ backgroundColor: `${tint(dept.cor, 0x20)}`, color: dept.cor }}
               >
                 <span className="font-bold text-[24px]">
                   {dept.nome[0]}
@@ -137,7 +138,7 @@ export default function RelatorioDepartamento() {
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${dept.cor}15` }}
+                style={{ backgroundColor: `${tint(dept.cor, 0x15)}` }}
               >
                 <Users size={20} style={{ color: dept.cor }} />
               </div>
@@ -154,7 +155,7 @@ export default function RelatorioDepartamento() {
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${dept.cor}15` }}
+                style={{ backgroundColor: `${tint(dept.cor, 0x15)}` }}
               >
                 <CheckCircle2 size={20} style={{ color: dept.cor }} />
               </div>
@@ -177,7 +178,7 @@ export default function RelatorioDepartamento() {
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${dept.cor}15` }}
+                style={{ backgroundColor: `${tint(dept.cor, 0x15)}` }}
               >
                 <Clock size={20} style={{ color: dept.cor }} />
               </div>
@@ -194,7 +195,7 @@ export default function RelatorioDepartamento() {
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${dept.cor}15` }}
+                style={{ backgroundColor: `${tint(dept.cor, 0x15)}` }}
               >
                 <FileText size={20} style={{ color: dept.cor }} />
               </div>
@@ -362,7 +363,7 @@ export default function RelatorioDepartamento() {
                     style={{
                       height: `${(item.valor / maxTrend) * 100}%`,
                       minHeight: item.valor > 0 ? 4 : 0,
-                      backgroundColor: item.atual ? dept.cor : `${dept.cor}40`,
+                      backgroundColor: item.atual ? dept.cor : `${tint(dept.cor, 0x40)}`,
                     }}
                   />
                 </div>
@@ -396,10 +397,10 @@ export default function RelatorioDepartamento() {
                       style={{
                         backgroundColor:
                           tarefa.status === "concluido"
-                            ? "#8A8A8A"
+                            ? "var(--rise-fg-3)"
                             : tarefa.status === "em-andamento"
-                            ? "#4ADE80"
-                            : "#7C9CFF",
+                            ? "var(--rise-pos)"
+                            : "var(--rise-info)",
                       }}
                     />
                     <div className="flex-1">

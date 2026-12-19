@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { AvatarIniciais } from "../components/common/AvatarIniciais";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router";
@@ -88,7 +89,7 @@ export default function Workspace() {
             <div className="flex items-center gap-4">
               <div
                 className="w-16 h-16 rounded-lg flex items-center justify-center"
-                style={{ backgroundColor: `${departamento.cor}20`, color: departamento.cor }}
+                style={{ backgroundColor: `${tint(departamento.cor, 0x20)}`, color: departamento.cor }}
               >
                 {departamento.nome[0]}
               </div>

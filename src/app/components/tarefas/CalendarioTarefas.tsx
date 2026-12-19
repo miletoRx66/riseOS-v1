@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -7,10 +8,10 @@ import { gradeDoMes, isoLocal } from "../../../lib/calendario";
 const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const COR_STATUS: Record<string, string> = {
-  planejamento: "#7C9CFF",
-  "em-andamento": "#4ADE80",
-  pausado: "#F5A524",
-  concluido: "#8a8a8a",
+  planejamento: "var(--rise-info)",
+  "em-andamento": "var(--rise-pos)",
+  pausado: "var(--rise-warn)",
+  concluido: "var(--rise-fg-3)",
 };
 const MAX_POR_DIA = 3;
 
@@ -85,14 +86,14 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
               <div className={`text-right text-[11px] mb-1 ${d.iso === hojeIso ? "text-brand font-bold" : "text-rise-fg-3"}`}>{d.dia}</div>
               <div className="space-y-0.5">
                 {visiveis.map((t) => {
-                  const cor = COR_STATUS[t.status] ?? "#7C9CFF";
+                  const cor = COR_STATUS[t.status] ?? "var(--rise-info)";
                   return (
                     <Link
                       key={t.id}
                       to={`/tarefas/${t.id}`}
                       title={`${t.titulo}${t.responsavel ? ` · ${t.responsavel.nome}` : ""}`}
                       className={`block truncate text-[10px] leading-tight px-1.5 py-0.5 rounded border ${t.status === "concluido" ? "line-through" : ""}`}
-                      style={{ background: `${cor}22`, color: cor, borderColor: `${cor}44` }}
+                      style={{ background: `${tint(cor, 0x22)}`, color: cor, borderColor: `${tint(cor, 0x44)}` }}
                     >
                       {t.titulo}
                     </Link>

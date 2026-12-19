@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import { LinksPublicosModal } from "../components/tickets/LinksPublicosModal";
 import { AnexosTicket } from "../components/tickets/AnexosTicket";
@@ -17,24 +18,24 @@ import {
 // ── Config ────────────────────────────────────────────────────────────────────
 
 const TIPO_CONFIG = {
-  incidente:  { label: "Incidente",   icon: AlertTriangle, color: "#F87171" },
-  bug:        { label: "Bug",         icon: Bug,           color: "#F5A524" },
-  solicitacao:{ label: "Solicitação", icon: Wrench,        color: "#7C9CFF" },
-  melhoria:   { label: "Melhoria",    icon: Lightbulb,     color: "#4ACEAD" },
+  incidente:  { label: "Incidente",   icon: AlertTriangle, color: "var(--rise-neg)" },
+  bug:        { label: "Bug",         icon: Bug,           color: "var(--rise-warn)" },
+  solicitacao:{ label: "Solicitação", icon: Wrench,        color: "var(--rise-info)" },
+  melhoria:   { label: "Melhoria",    icon: Lightbulb,     color: "var(--rise-brand)" },
 };
 
 const STATUS_CONFIG = {
-  aberto:       { label: "Aberto",       color: "#F87171" },
-  em_analise:   { label: "Em Análise",   color: "#F5A524" },
-  em_progresso: { label: "Em Progresso", color: "#7C9CFF" },
-  resolvido:    { label: "Resolvido",    color: "#4ADE80" },
+  aberto:       { label: "Aberto",       color: "var(--rise-neg)" },
+  em_analise:   { label: "Em Análise",   color: "var(--rise-warn)" },
+  em_progresso: { label: "Em Progresso", color: "var(--rise-info)" },
+  resolvido:    { label: "Resolvido",    color: "var(--rise-pos)" },
   fechado:      { label: "Fechado",      color: "#555"    },
 };
 
 const PRIORIDADE_CONFIG = {
-  baixa:   { label: "Baixa",    color: "#7C9CFF" },
-  media:   { label: "Média",    color: "#F5A524" },
-  alta:    { label: "Alta",     color: "#F87171" },
+  baixa:   { label: "Baixa",    color: "var(--rise-info)" },
+  media:   { label: "Média",    color: "var(--rise-warn)" },
+  alta:    { label: "Alta",     color: "var(--rise-neg)" },
   critica: { label: "Crítica",  color: "#ff0040" },
 };
 
@@ -173,9 +174,9 @@ export default function Tickets() {
         {/* KPIs */}
         <div className="grid grid-cols-3 gap-4 mb-6">
           {[
-            { label: "Abertos",   value: counts.abertos,   color: "#F87171" },
+            { label: "Abertos",   value: counts.abertos,   color: "var(--rise-neg)" },
             { label: "Críticos",  value: counts.criticos,  color: "#ff0040" },
-            { label: "Resolvidos",value: counts.resolvidos, color: "#4ADE80" },
+            { label: "Resolvidos",value: counts.resolvidos, color: "var(--rise-pos)" },
           ].map((k) => (
             <div key={k.label} className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
               <p className="text-rise-fg-4 text-[12px] mb-1">{k.label}</p>
@@ -223,13 +224,13 @@ export default function Tickets() {
           <div className="flex gap-4 overflow-x-auto pb-6">
             {porStatus.map((col) => (
               <div key={col.status} className="flex-shrink-0" style={{ width: "280px" }}>
-                <div className="rounded-xl p-3 mb-3 border" style={{ borderColor: `${col.color}30`, backgroundColor: `${col.color}08` }}>
+                <div className="rounded-xl p-3 mb-3 border" style={{ borderColor: `${tint(col.color, 0x30)}`, backgroundColor: `${tint(col.color, 0x08)}` }}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col.color }} />
                       <span className="font-semibold text-[13px]" style={{ color: col.color }}>{col.label}</span>
                     </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: `${col.color}20`, color: col.color }}>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: `${tint(col.color, 0x20)}`, color: col.color }}>
                       {col.items.length}
                     </span>
                   </div>
@@ -257,7 +258,7 @@ export default function Tickets() {
                               {TIPO_CONFIG[ticket.tipo]?.label}
                             </span>
                           </div>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ backgroundColor: `${priorColor}20`, color: priorColor }}>
+                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ backgroundColor: `${tint(priorColor, 0x20)}`, color: priorColor }}>
                             {PRIORIDADE_CONFIG[ticket.prioridade]?.label}
                           </span>
                         </div>
@@ -429,7 +430,7 @@ export default function Tickets() {
                 { label: "Status",      value: STATUS_CONFIG[detalhe.status]?.label,          color: STATUS_CONFIG[detalhe.status]?.color },
                 { label: "Prioridade",  value: PRIORIDADE_CONFIG[detalhe.prioridade]?.label,  color: PRIORIDADE_CONFIG[detalhe.prioridade]?.color },
                 { label: "Responsável", value: detalhe.responsavel?.nome ?? "—",              color: "#eee" },
-                { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "#8A8A8A" },
+                { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
                   <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>

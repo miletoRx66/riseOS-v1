@@ -124,7 +124,7 @@ export default function TarefasRecorrencias() {
                           className="px-2 py-1 rounded text-[12px] font-medium"
                           style={{
                             backgroundColor: r.ativo ? "#28d93920" : "#6B8AFF20",
-                            color: r.ativo ? "#4ADE80" : "#7C9CFF",
+                            color: r.ativo ? "var(--rise-pos)" : "var(--rise-info)",
                           }}
                         >
                           {r.ativo ? "Ativa" : "Pausada"}

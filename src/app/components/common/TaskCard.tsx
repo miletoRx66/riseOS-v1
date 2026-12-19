@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { Calendar, User, AlertCircle, Repeat } from "lucide-react";
 import { Link } from "react-router";
 import { paraData } from "../../../lib/format";
@@ -17,16 +18,16 @@ interface TaskCardProps {
 }
 
 const statusColors = {
-  "planejamento": "#7C9CFF",
-  "em-andamento": "#4ADE80",
-  "concluido": "#8A8A8A",
-  "pausado": "#F87171",
+  "planejamento": "var(--rise-info)",
+  "em-andamento": "var(--rise-pos)",
+  "concluido": "var(--rise-fg-3)",
+  "pausado": "var(--rise-neg)",
 };
 
 const prioridadeColors = {
-  "alta": "#F87171",
-  "media": "#F5A524",
-  "baixa": "#7C9CFF",
+  "alta": "var(--rise-neg)",
+  "media": "var(--rise-warn)",
+  "baixa": "var(--rise-info)",
 };
 
 const statusLabels = {
@@ -37,8 +38,8 @@ const statusLabels = {
 };
 
 export function TaskCard({ id, titulo, departamento, status, prioridade, responsavel, prazo, descricao, recorrente, etapa }: TaskCardProps) {
-  const statusColor = statusColors[status as keyof typeof statusColors] || "#7C9CFF";
-  const prioridadeColor = prioridadeColors[prioridade as keyof typeof prioridadeColors] || "#7C9CFF";
+  const statusColor = statusColors[status as keyof typeof statusColors] || "var(--rise-info)";
+  const prioridadeColor = prioridadeColors[prioridade as keyof typeof prioridadeColors] || "var(--rise-info)";
   const statusLabel = statusLabels[status as keyof typeof statusLabels] || status;
   const departamentoLabel = departamento;
 
@@ -61,14 +62,14 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
             <div className="flex items-center gap-2">
               <span
                 className="px-2 py-1 rounded text-[12px] font-medium"
-                style={{ backgroundColor: `${statusColor}20`, color: statusColor }}
+                style={{ backgroundColor: `${tint(statusColor, 0x20)}`, color: statusColor }}
               >
                 {statusLabel}
               </span>
               {etapa && (
                 <span
                   className="px-2 py-1 rounded text-[12px] font-medium"
-                  style={{ backgroundColor: `${etapa.cor}20`, color: etapa.cor }}
+                  style={{ backgroundColor: `${tint(etapa.cor, 0x20)}`, color: etapa.cor }}
                   title="Etapa do departamento"
                 >
                   {etapa.label}

@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useState } from "react";
 import { Plus, Target, Calendar, TrendingUp, Edit2, Trash2 } from "lucide-react";
 
@@ -64,9 +65,9 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
     filtro === "todos" ? objetivos : objetivos.filter((obj) => obj.tipo === filtro);
 
   const getCorProgresso = (progresso: number) => {
-    if (progresso >= 80) return "#4ADE80";
-    if (progresso >= 50) return "#F5A524";
-    return "#F87171";
+    if (progresso >= 80) return "var(--rise-pos)";
+    if (progresso >= 50) return "var(--rise-warn)";
+    return "var(--rise-neg)";
   };
 
   return (
@@ -128,7 +129,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
                 <div className="flex items-start gap-4 flex-1">
                   <div
                     className="w-12 h-12 rounded-lg flex items-center justify-center"
-                    style={{ backgroundColor: `${departamento.cor}20`, color: departamento.cor }}
+                    style={{ backgroundColor: `${tint(departamento.cor, 0x20)}`, color: departamento.cor }}
                   >
                     <Target size={24} />
                   </div>

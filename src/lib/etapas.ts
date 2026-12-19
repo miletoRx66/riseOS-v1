@@ -3,10 +3,10 @@
 export type StatusBase = "planejamento" | "em-andamento" | "pausado" | "concluido";
 
 export const STATUS_BASE: { valor: StatusBase; rotulo: string; cor: string }[] = [
-  { valor: "planejamento", rotulo: "Planejamento", cor: "#7C9CFF" },
-  { valor: "em-andamento", rotulo: "Em Andamento", cor: "#4ADE80" },
-  { valor: "pausado", rotulo: "Pausado", cor: "#F5A524" },
-  { valor: "concluido", rotulo: "Concluído", cor: "#8A8A8A" },
+  { valor: "planejamento", rotulo: "Planejamento", cor: "var(--rise-info)" },
+  { valor: "em-andamento", rotulo: "Em Andamento", cor: "var(--rise-pos)" },
+  { valor: "pausado", rotulo: "Pausado", cor: "var(--rise-warn)" },
+  { valor: "concluido", rotulo: "Concluído", cor: "var(--rise-fg-3)" },
 ];
 
 export interface Etapa {

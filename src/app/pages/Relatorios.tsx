@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 
@@ -222,7 +223,7 @@ export default function Relatorios() {
                 const TrendIcon =
                   dept.trend === "up" ? TrendingUp : dept.trend === "down" ? TrendingDown : null;
                 const trendColor =
-                  dept.trend === "up" ? "#4ADE80" : dept.trend === "down" ? "#F87171" : "#8A8A8A";
+                  dept.trend === "up" ? "var(--rise-pos)" : dept.trend === "down" ? "var(--rise-neg)" : "var(--rise-fg-3)";
 
                 return (
                   <div key={dept.id} className="group">
@@ -230,7 +231,7 @@ export default function Relatorios() {
                       <div className="flex items-center gap-3">
                         <div
                           className="w-10 h-10 rounded-lg flex items-center justify-center"
-                          style={{ backgroundColor: `${dept.cor}20` }}
+                          style={{ backgroundColor: `${tint(dept.cor, 0x20)}` }}
                         >
                           <span
                             className="font-semibold text-[14px]"
@@ -418,7 +419,7 @@ export default function Relatorios() {
                   <div className="flex items-center gap-3 mb-4">
                     <div
                       className="w-12 h-12 rounded-lg flex items-center justify-center"
-                      style={{ backgroundColor: `${dept.cor}20` }}
+                      style={{ backgroundColor: `${tint(dept.cor, 0x20)}` }}
                     >
                       <span
                         className="font-semibold text-[16px]"

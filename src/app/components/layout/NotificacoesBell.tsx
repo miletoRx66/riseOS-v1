@@ -1,3 +1,4 @@
+import { tint } from "../../../lib/cor";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import {
@@ -13,14 +14,14 @@ import {
 } from "../../../lib/services/notificacoes";
 
 const NOTIF_CONFIG: Record<string, { icon: typeof Bell; cor: string }> = {
-  nova_mensagem:  { icon: MessageSquare, cor: "#4ACEAD" },
-  novo_comentario:{ icon: MessageCircle, cor: "#7C9CFF" },
-  okr_atualizado: { icon: Target,        cor: "#E4739A" },
-  novo_documento: { icon: FileText,      cor: "#F5A524" },
-  tarefa_atrasada:{ icon: AlertCircle,   cor: "#F87171" },
-  mencao:         { icon: AtSign,        cor: "#4ACEAD" },
-  subtarefa_atribuida: { icon: ListChecks, cor: "#7C9CFF" },
-  ticket_publico: { icon: Ticket,        cor: "#F5A524" },
+  nova_mensagem:  { icon: MessageSquare, cor: "var(--rise-brand)" },
+  novo_comentario:{ icon: MessageCircle, cor: "var(--rise-info)" },
+  okr_atualizado: { icon: Target,        cor: "var(--rise-s4)" },
+  novo_documento: { icon: FileText,      cor: "var(--rise-warn)" },
+  tarefa_atrasada:{ icon: AlertCircle,   cor: "var(--rise-neg)" },
+  mencao:         { icon: AtSign,        cor: "var(--rise-brand)" },
+  subtarefa_atribuida: { icon: ListChecks, cor: "var(--rise-info)" },
+  ticket_publico: { icon: Ticket,        cor: "var(--rise-warn)" },
 };
 
 function tempoRelativo(iso: string): string {
@@ -183,7 +184,7 @@ export function NotificacoesBell({ userId, recolhido = false }: Props) {
                     {/* Ícone do tipo */}
                     <div
                       className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                      style={{ backgroundColor: `${cfg.cor}20`, color: cfg.cor }}
+                      style={{ backgroundColor: `${tint(cfg.cor, 0x20)}`, color: cfg.cor }}
                     >
                       <Icon size={15} />
                     </div>

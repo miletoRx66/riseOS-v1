@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect } from "react";
 import {
   AreaChart, Area, BarChart, Bar, XAxis, YAxis, Tooltip,
@@ -102,7 +103,7 @@ export default function BI() {
     .map((s) => ({
       nome: produtosMap[s.produto_id] ?? s.produto_id.slice(0, 8),
       aum: Number(s.aum_total),
-      cor: produtos.find((p) => p.id === s.produto_id)?.cor ?? "#4ACEAD",
+      cor: produtos.find((p) => p.id === s.produto_id)?.cor ?? "var(--rise-brand)",
     }))
     .sort((a, b) => b.aum - a.aum)
     .slice(0, 5);
@@ -261,20 +262,20 @@ export default function BI() {
                 <AreaChart data={aumChartData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="gradAUM" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#4ACEAD" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#4ACEAD" stopOpacity={0} />
+                      <stop offset="5%" stopColor="var(--rise-brand)" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="var(--rise-brand)" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="gradAportes" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7C9CFF" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#7C9CFF" stopOpacity={0} />
+                      <stop offset="5%" stopColor="var(--rise-info)" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="var(--rise-info)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" />
                   <XAxis dataKey="label" tick={{ fill: "#555", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <YAxis tickFormatter={(v) => fmtBRL(v)} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} width={80} />
                   <Tooltip content={<TooltipAUM />} />
-                  <Area type="monotone" dataKey="total_aportes" name="Aportes" stroke="#7C9CFF" strokeWidth={1.5} fill="url(#gradAportes)" dot={false} />
-                  <Area type="monotone" dataKey="aum_total" name="AUM" stroke="#4ACEAD" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "#4ACEAD", r: 4 }} />
+                  <Area type="monotone" dataKey="total_aportes" name="Aportes" stroke="var(--rise-info)" strokeWidth={1.5} fill="url(#gradAportes)" dot={false} />
+                  <Area type="monotone" dataKey="aum_total" name="AUM" stroke="var(--rise-brand)" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "var(--rise-brand)", r: 4 }} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -331,7 +332,7 @@ export default function BI() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
                   <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="nome" tick={{ fill: "#8A8A8A", fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
+                  <YAxis type="category" dataKey="nome" tick={{ fill: "var(--rise-fg-3)", fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="okrPct" name="OKR %" radius={[0, 4, 4, 0]} maxBarSize={16}>
                     {deptData.map((d, i) => (
@@ -353,7 +354,7 @@ export default function BI() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} margin={{ top: 0, right: 8, left: 0, bottom: 30 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
-                  <XAxis dataKey="nome" tick={{ fill: "#8A8A8A", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval={0} />
+                  <XAxis dataKey="nome" tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval={0} />
                   <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="taskPct" name="Tarefas %" radius={[4, 4, 0, 0]} maxBarSize={32}>
@@ -395,14 +396,14 @@ export default function BI() {
               </thead>
               <tbody>
                 {deptData.map((d, i) => {
-                  const scoreColor = d.score >= 70 ? "#4ADE80" : d.score >= 40 ? "#F5A524" : "#F87171";
+                  const scoreColor = d.score >= 70 ? "var(--rise-pos)" : d.score >= 40 ? "var(--rise-warn)" : "var(--rise-neg)";
                   return (
                     <tr key={d.id} className="border-b border-rise-raised hover:bg-rise-surface transition-colors">
                       <td className="py-3 pr-4 text-rise-fg-4">{i + 1}</td>
                       <td className="py-3 pr-6">
                         <div className="flex items-center gap-2.5">
                           <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-bold flex-shrink-0"
-                            style={{ backgroundColor: `${d.cor}20`, color: d.cor }}>
+                            style={{ backgroundColor: `${tint(d.cor, 0x20)}`, color: d.cor }}>
                             {d.nomeCompleto[0]}
                           </div>
                           <span className="text-rise-fg font-medium">{d.nomeCompleto}</span>

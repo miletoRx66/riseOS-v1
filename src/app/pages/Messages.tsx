@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useRef, KeyboardEvent, ChangeEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -302,7 +303,7 @@ export default function Messages() {
       ? canalAtivo.outroUsuario?.nome ?? "Conversa"
       : canalAtivo?.departamentoInfo?.nome ?? canalAtivo?.nome ?? "Canal";
 
-  const corCanalAtivo = canalAtivo?.departamentoInfo?.cor ?? "#4ACEAD";
+  const corCanalAtivo = canalAtivo?.departamentoInfo?.cor ?? "var(--rise-brand)";
   const gruposMensagens = agruparMensagensPorData(mensagens);
 
   return (
@@ -441,7 +442,7 @@ export default function Messages() {
                     >
                       <div
                         className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${dept?.cor ?? "#4ACEAD"}20`, color: dept?.cor ?? "#4ACEAD" }}
+                        style={{ backgroundColor: `${tint(dept?.cor ?? "var(--rise-brand)", 0x20)}`, color: dept?.cor ?? "var(--rise-brand)" }}
                       >
                         <Hash size={16} />
                       </div>
@@ -479,7 +480,7 @@ export default function Messages() {
               <>
                 <div
                   className="w-9 h-9 rounded-lg flex items-center justify-center"
-                  style={{ backgroundColor: `${corCanalAtivo}20`, color: corCanalAtivo }}
+                  style={{ backgroundColor: tint(corCanalAtivo, 0x20), color: corCanalAtivo }}
                 >
                   <Hash size={18} />
                 </div>
@@ -518,7 +519,7 @@ export default function Messages() {
                   <div className="flex flex-col items-center justify-center h-full gap-3">
                     <div
                       className="w-14 h-14 rounded-full flex items-center justify-center"
-                      style={{ backgroundColor: `${corCanalAtivo}15` }}
+                      style={{ backgroundColor: tint(corCanalAtivo, 0x15) }}
                     >
                       <MessageSquare size={24} style={{ color: corCanalAtivo }} />
                     </div>

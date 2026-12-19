@@ -57,7 +57,7 @@ export function EvolucaoKR({
       </svg>
       <p className="text-rise-fg-4 text-[11px]">
         {pontos.length} atualizações desde {dataCurta(primeiro.criado_em)} ·{" "}
-        <span style={{ color: variacao >= 0 ? cor : "#F87171" }}>
+        <span style={{ color: variacao >= 0 ? cor : "var(--rise-neg)" }}>
           {variacao >= 0 ? "+" : ""}
           {fmt(variacao)} {unidade ?? ""}
         </span>{" "}

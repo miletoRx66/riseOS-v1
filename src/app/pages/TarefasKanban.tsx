@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useRef } from "react";
 import { paraData } from "../../lib/format";
 import { estaAtrasada } from "../../lib/indicadoresTarefas";
@@ -8,15 +9,15 @@ import { Plus, Filter, List } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
-  "planejamento":  { label: "Planejamento",  color: "#7C9CFF" },
-  "em-andamento":  { label: "Em Andamento",  color: "#4ADE80" },
-  "concluido":     { label: "Concluído",     color: "#8A8A8A" },
+  "planejamento":  { label: "Planejamento",  color: "var(--rise-info)" },
+  "em-andamento":  { label: "Em Andamento",  color: "var(--rise-pos)" },
+  "concluido":     { label: "Concluído",     color: "var(--rise-fg-3)" },
 };
 
 const PRIORIDADE_COLOR: Record<string, string> = {
-  alta:  "#F87171",
-  media: "#F5A524",
-  baixa: "#7C9CFF",
+  alta:  "var(--rise-neg)",
+  media: "var(--rise-warn)",
+  baixa: "var(--rise-info)",
 };
 
 function formatarData(data: string) {
@@ -193,8 +194,8 @@ export default function TarefasKanban() {
                 <div
                   className="rounded-xl p-4 mb-3 transition-colors border"
                   style={{
-                    backgroundColor: `${dept.cor}08`,
-                    borderColor: isOver ? dept.cor : `${dept.cor}30`,
+                    backgroundColor: `${tint(dept.cor, 0x08)}`,
+                    borderColor: isOver ? dept.cor : `${tint(dept.cor, 0x30)}`,
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -212,7 +213,7 @@ export default function TarefasKanban() {
                     </div>
                     <span
                       className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: `${dept.cor}20`, color: dept.cor }}
+                      style={{ backgroundColor: `${tint(dept.cor, 0x20)}`, color: dept.cor }}
                     >
                       {deptTarefas.length}
                     </span>
@@ -333,7 +334,7 @@ function KanbanCard({
           <div className="flex items-center justify-between mb-2.5">
             <span
               className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-              style={{ backgroundColor: `${status.color}18`, color: status.color }}
+              style={{ backgroundColor: `${tint(status.color, 0x18)}`, color: status.color }}
             >
               {status.label}
             </span>

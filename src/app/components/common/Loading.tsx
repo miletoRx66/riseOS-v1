@@ -1,25 +1,25 @@
+// Rise Design System — carregando
 interface LoadingProps {
   size?: "sm" | "md" | "lg";
   text?: string;
 }
 
-export function Loading({ size = "md", text }: LoadingProps) {
-  const sizeClasses = {
-    sm: "w-6 h-6 border-2",
-    md: "w-10 h-10 border-3",
-    lg: "w-16 h-16 border-4",
-  };
+const sizeClasses = {
+  sm: "size-5 border-2",
+  md: "size-8 border-2",
+  lg: "size-12 border-[3px]",
+};
 
+export function Loading({ size = "md", text }: LoadingProps) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 p-8">
-      <div
-        className={`${sizeClasses[size]} border-rise-line border-t-brand rounded-full animate-spin`}
-      />
-      {text && (
-        <p className="font-normal text-rise-fg-2 text-[14px]">
-          {text}
-        </p>
-      )}
+    <div role="status" aria-live="polite" className="flex flex-col items-center justify-center gap-3 p-8">
+      <div className={`${sizeClasses[size]} border-rise-line-3 border-t-brand rounded-full animate-spin`} aria-hidden />
+      <p className={text ? "text-rise-fg-3 text-[13px]" : "sr-only"}>{text ?? "Carregando…"}</p>
     </div>
   );
+}
+
+/** Bloco cinza animado para indicar conteúdo carregando. */
+export function Skeleton({ className = "" }: { className?: string }) {
+  return <div className={`animate-pulse rounded-[8px] bg-rise-raised ${className}`} aria-hidden />;
 }

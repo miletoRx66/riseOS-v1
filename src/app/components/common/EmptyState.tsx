@@ -1,3 +1,6 @@
+import { Button } from "./Button";
+
+// Rise Design System — estado vazio
 interface EmptyStateProps {
   icon?: React.ReactNode;
   title: string;
@@ -6,31 +9,23 @@ interface EmptyStateProps {
     label: string;
     onClick: () => void;
   };
+  compact?: boolean;
 }
 
-export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
+export function EmptyState({ icon, title, description, action, compact = false }: EmptyStateProps) {
   return (
-    <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
+    <div className={`border border-dashed border-rise-line-3 rounded-[12px] text-center flex flex-col items-center ${compact ? "px-6 py-8" : "px-8 py-14"}`}>
       {icon && (
-        <div className="flex items-center justify-center mb-4 text-rise-fg-4">
+        <div className="size-11 mb-4 rounded-[12px] bg-rise-raised border border-rise-line-3 text-rise-fg-3 flex items-center justify-center">
           {icon}
         </div>
       )}
-      <h3 className="font-semibold text-rise-fg text-[18px] mb-2">
-        {title}
-      </h3>
-      {description && (
-        <p className="font-normal text-rise-fg-2 text-[14px] mb-6">
-          {description}
-        </p>
-      )}
+      <h3 className="font-semibold text-rise-fg text-[15px]">{title}</h3>
+      {description && <p className="text-rise-fg-3 text-[13px] mt-1.5 max-w-sm">{description}</p>}
       {action && (
-        <button
-          onClick={action.onClick}
-          className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors"
-        >
+        <Button size="sm" className="mt-5" onClick={action.onClick}>
           {action.label}
-        </button>
+        </Button>
       )}
     </div>
   );

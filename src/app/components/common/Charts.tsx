@@ -43,7 +43,7 @@ interface SimpleLineChartProps {
   height?: number;
 }
 
-export function SimpleLineChart({ data, color = "#4ACEAD", height = 200 }: SimpleLineChartProps) {
+export function SimpleLineChart({ data, color = "var(--rise-brand)", height = 200 }: SimpleLineChartProps) {
   const maxValue = Math.max(...data.map((d) => d.value));
   const minValue = Math.min(...data.map((d) => d.value));
   const range = maxValue - minValue || 1;

@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useCallback, ChangeEvent, DragEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -155,9 +156,9 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
           ) : (
             <div className="grid grid-cols-3 gap-3">
               {[
-                { label: "Total AUM",      val: aum,      set: setAum,      cor: "#4ACEAD" },
-                { label: "Total Aportes",  val: aportes,  set: setAportes,  cor: "#4ADE80" },
-                { label: "Total Resgates", val: resgates, set: setResgates, cor: "#F87171" },
+                { label: "Total AUM",      val: aum,      set: setAum,      cor: "var(--rise-brand)" },
+                { label: "Total Aportes",  val: aportes,  set: setAportes,  cor: "var(--rise-pos)" },
+                { label: "Total Resgates", val: resgates, set: setResgates, cor: "var(--rise-neg)" },
               ].map(({ label, val, set, cor }) => (
                 <div key={label}>
                   <label className="block text-[12px] font-semibold mb-1.5" style={{ color: cor }}>{label}</label>
@@ -172,9 +173,9 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
           {/* Computed preview */}
           <div className="bg-rise-raised border border-rise-line-2 rounded-lg p-4 grid grid-cols-3 gap-3">
             {[
-              { label: "Total Investido",     val: m.total_investido,      cor: "#7C9CFF" },
-              { label: "Fees Gerados",        val: m.fees_gerados,         cor: "#F5A524" },
-              { label: "Vol. Transacionado",  val: m.volume_transacionado, cor: "#8A8A8A" },
+              { label: "Total Investido",     val: m.total_investido,      cor: "var(--rise-info)" },
+              { label: "Fees Gerados",        val: m.fees_gerados,         cor: "var(--rise-warn)" },
+              { label: "Vol. Transacionado",  val: m.volume_transacionado, cor: "var(--rise-fg-3)" },
             ].map(({ label, val, cor }) => (
               <div key={label} className="text-center">
                 <p className="text-[11px] mb-1" style={{ color: cor }}>{label}</p>
@@ -428,7 +429,7 @@ export default function DepartamentoFinanceiro() {
         ...s, ...m,
         nome:       prod?.nome  ?? s.produto_id,
         shortNome:  shortNome(prod?.nome ?? s.produto_id),
-        cor:        prod?.cor   ?? "#F5A524",
+        cor:        prod?.cor   ?? "var(--rise-warn)",
         feeRatioPct: s.aum_total > 0 ? (m.fees_gerados / s.aum_total) * 100 : 0,
         concentracaoPct: totalAUM > 0 ? (s.aum_total / totalAUM) * 100 : 0,
       };
@@ -690,15 +691,15 @@ export default function DepartamentoFinanceiro() {
               {/* KPIs AUM */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {[
-                  { label: "Total AUM", val: totalAUM, cor: "#4ACEAD", icon: TrendingUp, desc: "Valor sob gestão" },
-                  { label: "Total Investido", val: total_investido, cor: "#7C9CFF", icon: DollarSign, desc: "Aportes − Resgates" },
-                  { label: "Fees Gerados", val: fees_gerados, cor: "#F5A524", icon: TrendingUp, desc: "AUM − Total Investido" },
-                  { label: "Volume Transacionado", val: volume_transacionado, cor: "#8A8A8A", icon: LayoutGrid, desc: "Aportes + Resgates" },
+                  { label: "Total AUM", val: totalAUM, cor: "var(--rise-brand)", icon: TrendingUp, desc: "Valor sob gestão" },
+                  { label: "Total Investido", val: total_investido, cor: "var(--rise-info)", icon: DollarSign, desc: "Aportes − Resgates" },
+                  { label: "Fees Gerados", val: fees_gerados, cor: "var(--rise-warn)", icon: TrendingUp, desc: "AUM − Total Investido" },
+                  { label: "Volume Transacionado", val: volume_transacionado, cor: "var(--rise-fg-3)", icon: LayoutGrid, desc: "Aportes + Resgates" },
                 ].map(({ label, val, cor, icon: Icon, desc }) => (
                   <div key={label} className="bg-rise-surface border border-rise-line rounded-xl p-5 hover:border-rise-line-3 transition-colors">
                     <div className="flex items-center justify-between mb-3">
                       <p className="text-rise-fg-2 text-[13px]">{label}</p>
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${cor}20` }}>
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(cor, 0x20)}` }}>
                         <Icon size={17} style={{ color: cor }} />
                       </div>
                     </div>
@@ -723,8 +724,8 @@ export default function DepartamentoFinanceiro() {
                     return (
                       <div key={snap.id} className="bg-rise-surface border border-rise-line rounded-xl p-5 hover:border-rise-line-3 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${produto?.cor ?? "#F5A524"}20` }}>
-                            <Package size={18} style={{ color: produto?.cor ?? "#F5A524" }} />
+                          <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(produto?.cor ?? "var(--rise-warn)", 0x20)}` }}>
+                            <Package size={18} style={{ color: produto?.cor ?? "var(--rise-warn)" }} />
                           </div>
                           <div>
                             <p className="text-rise-fg text-[15px] font-bold">{produto?.nome ?? snap.produto_id}</p>
@@ -734,12 +735,12 @@ export default function DepartamentoFinanceiro() {
                         </div>
                         <div className="space-y-2">
                           {[
-                            { label: "Total AUM",      val: snap.aum_total,      cor: "#4ACEAD" },
-                            { label: "Total Aportes",  val: snap.total_aportes,  cor: "#4ADE80" },
-                            { label: "Total Resgates", val: snap.total_resgates, cor: "#F87171" },
-                            { label: "Total Investido",val: m.total_investido,   cor: "#7C9CFF" },
-                            { label: "Fees Gerados",   val: m.fees_gerados,      cor: "#F5A524" },
-                            { label: "Vol. Transacionado", val: m.volume_transacionado, cor: "#8A8A8A" },
+                            { label: "Total AUM",      val: snap.aum_total,      cor: "var(--rise-brand)" },
+                            { label: "Total Aportes",  val: snap.total_aportes,  cor: "var(--rise-pos)" },
+                            { label: "Total Resgates", val: snap.total_resgates, cor: "var(--rise-neg)" },
+                            { label: "Total Investido",val: m.total_investido,   cor: "var(--rise-info)" },
+                            { label: "Fees Gerados",   val: m.fees_gerados,      cor: "var(--rise-warn)" },
+                            { label: "Vol. Transacionado", val: m.volume_transacionado, cor: "var(--rise-fg-3)" },
                           ].map(({ label, val, cor }) => (
                             <div key={label} className="flex items-center justify-between">
                               <span className="text-rise-fg-3 text-[12px]">{label}</span>
@@ -805,7 +806,7 @@ export default function DepartamentoFinanceiro() {
                         <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" horizontal={false} />
                         <XAxis type="number" hide />
                         <YAxis type="category" dataKey="name" width={72}
-                          tick={{ fill: "#8A8A8A", fontSize: 11 }} axisLine={false} tickLine={false} />
+                          tick={{ fill: "var(--rise-fg-3)", fontSize: 11 }} axisLine={false} tickLine={false} />
                         <Tooltip
                           contentStyle={{ backgroundColor: "var(--rise-raised)", border: "1px solid var(--rise-line)", borderRadius: 8, fontSize: 12 }}
                           formatter={(v: number, _: string, p: any) => [fmt(v), p.payload.fullName]}
@@ -830,7 +831,7 @@ export default function DepartamentoFinanceiro() {
                       <BarChart data={insightsAUM.movChartData}
                         margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
-                        <XAxis dataKey="name" tick={{ fill: "#8A8A8A", fontSize: 10 }}
+                        <XAxis dataKey="name" tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }}
                           axisLine={false} tickLine={false} />
                         <YAxis hide />
                         <Tooltip
@@ -839,8 +840,8 @@ export default function DepartamentoFinanceiro() {
                           cursor={{ fill: "#ffffff08" }}
                         />
                         <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} />
-                        <Bar dataKey="aportes" name="Aportes"  fill="#4ADE80" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
-                        <Bar dataKey="resgates" name="Resgates" fill="#F87171" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="aportes" name="Aportes"  fill="var(--rise-pos)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
+                        <Bar dataKey="resgates" name="Resgates" fill="var(--rise-neg)" fillOpacity={0.85} radius={[3, 3, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -933,15 +934,15 @@ export default function DepartamentoFinanceiro() {
               {/* KPIs operacionais */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                 {[
-                  { label: "Receita Total", val: receitaTotal, cor: "#4ADE80", arrow: "up", diff: null },
-                  { label: "Despesas",      val: despesaTotal, cor: "#F87171", arrow: "down", diff: null },
-                  { label: "Lucro Líquido", val: lucroLiquido, cor: "#4ACEAD", arrow: lucroLiquido >= 0 ? "up" : "down", diff: null },
-                  { label: "Margem", val: null, pctVal: margem, cor: "#F5A524", arrow: "up", diff: null },
+                  { label: "Receita Total", val: receitaTotal, cor: "var(--rise-pos)", arrow: "up", diff: null },
+                  { label: "Despesas",      val: despesaTotal, cor: "var(--rise-neg)", arrow: "down", diff: null },
+                  { label: "Lucro Líquido", val: lucroLiquido, cor: "var(--rise-brand)", arrow: lucroLiquido >= 0 ? "up" : "down", diff: null },
+                  { label: "Margem", val: null, pctVal: margem, cor: "var(--rise-warn)", arrow: "up", diff: null },
                 ].map(({ label, val, pctVal, cor, arrow }) => (
                   <div key={label} className="bg-rise-surface border border-rise-line rounded-xl p-5">
                     <div className="flex items-center justify-between mb-3">
                       <p className="text-rise-fg-2 text-[13px]">{label}</p>
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${cor}20` }}>
+                      <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(cor, 0x20)}` }}>
                         {arrow === "up" ? <TrendingUp size={17} style={{ color: cor }} /> : <TrendingDown size={17} style={{ color: cor }} />}
                       </div>
                     </div>
@@ -969,9 +970,9 @@ export default function DepartamentoFinanceiro() {
                     <Tooltip contentStyle={{ backgroundColor: "var(--rise-raised)", border: "1px solid var(--rise-line)", borderRadius: 8 }}
                       formatter={(v: any) => fmt(v)} />
                     <Legend wrapperStyle={{ fontSize: 13 }} />
-                    <Line type="monotone" dataKey="receitas" name="Receitas" stroke="#4ADE80" strokeWidth={2} dot={{ r: 4, fill: "#4ADE80" }} />
-                    <Line type="monotone" dataKey="despesas" name="Despesas" stroke="#F87171" strokeWidth={2} dot={{ r: 4, fill: "#F87171" }} />
-                    <Line type="monotone" dataKey="lucro"    name="Lucro"    stroke="#4ACEAD" strokeWidth={2} dot={{ r: 4, fill: "#4ACEAD" }} />
+                    <Line type="monotone" dataKey="receitas" name="Receitas" stroke="var(--rise-pos)" strokeWidth={2} dot={{ r: 4, fill: "var(--rise-pos)" }} />
+                    <Line type="monotone" dataKey="despesas" name="Despesas" stroke="var(--rise-neg)" strokeWidth={2} dot={{ r: 4, fill: "var(--rise-neg)" }} />
+                    <Line type="monotone" dataKey="lucro"    name="Lucro"    stroke="var(--rise-brand)" strokeWidth={2} dot={{ r: 4, fill: "var(--rise-brand)" }} />
                   </LineChart>
                 </ResponsiveContainer>
               )}
@@ -1048,7 +1049,7 @@ export default function DepartamentoFinanceiro() {
                                 </td>
                                 <td className="px-4 py-3 text-rise-fg text-[13px]">{t.descricao}</td>
                                 <td className="px-4 py-3">
-                                  <span className="px-2 py-0.5 rounded text-[11px]" style={{ backgroundColor: `${cat?.cor}20`, color: cat?.cor }}>{cat?.nome ?? t.categoria}</span>
+                                  <span className="px-2 py-0.5 rounded text-[11px]" style={{ backgroundColor: `${tint(cat?.cor, 0x20)}`, color: cat?.cor }}>{cat?.nome ?? t.categoria}</span>
                                 </td>
                                 <td className="px-4 py-3">
                                   <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${

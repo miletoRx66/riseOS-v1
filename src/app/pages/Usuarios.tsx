@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router";
 import { Loader2, Mail, Pencil, Search, ShieldCheck, UserPlus, UserX, UserCheck, X } from "lucide-react";
@@ -52,7 +53,7 @@ function Selo({ label, color }: { label: string; color: string }) {
   return (
     <span
       className="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap"
-      style={{ background: `${color}1f`, color }}
+      style={{ background: `${tint(color, 0x1f)}`, color }}
     >
       {label}
     </span>

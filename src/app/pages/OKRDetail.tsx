@@ -1,3 +1,4 @@
+import { tint } from "../../lib/cor";
 import { useState, useEffect, useMemo } from "react";
 import { useParams, Link } from "react-router";
 import {
@@ -153,9 +154,9 @@ export default function OKRDetail() {
   };
 
   const getStatusColor = (progresso: number) => {
-    if (progresso >= 80) return "#4ADE80";
-    if (progresso >= 50) return "#F5A524";
-    return "#F87171";
+    if (progresso >= 80) return "var(--rise-pos)";
+    if (progresso >= 50) return "var(--rise-warn)";
+    return "var(--rise-neg)";
   };
 
   const getStatusLabel = (progresso: number) => {
@@ -185,7 +186,7 @@ export default function OKRDetail() {
     );
   }
 
-  const cor = dept?.cor ?? "#4ACEAD";
+  const cor = dept?.cor ?? "var(--rise-brand)";
 
   return (
     <div className="min-h-screen bg-rise-bg p-8">
@@ -205,7 +206,7 @@ export default function OKRDetail() {
             <div className="flex items-start gap-4 flex-1">
               <div
                 className="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: `${cor}20`, color: cor }}
+                style={{ backgroundColor: `${tint(cor, 0x20)}`, color: cor }}
               >
                 <Target size={28} />
               </div>
@@ -255,7 +256,7 @@ export default function OKRDetail() {
                 <span
                   className="px-3 py-1 rounded-full text-[11px] font-medium"
                   style={{
-                    backgroundColor: `${getStatusColor(okr.progresso)}20`,
+                    backgroundColor: `${tint(getStatusColor(okr.progresso), 0x20)}`,
                     color: getStatusColor(okr.progresso),
                   }}
                 >
@@ -354,7 +355,7 @@ export default function OKRDetail() {
                               className="px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors"
                               style={{
                                 borderColor: ativo ? cor : "transparent",
-                                backgroundColor: `${cor}${ativo ? "30" : "15"}`,
+                                backgroundColor: tint(cor, ativo ? 0x30 : 0x15),
                                 color: cor,
                               }}
                             >

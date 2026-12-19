@@ -280,6 +280,28 @@
     background: color-mix(in srgb, var(--rise-brand) 30%, transparent);
   }
 
+  /* Controles nativos (vale também para os <input>/<select> sem componente) */
+  input, select, textarea {
+    accent-color: var(--rise-brand);
+  }
+  ::placeholder {
+    color: var(--rise-fg-4);
+    opacity: 1;
+  }
+  option, optgroup {
+    background-color: var(--rise-raised);
+    color: var(--rise-fg);
+  }
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]), select:not(:disabled), summary {
+    cursor: pointer;
+  }
+
+  /* Barra de rolagem discreta */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rise-line-3) transparent;
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);

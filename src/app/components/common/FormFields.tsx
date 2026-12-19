@@ -1,136 +1,107 @@
-import { InputHTMLAttributes, forwardRef } from "react";
+import { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, forwardRef, useId } from "react";
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+// Rise Design System — campos de formulário
+// Fundo "afundado" (cor da página) com borda sutil; foco com anel na cor da marca.
+export const campoBase =
+  "w-full bg-rise-bg border rounded-[10px] px-3 text-rise-fg text-[14px] placeholder:text-rise-fg-4 transition-colors focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed";
+const campoOk = "border-rise-line-3 hover:border-rise-fg-4 focus:border-brand focus:ring-brand/25";
+const campoErro = "border-neg focus:border-neg focus:ring-neg/25";
+
+interface CampoProps {
   label?: string;
   error?: string;
   helperText?: string;
 }
+
+function Moldura({
+  id, label, error, helperText, required, children,
+}: CampoProps & { id: string; required?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <label htmlFor={id} className="font-medium text-rise-fg-2 text-[13px]">
+          {label}
+          {required && <span className="text-neg ml-1" aria-hidden>*</span>}
+        </label>
+      )}
+      {children}
+      {error ? (
+        <p id={`${id}-msg`} className="text-neg text-[12px]">{error}</p>
+      ) : helperText ? (
+        <p id={`${id}-msg`} className="text-rise-fg-3 text-[12px]">{helperText}</p>
+      ) : null}
+    </div>
+  );
+}
+
+type InputProps = InputHTMLAttributes<HTMLInputElement> & CampoProps;
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, className = "", ...props }, ref) => {
+  ({ label, error, helperText, className = "", id, ...props }, ref) => {
+    const auto = useId();
+    const cid = id ?? auto;
     return (
-      <div className="flex flex-col gap-2">
-        {label && (
-          <label className="font-medium text-rise-fg text-[14px]">
-            {label}
-            {props.required && <span className="text-neg ml-1">*</span>}
-          </label>
-        )}
+      <Moldura id={cid} label={label} error={error} helperText={helperText} required={props.required}>
         <input
           ref={ref}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none ${
-            error
-              ? "border-neg focus:border-neg"
-              : "border-rise-line focus:border-brand"
-          } ${className}`}
+          id={cid}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || helperText ? `${cid}-msg` : undefined}
+          className={`${campoBase} h-10 ${error ? campoErro : campoOk} ${className}`}
           {...props}
         />
-        {error && (
-          <p className="font-normal text-neg text-[12px]">
-            {error}
-          </p>
-        )}
-        {helperText && !error && (
-          <p className="font-normal text-rise-fg-2 text-[12px]">
-            {helperText}
-          </p>
-        )}
-      </div>
+      </Moldura>
     );
-  }
+  },
 );
-
 Input.displayName = "Input";
 
-interface TextAreaProps extends InputHTMLAttributes<HTMLTextAreaElement> {
-  label?: string;
-  error?: string;
-  helperText?: string;
-  rows?: number;
-}
+type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & CampoProps;
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
-  ({ label, error, helperText, rows = 4, className = "", ...props }, ref) => {
+  ({ label, error, helperText, rows = 4, className = "", id, ...props }, ref) => {
+    const auto = useId();
+    const cid = id ?? auto;
     return (
-      <div className="flex flex-col gap-2">
-        {label && (
-          <label className="font-medium text-rise-fg text-[14px]">
-            {label}
-            {props.required && <span className="text-neg ml-1">*</span>}
-          </label>
-        )}
+      <Moldura id={cid} label={label} error={error} helperText={helperText} required={props.required}>
         <textarea
           ref={ref}
+          id={cid}
           rows={rows}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none resize-none ${
-            error
-              ? "border-neg focus:border-neg"
-              : "border-rise-line focus:border-brand"
-          } ${className}`}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || helperText ? `${cid}-msg` : undefined}
+          className={`${campoBase} py-2.5 resize-none leading-relaxed ${error ? campoErro : campoOk} ${className}`}
           {...props}
         />
-        {error && (
-          <p className="font-normal text-neg text-[12px]">
-            {error}
-          </p>
-        )}
-        {helperText && !error && (
-          <p className="font-normal text-rise-fg-2 text-[12px]">
-            {helperText}
-          </p>
-        )}
-      </div>
+      </Moldura>
     );
-  }
+  },
 );
-
 TextArea.displayName = "TextArea";
 
-interface SelectProps extends InputHTMLAttributes<HTMLSelectElement> {
-  label?: string;
-  error?: string;
-  helperText?: string;
-  options: { value: string; label: string }[];
-}
+type SelectProps = SelectHTMLAttributes<HTMLSelectElement> &
+  CampoProps & { options: { value: string; label: string }[] };
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, error, helperText, options, className = "", ...props }, ref) => {
+  ({ label, error, helperText, options, className = "", id, ...props }, ref) => {
+    const auto = useId();
+    const cid = id ?? auto;
     return (
-      <div className="flex flex-col gap-2">
-        {label && (
-          <label className="font-medium text-rise-fg text-[14px]">
-            {label}
-            {props.required && <span className="text-neg ml-1">*</span>}
-          </label>
-        )}
+      <Moldura id={cid} label={label} error={error} helperText={helperText} required={props.required}>
         <select
           ref={ref}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none ${
-            error
-              ? "border-neg focus:border-neg"
-              : "border-rise-line focus:border-brand"
-          } ${className}`}
+          id={cid}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || helperText ? `${cid}-msg` : undefined}
+          className={`${campoBase} h-10 pr-8 ${error ? campoErro : campoOk} ${className}`}
           {...props}
         >
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
           ))}
         </select>
-        {error && (
-          <p className="font-normal text-neg text-[12px]">
-            {error}
-          </p>
-        )}
-        {helperText && !error && (
-          <p className="font-normal text-rise-fg-2 text-[12px]">
-            {helperText}
-          </p>
-        )}
-      </div>
+      </Moldura>
     );
-  }
+  },
 );
-
 Select.displayName = "Select";
