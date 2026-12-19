@@ -35,9 +35,9 @@ function tempoRelativo(iso: string): string {
   return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 
-interface Props { userId: string }
+interface Props { userId: string; recolhido?: boolean }
 
-export function NotificacoesBell({ userId }: Props) {
+export function NotificacoesBell({ userId, recolhido = false }: Props) {
   const navigate = useNavigate();
   const [notifs, setNotifs]       = useState<NotificacaoDB[]>([]);
   const [open, setOpen]           = useState(false);
@@ -101,7 +101,9 @@ export function NotificacoesBell({ userId }: Props) {
       {/* Botão do sino */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+        title={recolhido ? "Notificações" : undefined}
+        aria-label="Notificações"
+        className={`w-full flex items-center gap-3 ${recolhido ? "justify-center px-0" : "px-4"} py-3 rounded-lg transition-colors ${
           open
             ? "bg-rise-raised text-brand border border-brand/30"
             : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
@@ -115,7 +117,7 @@ export function NotificacoesBell({ userId }: Props) {
             </span>
           )}
         </div>
-        <span className="font-medium text-[14px]">Notificações</span>
+        {!recolhido && <span className="font-medium text-[14px]">Notificações</span>}
       </button>
 
       {/* Painel */}

@@ -55,7 +55,7 @@ async function buildUsuario(user: User, { usarFallback = true } = {}): Promise<U
     email: user.email ?? "",
     cargo: "",
     departamento: "",
-    avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(user.id)}`,
+    avatar: "",
     permissoes: ["visualizar-todos"],
     isAdmin: false,
   };
@@ -95,9 +95,7 @@ async function buildUsuario(user: User, { usarFallback = true } = {}): Promise<U
       email: user.email ?? "",
       cargo: profile.cargo ?? "",
       departamento: profile.departamento_id ?? "",
-      avatar:
-        profile.avatar_url ??
-        `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(profile.nome ?? user.id)}`,
+      avatar: profile.avatar_url ?? "",
       permissoes: perms,
       isAdmin,
     };

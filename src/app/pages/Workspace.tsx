@@ -1,3 +1,4 @@
+import { AvatarIniciais } from "../components/common/AvatarIniciais";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router";
 import { getDepartamentosComStats, type DepartamentoComStats } from "../../lib/services/departamentos";
@@ -131,11 +132,7 @@ export default function Workspace() {
         {/* Informações do Usuário Logado */}
         {usuario && (
           <div className="mb-6 bg-rise-surface border border-rise-line rounded-lg p-4 flex items-center gap-4">
-            <img
-              src={usuario.avatar}
-              alt={usuario.nome}
-              className="w-12 h-12 rounded-full bg-rise-raised"
-            />
+            <AvatarIniciais nome={usuario.nome} tamanho="lg" />
             <div className="flex-1">
               <p className="font-semibold text-rise-fg text-[15px]">
                 {usuario.nome}
