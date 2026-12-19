@@ -17,16 +17,16 @@ interface TaskCardProps {
 }
 
 const statusColors = {
-  "planejamento": "#6B8AFF",
-  "em-andamento": "#28d939",
-  "concluido": "#bdbdbd",
-  "pausado": "#ec5d5e",
+  "planejamento": "#7C9CFF",
+  "em-andamento": "#4ADE80",
+  "concluido": "#8A8A8A",
+  "pausado": "#F87171",
 };
 
 const prioridadeColors = {
-  "alta": "#ec5d5e",
-  "media": "#f59e0b",
-  "baixa": "#6B8AFF",
+  "alta": "#F87171",
+  "media": "#F5A524",
+  "baixa": "#7C9CFF",
 };
 
 const statusLabels = {
@@ -37,8 +37,8 @@ const statusLabels = {
 };
 
 export function TaskCard({ id, titulo, departamento, status, prioridade, responsavel, prazo, descricao, recorrente, etapa }: TaskCardProps) {
-  const statusColor = statusColors[status as keyof typeof statusColors] || "#6B8AFF";
-  const prioridadeColor = prioridadeColors[prioridade as keyof typeof prioridadeColors] || "#6B8AFF";
+  const statusColor = statusColors[status as keyof typeof statusColors] || "#7C9CFF";
+  const prioridadeColor = prioridadeColors[prioridade as keyof typeof prioridadeColors] || "#7C9CFF";
   const statusLabel = statusLabels[status as keyof typeof statusLabels] || status;
   const departamentoLabel = departamento;
 
@@ -51,30 +51,30 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
 
   return (
     <Link to={`/tarefas/${id}`}>
-      <div className="bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-[#14E9BC] transition-all cursor-pointer">
+      <div className="bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-brand transition-all cursor-pointer">
         <div className="flex items-start justify-between mb-3">
           <div className="flex-1">
-            <h4 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[16px] mb-2 flex items-center gap-2">
+            <h4 className="font-semibold text-rise-fg text-[16px] mb-2 flex items-center gap-2">
               <span>{titulo}</span>
-              {recorrente && <Repeat size={14} className="text-[#14E9BC] shrink-0" />}
+              {recorrente && <Repeat size={14} className="text-brand shrink-0" />}
             </h4>
             <div className="flex items-center gap-2">
               <span
-                className="px-2 py-1 rounded text-[12px] font-['Inter:Medium',sans-serif]"
+                className="px-2 py-1 rounded text-[12px] font-medium"
                 style={{ backgroundColor: `${statusColor}20`, color: statusColor }}
               >
                 {statusLabel}
               </span>
               {etapa && (
                 <span
-                  className="px-2 py-1 rounded text-[12px] font-['Inter:Medium',sans-serif]"
+                  className="px-2 py-1 rounded text-[12px] font-medium"
                   style={{ backgroundColor: `${etapa.cor}20`, color: etapa.cor }}
                   title="Etapa do departamento"
                 >
                   {etapa.label}
                 </span>
               )}
-              <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-['Inter:Regular',sans-serif]">
+              <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-normal">
                 {departamentoLabel}
               </span>
             </div>
@@ -85,7 +85,7 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
         </div>
 
         {descricao && (
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] mb-3 line-clamp-2">
+          <p className="font-normal text-rise-fg-2 text-[14px] mb-3 line-clamp-2">
             {descricao}
           </p>
         )}
@@ -94,17 +94,17 @@ export function TaskCard({ id, titulo, departamento, status, prioridade, respons
           <div className="flex items-center gap-2">
             <User size={14} />
             {semResponsavel ? (
-              <span className="text-[#f59e0b]">Sem responsável</span>
+              <span className="text-warn">Sem responsável</span>
             ) : (
-              <span className="font-['Inter:Regular',sans-serif]">{responsavel}</span>
+              <span className="font-normal">{responsavel}</span>
             )}
           </div>
           <div
-            className={`flex items-center gap-2 ${atraso > 0 ? "text-[#ec5d5e]" : ""}`}
+            className={`flex items-center gap-2 ${atraso > 0 ? "text-neg" : ""}`}
             title={atraso > 0 ? `Atrasada há ${atraso} ${atraso === 1 ? "dia" : "dias"}` : undefined}
           >
             <Calendar size={14} />
-            <span className="font-['Inter:Regular',sans-serif]">
+            <span className="font-normal">
               {formatDate(prazo)}
               {atraso > 0 && ` · ${atraso}d atraso`}
             </span>

@@ -12,13 +12,13 @@ export default function CriarConta() {
       <div className="w-full max-w-md bg-rise-surface border border-rise-line rounded-2xl p-8">
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 text-rise-fg-3 hover:text-[#14E9BC] text-[13px] mb-6 transition-colors"
+          className="inline-flex items-center gap-2 text-rise-fg-3 hover:text-brand text-[13px] mb-6 transition-colors"
         >
           <ArrowLeft size={14} /> Voltar para o login
         </Link>
 
-        <div className="w-12 h-12 rounded-full bg-[#14E9BC]/10 flex items-center justify-center mb-4">
-          <MailCheck size={24} className="text-[#14E9BC]" />
+        <div className="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center mb-4">
+          <MailCheck size={24} className="text-brand" />
         </div>
         <h1 className="text-rise-fg text-[22px] font-bold mb-2">Acesso por convite</h1>
         <p className="text-rise-fg-2 text-[14px] leading-relaxed">

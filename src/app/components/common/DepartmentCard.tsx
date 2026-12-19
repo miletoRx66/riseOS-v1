@@ -53,29 +53,29 @@ export function DepartmentCard({ id, nome, cor, icon, membros, tarefasAbertas, d
         </div>
         <div className="flex items-center gap-2">
           {isOwn && (
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#14E9BC]/15 text-[#14E9BC] border border-[#14E9BC]/30">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand/15 text-brand border border-brand/30">
               Meu dept
             </span>
           )}
           <div className="flex items-center gap-1.5 text-rise-fg-2">
             <Users size={16} />
-            <span className="font-['Inter:Medium',sans-serif] text-[14px]">{membros}</span>
+            <span className="font-medium text-[14px]">{membros}</span>
           </div>
         </div>
       </div>
 
-      <h3 className={`font-['Inter:Semi_Bold',sans-serif] font-semibold text-[18px] mb-4 ${locked ? "text-rise-fg-4" : "text-rise-fg"}`}>
+      <h3 className={`font-semibold text-[18px] mb-4 ${locked ? "text-rise-fg-4" : "text-rise-fg"}`}>
         {nome}
       </h3>
 
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${locked ? "text-rise-fg-4" : "text-rise-fg-2"}`}>
         <div className="flex items-center gap-1.5">
           <CheckSquare size={14} />
-          <span className="font-['Inter:Regular',sans-serif] text-[13px]">{tarefasAbertas} tarefas</span>
+          <span className="font-normal text-[13px]">{tarefasAbertas} tarefas</span>
         </div>
         <div className="flex items-center gap-1.5">
           <FileText size={14} />
-          <span className="font-['Inter:Regular',sans-serif] text-[13px]">{documentos} docs</span>
+          <span className="font-normal text-[13px]">{documentos} docs</span>
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export function DepartmentCard({ id, nome, cor, icon, membros, tarefasAbertas, d
     <Link
       to={destino}
       className={`w-full block bg-rise-surface border rounded-lg p-4 sm:p-6 hover:border-rise-fg-4 transition-all hover:shadow-lg group ${
-        isOwn ? "border-[#14E9BC]/30" : "border-rise-line"
+        isOwn ? "border-brand/30" : "border-rise-line"
       }`}
     >
       {inner}

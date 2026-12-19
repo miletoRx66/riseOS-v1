@@ -93,10 +93,10 @@ export default function Relatorios() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[32px] mb-2">
+            <h1 className="font-bold text-rise-fg text-[32px] mb-2">
               Relatórios Consolidados
             </h1>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[16px]">
+            <p className="font-normal text-rise-fg-2 text-[16px]">
               Análise de performance e insights estratégicos
             </p>
           </div>
@@ -104,7 +104,7 @@ export default function Relatorios() {
             <select
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
             >
               <option value="semana">Última Semana</option>
               <option value="mes">Último Mês</option>
@@ -114,7 +114,7 @@ export default function Relatorios() {
             <button
               onClick={handleExportar}
               disabled={exportando}
-              className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download size={20} />
               {exportando ? "Gerando PDF..." : "Exportar Relatório"}
@@ -124,84 +124,84 @@ export default function Relatorios() {
 
         {/* Insights Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-[#14E9BC]/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "#28d93915" }}
               >
-                <CheckCircle2 size={24} className="text-[#28d939]" />
+                <CheckCircle2 size={24} className="text-pos" />
               </div>
-              <div className="flex items-center gap-1 text-[#28d939] text-[12px] font-['Inter:Medium',sans-serif]">
+              <div className="flex items-center gap-1 text-pos text-[12px] font-medium">
                 <TrendingUp size={14} />
                 +12%
               </div>
             </div>
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[13px] mb-2">
+            <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Taxa de Conclusão
             </p>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px]">
+            <p className="font-bold text-rise-fg text-[32px]">
               {statusDist.concluido}%
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-[#14E9BC]/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "#14E9BC15" }}
               >
-                <Clock size={24} className="text-[#14E9BC]" />
+                <Clock size={24} className="text-brand" />
               </div>
             </div>
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[13px] mb-2">
+            <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Tarefas Ativas
             </p>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px] mb-1">
+            <p className="font-bold text-rise-fg text-[32px] mb-1">
               {tarefasAtivas}
             </p>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+            <p className="font-normal text-rise-fg-2 text-[12px]">
               {departamentos.length} departamentos
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-[#14E9BC]/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "#6B8AFF15" }}
               >
-                <Users size={24} className="text-[#6B8AFF]" />
+                <Users size={24} className="text-info" />
               </div>
             </div>
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[13px] mb-2">
+            <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Total de Membros
             </p>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px] mb-1">
+            <p className="font-bold text-rise-fg text-[32px] mb-1">
               {totalMembros}
             </p>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+            <p className="font-normal text-rise-fg-2 text-[12px]">
               Média: {mediaMembros}/dept
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-[#14E9BC]/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: "#E879F915" }}
               >
-                <FileText size={24} className="text-[#E879F9]" />
+                <FileText size={24} className="text-s4" />
               </div>
-              <div className="flex items-center gap-1 text-[#28d939] text-[12px] font-['Inter:Medium',sans-serif]">
+              <div className="flex items-center gap-1 text-pos text-[12px] font-medium">
                 <TrendingUp size={14} />
                 +8%
               </div>
             </div>
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[13px] mb-2">
+            <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Documentos Totais
             </p>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px]">
+            <p className="font-bold text-rise-fg text-[32px]">
               {totalDocumentos}
             </p>
           </div>
@@ -212,8 +212,8 @@ export default function Relatorios() {
           {/* Performance por Departamento */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[18px] flex items-center gap-2">
-                <BarChart3 size={20} className="text-[#14E9BC]" />
+              <h2 className="font-semibold text-rise-fg text-[18px] flex items-center gap-2">
+                <BarChart3 size={20} className="text-brand" />
                 Performance por Departamento
               </h2>
             </div>
@@ -222,7 +222,7 @@ export default function Relatorios() {
                 const TrendIcon =
                   dept.trend === "up" ? TrendingUp : dept.trend === "down" ? TrendingDown : null;
                 const trendColor =
-                  dept.trend === "up" ? "#28d939" : dept.trend === "down" ? "#ec5d5e" : "#bdbdbd";
+                  dept.trend === "up" ? "#4ADE80" : dept.trend === "down" ? "#F87171" : "#8A8A8A";
 
                 return (
                   <div key={dept.id} className="group">
@@ -233,23 +233,23 @@ export default function Relatorios() {
                           style={{ backgroundColor: `${dept.cor}20` }}
                         >
                           <span
-                            className="font-['Inter:Semi_Bold',sans-serif] text-[14px]"
+                            className="font-semibold text-[14px]"
                             style={{ color: dept.cor }}
                           >
                             {dept.nome[0]}
                           </span>
                         </div>
                         <div>
-                          <p className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+                          <p className="font-medium text-rise-fg text-[14px]">
                             {dept.nome}
                           </p>
-                          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+                          <p className="font-normal text-rise-fg-2 text-[12px]">
                             {dept.membros} membros
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+                        <span className="font-semibold text-rise-fg text-[16px]">
                           {dept.completion}%
                         </span>
                         {TrendIcon && <TrendIcon size={16} style={{ color: trendColor }} />}
@@ -270,8 +270,8 @@ export default function Relatorios() {
           {/* Distribuição de Status */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[18px] flex items-center gap-2">
-                <Target size={20} className="text-[#14E9BC]" />
+              <h2 className="font-semibold text-rise-fg text-[18px] flex items-center gap-2">
+                <Target size={20} className="text-brand" />
                 Distribuição de Status
               </h2>
             </div>
@@ -279,18 +279,18 @@ export default function Relatorios() {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-[#6B8AFF]" />
-                    <span className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+                    <div className="w-4 h-4 rounded bg-info" />
+                    <span className="font-medium text-rise-fg text-[14px]">
                       Planejamento
                     </span>
                   </div>
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+                  <span className="font-semibold text-rise-fg text-[16px]">
                     {statusDist.planejamento}%
                   </span>
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-[#6B8AFF] h-3 rounded-full transition-all"
+                    className="bg-info h-3 rounded-full transition-all"
                     style={{ width: `${statusDist.planejamento}%` }}
                   />
                 </div>
@@ -299,18 +299,18 @@ export default function Relatorios() {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-[#28d939]" />
-                    <span className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+                    <div className="w-4 h-4 rounded bg-pos" />
+                    <span className="font-medium text-rise-fg text-[14px]">
                       Em Andamento
                     </span>
                   </div>
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+                  <span className="font-semibold text-rise-fg text-[16px]">
                     {statusDist.emAndamento}%
                   </span>
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-[#28d939] h-3 rounded-full transition-all"
+                    className="bg-pos h-3 rounded-full transition-all"
                     style={{ width: `${statusDist.emAndamento}%` }}
                   />
                 </div>
@@ -319,18 +319,18 @@ export default function Relatorios() {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded bg-[#bdbdbd]" />
-                    <span className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+                    <div className="w-4 h-4 rounded bg-rise-fg-3" />
+                    <span className="font-medium text-rise-fg text-[14px]">
                       Concluído
                     </span>
                   </div>
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+                  <span className="font-semibold text-rise-fg text-[16px]">
                     {statusDist.concluido}%
                   </span>
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-[#bdbdbd] h-3 rounded-full transition-all"
+                    className="bg-rise-fg-3 h-3 rounded-full transition-all"
                     style={{ width: `${statusDist.concluido}%` }}
                   />
                 </div>
@@ -341,18 +341,18 @@ export default function Relatorios() {
 
         {/* Insights Estratégicos */}
         <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-8">
-          <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
-            <TrendingUp size={20} className="text-[#14E9BC]" />
+          <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
+            <TrendingUp size={20} className="text-brand" />
             Insights Estratégicos
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex gap-4">
-              <div className="w-1 bg-[#28d939] rounded-full flex-shrink-0" />
+              <div className="w-1 bg-pos rounded-full flex-shrink-0" />
               <div>
-                <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mb-2">
+                <h3 className="font-semibold text-rise-fg text-[14px] mb-2">
                   Performance Acima da Meta
                 </h3>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] leading-relaxed">
+                <p className="font-normal text-rise-fg-2 text-[13px] leading-relaxed">
                   Taxa de conclusão está 12% acima do período anterior, indicando melhora
                   significativa na produtividade geral dos times.
                 </p>
@@ -360,12 +360,12 @@ export default function Relatorios() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-[#14E9BC] rounded-full flex-shrink-0" />
+              <div className="w-1 bg-brand rounded-full flex-shrink-0" />
               <div>
-                <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mb-2">
+                <h3 className="font-semibold text-rise-fg text-[14px] mb-2">
                   Destaque em OKRs
                 </h3>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] leading-relaxed">
+                <p className="font-normal text-rise-fg-2 text-[13px] leading-relaxed">
                   Departamento de Produto lidera com 91% de progresso, seguido por Comercial (82%)
                   e Marketing (78%).
                 </p>
@@ -373,12 +373,12 @@ export default function Relatorios() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-[#6B8AFF] rounded-full flex-shrink-0" />
+              <div className="w-1 bg-info rounded-full flex-shrink-0" />
               <div>
-                <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mb-2">
+                <h3 className="font-semibold text-rise-fg text-[14px] mb-2">
                   Automação em Progresso
                 </h3>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] leading-relaxed">
+                <p className="font-normal text-rise-fg-2 text-[13px] leading-relaxed">
                   Operações está implementando processos de automação que devem impactar
                   positivamente os próximos trimestres.
                 </p>
@@ -386,12 +386,12 @@ export default function Relatorios() {
             </div>
 
             <div className="flex gap-4">
-              <div className="w-1 bg-[#E879F9] rounded-full flex-shrink-0" />
+              <div className="w-1 bg-s4 rounded-full flex-shrink-0" />
               <div>
-                <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mb-2">
+                <h3 className="font-semibold text-rise-fg text-[14px] mb-2">
                   Foco em Execução
                 </h3>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] leading-relaxed">
+                <p className="font-normal text-rise-fg-2 text-[13px] leading-relaxed">
                   Recomenda-se manter o foco na execução de tarefas críticas para atingir as metas
                   de Q1 2026.
                 </p>
@@ -402,7 +402,7 @@ export default function Relatorios() {
 
         {/* Relatórios por Departamento */}
         <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
-          <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[20px] mb-6">
+          <h2 className="font-semibold text-rise-fg text-[20px] mb-6">
             Relatórios Detalhados por Departamento
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -413,7 +413,7 @@ export default function Relatorios() {
                 <Link
                   key={dept.id}
                   to={`/relatorio/${dept.id}`}
-                  className="block border border-rise-line rounded-xl p-5 hover:border-[#14E9BC] hover:bg-[#14E9BC]/5 transition-all cursor-pointer group"
+                  className="block border border-rise-line rounded-xl p-5 hover:border-brand hover:bg-brand/5 transition-all cursor-pointer group"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div
@@ -421,32 +421,32 @@ export default function Relatorios() {
                       style={{ backgroundColor: `${dept.cor}20` }}
                     >
                       <span
-                        className="font-['Inter:Semi_Bold',sans-serif] text-[16px]"
+                        className="font-semibold text-[16px]"
                         style={{ color: dept.cor }}
                       >
                         {dept.nome[0]}
                       </span>
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px] group-hover:text-[#14E9BC] transition-colors">
+                      <h3 className="font-semibold text-rise-fg text-[16px] group-hover:text-brand transition-colors">
                         {dept.nome}
                       </h3>
-                      <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+                      <p className="font-normal text-rise-fg-2 text-[12px]">
                         {dept.membros} membros
                       </p>
                     </div>
                     <ArrowRight
                       size={20}
-                      className="text-rise-fg-4 group-hover:text-[#14E9BC] transition-colors"
+                      className="text-rise-fg-4 group-hover:text-brand transition-colors"
                     />
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[11px] mb-1 uppercase tracking-wider">
+                      <p className="font-normal text-rise-fg-2 text-[11px] mb-1 uppercase tracking-wider">
                         Tarefas
                       </p>
-                      <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[20px]">
+                      <p className="font-bold text-rise-fg text-[20px]">
                         {deptTasksCount}
                       </p>
                     </div>

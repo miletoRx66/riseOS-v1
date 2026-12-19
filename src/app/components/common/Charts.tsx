@@ -14,10 +14,10 @@ export function SimpleBarChart({ data, height = 200 }: SimpleChartProps) {
         return (
           <div key={index}>
             <div className="flex items-center justify-between mb-2">
-              <span className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px]">
+              <span className="font-normal text-rise-fg-2 text-[14px]">
                 {item.label}
               </span>
-              <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px]">
+              <span className="font-semibold text-rise-fg text-[14px]">
                 {item.value}
               </span>
             </div>
@@ -43,7 +43,7 @@ interface SimpleLineChartProps {
   height?: number;
 }
 
-export function SimpleLineChart({ data, color = "#14E9BC", height = 200 }: SimpleLineChartProps) {
+export function SimpleLineChart({ data, color = "#4ACEAD", height = 200 }: SimpleLineChartProps) {
   const maxValue = Math.max(...data.map((d) => d.value));
   const minValue = Math.min(...data.map((d) => d.value));
   const range = maxValue - minValue || 1;
@@ -103,7 +103,7 @@ export function SimpleLineChart({ data, color = "#14E9BC", height = 200 }: Simpl
       </svg>
 
       {/* Labels */}
-      <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 text-[10px] text-rise-fg-2 font-['Inter:Regular',sans-serif]">
+      <div className="absolute bottom-0 left-0 right-0 flex justify-between px-2 text-[10px] text-rise-fg-2 font-normal">
         {data.map((item, index) => (
           <span key={index}>{item.label}</span>
         ))}

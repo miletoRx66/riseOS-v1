@@ -153,9 +153,9 @@ export default function OKRDetail() {
   };
 
   const getStatusColor = (progresso: number) => {
-    if (progresso >= 80) return "#28d939";
-    if (progresso >= 50) return "#f59e0b";
-    return "#ec5d5e";
+    if (progresso >= 80) return "#4ADE80";
+    if (progresso >= 50) return "#F5A524";
+    return "#F87171";
   };
 
   const getStatusLabel = (progresso: number) => {
@@ -185,7 +185,7 @@ export default function OKRDetail() {
     );
   }
 
-  const cor = dept?.cor ?? "#14E9BC";
+  const cor = dept?.cor ?? "#4ACEAD";
 
   return (
     <div className="min-h-screen bg-rise-bg p-8">
@@ -193,7 +193,7 @@ export default function OKRDetail() {
         {/* Back */}
         <Link
           to="/okrs"
-          className="flex items-center gap-2 text-[#14E9BC] hover:underline mb-6 font-['Inter:Medium',sans-serif] text-[14px]"
+          className="flex items-center gap-2 text-brand hover:underline mb-6 font-medium text-[14px]"
         >
           <ArrowLeft size={16} />
           Voltar para OKRs
@@ -210,7 +210,7 @@ export default function OKRDetail() {
                 <Target size={28} />
               </div>
               <div className="flex-1">
-                <h1 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[28px] mb-2">
+                <h1 className="font-bold text-rise-fg text-[28px] mb-2">
                   {okr.titulo}
                 </h1>
                 <div className="flex items-center gap-4 flex-wrap text-[14px] text-rise-fg-2">
@@ -238,7 +238,7 @@ export default function OKRDetail() {
             </div>
             <button
               onClick={handleExcluir}
-              className="text-rise-fg-2 hover:text-[#ec5d5e] transition-colors p-2 ml-4"
+              className="text-rise-fg-2 hover:text-neg transition-colors p-2 ml-4"
               title="Excluir OKR"
             >
               <Trash2 size={20} />
@@ -248,12 +248,12 @@ export default function OKRDetail() {
           {/* Progresso geral */}
           <div className="mt-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-rise-fg-2 text-[14px] font-['Inter:Medium',sans-serif]">
+              <span className="text-rise-fg-2 text-[14px] font-medium">
                 Progresso Geral
               </span>
               <div className="flex items-center gap-3">
                 <span
-                  className="px-3 py-1 rounded-full text-[11px] font-['Inter:Medium',sans-serif]"
+                  className="px-3 py-1 rounded-full text-[11px] font-medium"
                   style={{
                     backgroundColor: `${getStatusColor(okr.progresso)}20`,
                     color: getStatusColor(okr.progresso),
@@ -261,7 +261,7 @@ export default function OKRDetail() {
                 >
                   {getStatusLabel(okr.progresso)}
                 </span>
-                <span className="text-rise-fg text-[28px] font-['Inter:Bold',sans-serif]">
+                <span className="text-rise-fg text-[28px] font-bold">
                   {okr.progresso}%
                 </span>
               </div>
@@ -277,7 +277,7 @@ export default function OKRDetail() {
 
         {/* Key Results */}
         <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-          <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-6 uppercase tracking-wider text-[14px]">
+          <h2 className="font-semibold text-rise-fg text-[18px] mb-6 uppercase tracking-wider text-[14px]">
             Key Results
           </h2>
           <div className="space-y-6">
@@ -287,18 +287,18 @@ export default function OKRDetail() {
               return (
                 <div key={kr.id} className="border-l-2 pl-5 py-1" style={{ borderColor: cor }}>
                   <div className="flex items-start justify-between mb-1">
-                    <p className="font-['Inter:Medium',sans-serif] text-rise-fg text-[15px] flex-1 pr-4">
+                    <p className="font-medium text-rise-fg text-[15px] flex-1 pr-4">
                       {kr.descricao}
                     </p>
                     <span
-                      className="text-[18px] font-['Inter:Bold',sans-serif] whitespace-nowrap"
+                      className="text-[18px] font-bold whitespace-nowrap"
                       style={{ color: statusColor }}
                     >
                       {kr.progresso}%
                     </span>
                   </div>
                   {kr.metrica && (
-                    <p className="text-rise-fg-4 text-[12px] mb-2 font-['Inter:Regular',sans-serif]">
+                    <p className="text-rise-fg-4 text-[12px] mb-2 font-normal">
                       {kr.metrica}
                     </p>
                   )}
@@ -311,7 +311,7 @@ export default function OKRDetail() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-rise-fg-2 text-[13px] font-['Inter:Regular',sans-serif]">
+                    <p className="text-rise-fg-2 text-[13px] font-normal">
                       {kr.valor_atual.toLocaleString("pt-BR")} / {kr.valor_meta.toLocaleString("pt-BR")} {kr.unidade}
                     </p>
                   </div>
@@ -336,7 +336,7 @@ export default function OKRDetail() {
                           step="any"
                           value={checkin.valor}
                           onChange={(e) => setCheckin({ ...checkin, valor: e.target.value })}
-                          className="w-32 bg-rise-surface border border-rise-line rounded px-3 py-1.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none"
+                          className="w-32 bg-rise-surface border border-rise-line rounded px-3 py-1.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
                           autoFocus
                         />
                         <span className="text-rise-fg-2 text-[12px]">/ {kr.valor_meta.toLocaleString("pt-BR")} {kr.unidade}</span>
@@ -369,14 +369,14 @@ export default function OKRDetail() {
                         placeholder="O que mudou? Algum bloqueio? (opcional)"
                         value={checkin.comentario}
                         onChange={(e) => setCheckin({ ...checkin, comentario: e.target.value })}
-                        className="w-full bg-rise-surface border border-rise-line rounded px-3 py-2 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none resize-none"
+                        className="w-full bg-rise-surface border border-rise-line rounded px-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none resize-none"
                       />
-                      {erroCheckin && <p className="text-[#ec5d5e] text-[12px]">{erroCheckin}</p>}
+                      {erroCheckin && <p className="text-neg text-[12px]">{erroCheckin}</p>}
                       <div className="flex items-center gap-2">
                         <button
                           onClick={handleSalvarCheckin}
                           disabled={salvandoKr}
-                          className="bg-[#14E9BC] text-[#000] px-3 py-1.5 rounded text-[13px] font-semibold hover:bg-[#12d4a8] transition-colors disabled:opacity-50"
+                          className="bg-inverse text-on-inverse px-3 py-1.5 rounded text-[13px] font-semibold hover:bg-inverse-hover transition-colors disabled:opacity-50"
                         >
                           {salvandoKr ? "Salvando..." : "Registrar check-in"}
                         </button>
@@ -394,7 +394,7 @@ export default function OKRDetail() {
                         setErroCheckin(null);
                         setCheckin({ krId: kr.id, valor: String(kr.valor_atual), confianca: null, comentario: "" });
                       }}
-                      className="mt-2 text-[#14E9BC] text-[12px] font-['Inter:Medium',sans-serif] hover:underline"
+                      className="mt-2 text-brand text-[12px] font-medium hover:underline"
                     >
                       Fazer check-in
                     </button>
@@ -403,7 +403,7 @@ export default function OKRDetail() {
               );
             })}
             {(okr.key_results ?? []).length === 0 && (
-              <p className="text-rise-fg-4 text-[14px] font-['Inter:Regular',sans-serif]">
+              <p className="text-rise-fg-4 text-[14px] font-normal">
                 Nenhum Key Result cadastrado.
               </p>
             )}
@@ -412,7 +412,7 @@ export default function OKRDetail() {
 
         {/* Comentários */}
         <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mt-6">
-          <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg mb-4 uppercase tracking-wider text-[14px] flex items-center gap-2">
+          <h2 className="font-semibold text-rise-fg mb-4 uppercase tracking-wider text-[14px] flex items-center gap-2">
             <MessageCircle size={16} /> Comentários
             {comentarios.length > 0 && <span className="text-rise-fg-4 normal-case">({comentarios.length})</span>}
           </h2>
@@ -438,7 +438,7 @@ export default function OKRDetail() {
                       <button
                         type="button"
                         onClick={() => handleExcluirComentario(c)}
-                        className="ml-auto text-rise-fg-4 hover:text-[#ec5d5e]"
+                        className="ml-auto text-rise-fg-4 hover:text-neg"
                         title="Excluir comentário"
                       >
                         <Trash2 size={13} />
@@ -470,7 +470,7 @@ export default function OKRDetail() {
                 type="button"
                 onClick={handleEnviarComentario}
                 disabled={!novoComentario.trim() || enviandoComentario}
-                className="flex items-center gap-2 bg-[#14E9BC] text-[#000] px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-[#12d4a8] disabled:opacity-50"
+                className="flex items-center gap-2 bg-inverse text-on-inverse px-4 py-2 rounded-lg text-[13px] font-semibold hover:bg-inverse-hover disabled:opacity-50"
               >
                 <Send size={14} /> {enviandoComentario ? "Enviando..." : "Comentar"}
               </button>

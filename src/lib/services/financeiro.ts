@@ -63,18 +63,18 @@ export function computarMetricas(s: Pick<FinSnapshot, "aum_total" | "total_aport
 // ── Categories (static — não precisam de tabela) ─────────────────────────────
 
 export const CATEGORIAS_RECEITA = [
-  { id: "rec-assinaturas", nome: "Assinaturas Recorrentes", cor: "#28d939" },
-  { id: "rec-onboarding",  nome: "Taxas de Onboarding",    cor: "#14E9BC" },
-  { id: "rec-consultoria", nome: "Serviços de Consultoria", cor: "#6B8AFF" },
-  { id: "rec-parcerias",   nome: "Receita de Parcerias",   cor: "#E879F9" },
-  { id: "rec-outros",      nome: "Outras Receitas",        cor: "#f59e0b" },
+  { id: "rec-assinaturas", nome: "Assinaturas Recorrentes", cor: "#4ADE80" },
+  { id: "rec-onboarding",  nome: "Taxas de Onboarding",    cor: "#4ACEAD" },
+  { id: "rec-consultoria", nome: "Serviços de Consultoria", cor: "#7C9CFF" },
+  { id: "rec-parcerias",   nome: "Receita de Parcerias",   cor: "#E4739A" },
+  { id: "rec-outros",      nome: "Outras Receitas",        cor: "#F5A524" },
 ];
 
 export const CATEGORIAS_DESPESA = [
-  { id: "desp-pessoal",        nome: "Pessoal e Encargos",           cor: "#ec5d5e" },
-  { id: "desp-tecnologia",     nome: "Tecnologia e Infraestrutura",  cor: "#f59e0b" },
-  { id: "desp-marketing",      nome: "Marketing e Vendas",           cor: "#6B8AFF" },
-  { id: "desp-operacional",    nome: "Despesas Operacionais",        cor: "#bdbdbd" },
+  { id: "desp-pessoal",        nome: "Pessoal e Encargos",           cor: "#F87171" },
+  { id: "desp-tecnologia",     nome: "Tecnologia e Infraestrutura",  cor: "#F5A524" },
+  { id: "desp-marketing",      nome: "Marketing e Vendas",           cor: "#7C9CFF" },
+  { id: "desp-operacional",    nome: "Despesas Operacionais",        cor: "#8A8A8A" },
   { id: "desp-administrativo", nome: "Administrativo",               cor: "#888"    },
 ];
 

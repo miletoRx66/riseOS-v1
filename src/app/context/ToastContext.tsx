@@ -40,9 +40,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const ICONS = { success: CheckCircle, error: XCircle, info: Info };
   const COLORS = {
-    success: { bg: "#0d2e1a", border: "#28d939", icon: "#28d939" },
-    error: { bg: "#2e0d0d", border: "#ec5d5e", icon: "#ec5d5e" },
-    info: { bg: "#0d1f2e", border: "#14E9BC", icon: "#14E9BC" },
+    success: { bg: "#0d2e1a", border: "#4ADE80", icon: "#4ADE80" },
+    error: { bg: "#2e0d0d", border: "#F87171", icon: "#F87171" },
+    info: { bg: "#0d1f2e", border: "#4ACEAD", icon: "#4ACEAD" },
   };
 
   return (
@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               style={{ backgroundColor: c.bg, borderColor: c.border }}
             >
               <Icon size={18} style={{ color: c.icon }} className="flex-shrink-0 mt-0.5" />
-              <p className="text-rise-fg text-[13px] font-['Inter:Regular',sans-serif] flex-1 leading-relaxed">
+              <p className="text-rise-fg text-[13px] font-normal flex-1 leading-relaxed">
                 {t.message}
               </p>
               <button onClick={() => dismiss(t.id)} className="text-rise-fg-4 hover:text-rise-fg transition-colors flex-shrink-0">

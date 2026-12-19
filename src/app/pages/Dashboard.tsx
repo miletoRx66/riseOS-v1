@@ -40,10 +40,10 @@ export default function Dashboard() {
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-6 sm:mb-8">
-          <h1 className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[24px] sm:text-[32px] mb-1 sm:mb-2">
+          <h1 className="font-bold text-rise-fg text-[24px] sm:text-[32px] mb-1 sm:mb-2">
             Dashboard
           </h1>
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] sm:text-[16px]">
+          <p className="font-normal text-rise-fg-2 text-[14px] sm:text-[16px]">
             Visão geral do sistema administrativo Rise
           </p>
         </div>
@@ -84,14 +84,14 @@ export default function Dashboard() {
             className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#28d939]/20 rounded-lg flex items-center justify-center">
-                <TrendingUp size={24} className="text-[#28d939]" />
+              <div className="w-12 h-12 bg-pos/20 rounded-lg flex items-center justify-center">
+                <TrendingUp size={24} className="text-pos" />
               </div>
               <div>
-                <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+                <p className="font-medium text-rise-fg-2 text-[14px]">
                   Tarefas Ativas
                 </p>
-                <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+                <p className="font-bold text-rise-fg text-[24px]">
                   {loading ? "—" : tarefas.filter((t) => t.status !== "concluido").length}
                 </p>
               </div>
@@ -103,14 +103,14 @@ export default function Dashboard() {
             className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#14E9BC]/20 rounded-lg flex items-center justify-center">
-                <CheckCircle size={24} className="text-[#14E9BC]" />
+              <div className="w-12 h-12 bg-brand/20 rounded-lg flex items-center justify-center">
+                <CheckCircle size={24} className="text-brand" />
               </div>
               <div>
-                <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+                <p className="font-medium text-rise-fg-2 text-[14px]">
                   Concluídas
                 </p>
-                <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+                <p className="font-bold text-rise-fg text-[24px]">
                   {loading ? "—" : concluidas}
                 </p>
               </div>
@@ -122,14 +122,14 @@ export default function Dashboard() {
             className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#6B8AFF]/20 rounded-lg flex items-center justify-center">
-                <Building2 size={24} className="text-[#6B8AFF]" />
+              <div className="w-12 h-12 bg-info/20 rounded-lg flex items-center justify-center">
+                <Building2 size={24} className="text-info" />
               </div>
               <div>
-                <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+                <p className="font-medium text-rise-fg-2 text-[14px]">
                   Departamentos
                 </p>
-                <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+                <p className="font-bold text-rise-fg text-[24px]">
                   {loading ? "—" : departamentos.length}
                 </p>
               </div>
@@ -140,15 +140,15 @@ export default function Dashboard() {
         {/* Distribuição por Status */}
         {!loading && total > 0 && (
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-8">
-            <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+            <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
               Distribuição por Status
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Planejamento", status: "planejamento", color: "#6B8AFF", icon: Clock },
-                { label: "Em Andamento", status: "em-andamento", color: "#28d939", icon: TrendingUp },
-                { label: "Concluído", status: "concluido", color: "#14E9BC", icon: CheckCircle },
-                { label: "Atrasadas", status: "_atrasadas", color: "#ff6b6b", icon: AlertCircle },
+                { label: "Planejamento", status: "planejamento", color: "#7C9CFF", icon: Clock },
+                { label: "Em Andamento", status: "em-andamento", color: "#4ADE80", icon: TrendingUp },
+                { label: "Concluído", status: "concluido", color: "#4ACEAD", icon: CheckCircle },
+                { label: "Atrasadas", status: "_atrasadas", color: "#F87171", icon: AlertCircle },
               ].map(({ label, status, color, icon: Icon }) => {
                 const count = status === "_atrasadas"
                   ? atrasadas
@@ -158,18 +158,18 @@ export default function Dashboard() {
                   <div key={status} className="bg-rise-raised rounded-lg p-4">
                     <div className="flex items-center gap-2 mb-3">
                       <Icon size={16} style={{ color }} />
-                      <span className="text-rise-fg-2 text-[13px] font-['Inter:Medium',sans-serif]">
+                      <span className="text-rise-fg-2 text-[13px] font-medium">
                         {label}
                       </span>
                     </div>
-                    <p className="text-rise-fg text-[24px] font-['Inter:Bold',sans-serif]">{count}</p>
+                    <p className="text-rise-fg text-[24px] font-bold">{count}</p>
                     <div className="mt-2 w-full bg-rise-line rounded-full h-1.5">
                       <div
                         className="h-full rounded-full transition-all duration-500"
                         style={{ width: `${pct}%`, backgroundColor: color }}
                       />
                     </div>
-                    <p className="text-rise-fg-4 text-[11px] mt-1 font-['Inter:Regular',sans-serif]">
+                    <p className="text-rise-fg-4 text-[11px] mt-1 font-normal">
                       {pct}% do total
                     </p>
                   </div>
@@ -184,10 +184,10 @@ export default function Dashboard() {
           {/* Tarefas em andamento */}
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[20px]">
+              <h2 className="font-semibold text-rise-fg text-[20px]">
                 Tarefas em Andamento
               </h2>
-              <Link to="/tarefas" className="font-['Inter:Medium',sans-serif] text-[#14E9BC] text-[14px] hover:underline">
+              <Link to="/tarefas" className="font-medium text-brand text-[14px] hover:underline">
                 Ver todas
               </Link>
             </div>
@@ -217,7 +217,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
-                <p className="text-rise-fg-4 text-[14px] font-['Inter:Regular',sans-serif]">
+                <p className="text-rise-fg-4 text-[14px] font-normal">
                   Nenhuma tarefa em andamento
                 </p>
               </div>
@@ -227,16 +227,16 @@ export default function Dashboard() {
           {/* Links rápidos / Conteúdos */}
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[20px]">
+              <h2 className="font-semibold text-rise-fg text-[20px]">
                 Conteúdos em Destaque
               </h2>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { label: "Tarefas", icon: TrendingUp, color: "#28d939", to: "/tarefas", desc: "Gerenciar tarefas" },
-                { label: "OKRs", icon: CheckCircle, color: "#14E9BC", to: "/okrs", desc: "Objetivos e resultados" },
-                { label: "Relatórios", icon: FileText, color: "#6B8AFF", to: "/relatorios", desc: "Análises e métricas" },
-                { label: "Departamentos", icon: Building2, color: "#E879F9", to: "/departamentos", desc: "Gestão de times" },
+                { label: "Tarefas", icon: TrendingUp, color: "#4ADE80", to: "/tarefas", desc: "Gerenciar tarefas" },
+                { label: "OKRs", icon: CheckCircle, color: "#4ACEAD", to: "/okrs", desc: "Objetivos e resultados" },
+                { label: "Relatórios", icon: FileText, color: "#7C9CFF", to: "/relatorios", desc: "Análises e métricas" },
+                { label: "Departamentos", icon: Building2, color: "#E4739A", to: "/departamentos", desc: "Gestão de times" },
               ].map(({ label, icon: Icon, color, to, desc }) => (
                 <Link
                   key={label}
@@ -249,10 +249,10 @@ export default function Dashboard() {
                   >
                     <Icon size={20} style={{ color }} />
                   </div>
-                  <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] group-hover:text-[#14E9BC] transition-colors">
+                  <p className="font-semibold text-rise-fg text-[14px] group-hover:text-brand transition-colors">
                     {label}
                   </p>
-                  <p className="text-rise-fg-4 text-[12px] font-['Inter:Regular',sans-serif] mt-1">
+                  <p className="text-rise-fg-4 text-[12px] font-normal mt-1">
                     {desc}
                   </p>
                 </Link>
@@ -264,16 +264,16 @@ export default function Dashboard() {
               href="https://rise-finance-2.gitbook.io/rise-l-internal/93hIPck7wPVGbXmFrkis"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-3 bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-[#14E9BC] transition-all group"
+              className="mt-3 flex items-center gap-3 bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-brand transition-all group"
             >
-              <div className="w-10 h-10 rounded-lg bg-[#14E9BC]/10 flex items-center justify-center text-[20px]">
+              <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center text-[20px]">
                 📋
               </div>
               <div>
-                <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] group-hover:text-[#14E9BC] transition-colors">
+                <p className="font-semibold text-rise-fg text-[14px] group-hover:text-brand transition-colors">
                   Governança
                 </p>
-                <p className="text-rise-fg-4 text-[12px] font-['Inter:Regular',sans-serif]">
+                <p className="text-rise-fg-4 text-[12px] font-normal">
                   Documentação interna · GitBook
                 </p>
               </div>

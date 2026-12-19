@@ -143,7 +143,7 @@ export function debounce<T extends (...args: any[]) => any>(
  * Generate a random color
  */
 export function randomColor(): string {
-  const colors = ['#28d939', '#14E9BC', '#6B8AFF', '#E879F9', '#f59e0b', '#ec5d5e'];
+  const colors = ['#4ADE80', '#4ACEAD', '#7C9CFF', '#E4739A', '#F5A524', '#F87171'];
   return colors[Math.floor(Math.random() * colors.length)];
 }
 

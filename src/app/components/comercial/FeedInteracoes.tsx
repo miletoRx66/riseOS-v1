@@ -99,12 +99,12 @@ export function FeedInteracoes({
               onChange={(e) => setTexto(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleEnviar(); }}}
               placeholder={placeholder}
-              className="flex-1 bg-rise-bg border border-rise-line-2 rounded-xl px-4 py-3 text-rise-fg text-[13px] outline-none focus:border-[#14E9BC] resize-none"
+              className="flex-1 bg-rise-bg border border-rise-line-2 rounded-xl px-4 py-3 text-rise-fg text-[13px] outline-none focus:border-brand resize-none"
             />
             <button
               onClick={handleEnviar}
               disabled={!texto.trim() || enviando}
-              className="px-4 bg-[#14E9BC] text-[#000] rounded-xl font-semibold disabled:opacity-40 hover:bg-[#12d4a8] transition-colors self-end h-10"
+              className="px-4 bg-inverse text-on-inverse rounded-xl font-semibold disabled:opacity-40 hover:bg-inverse-hover transition-colors self-end h-10"
             >
               {enviando ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
             </button>

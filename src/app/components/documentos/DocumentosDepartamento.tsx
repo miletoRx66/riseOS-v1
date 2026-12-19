@@ -15,7 +15,7 @@ import { useToast } from "../../context/ToastContext";
  */
 export function DocumentosDepartamento({
   departamentoId,
-  cor = "#14E9BC",
+  cor = "#4ACEAD",
   busca = false,
   limite,
 }: {
@@ -59,14 +59,14 @@ export function DocumentosDepartamento({
             placeholder="Pesquisar documentos..."
             value={termo}
             onChange={(e) => setTermo(e.target.value)}
-            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none"
+            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
           />
         </div>
       )}
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <Loader2 size={20} className="text-[#14E9BC] animate-spin" />
+          <Loader2 size={20} className="text-brand animate-spin" />
         </div>
       ) : visiveis.length === 0 ? (
         <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
@@ -109,7 +109,7 @@ export function DocumentosDepartamento({
                   className="p-2 rounded-lg bg-rise-raised hover:bg-rise-subtle transition-colors flex-shrink-0"
                   title="Abrir"
                 >
-                  <ExternalLink size={18} className="text-[#14E9BC]" />
+                  <ExternalLink size={18} className="text-brand" />
                 </button>
               )}
             </div>
@@ -117,7 +117,7 @@ export function DocumentosDepartamento({
         })
       )}
 
-      <Link to="/documentos" className="inline-block text-[13px] text-rise-fg-3 hover:text-[#14E9BC] transition-colors">
+      <Link to="/documentos" className="inline-block text-[13px] text-rise-fg-3 hover:text-brand transition-colors">
         {limite && filtrados.length > limite ? `Ver todos os ${filtrados.length} documentos` : "Gerenciar documentos"} →
       </Link>
     </div>

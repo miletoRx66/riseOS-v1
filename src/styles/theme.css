@@ -1,43 +1,104 @@
 @custom-variant dark (&:is(.dark *));
 
-/* ── Rise OS brand tokens (light) ─────────────────────── */
+/* ── Rise Design System — tokens ──────────────────────────────────────────
+   Escuro: valores do Design System Rise (Private v1).
+   Claro: derivado do mesmo sistema (não existe no DS original) — mesma
+   hierarquia de superfícies, com destaque e status escurecidos para
+   manter contraste AA sobre fundo claro.
+   Nomes rise-* mantidos para não quebrar as telas existentes. */
+
+/* Claro */
 :root {
-  --rise-bg:       #f0f2f5;
-  --rise-surface:  #ffffff;
-  --rise-raised:   #f8f9fa;
-  --rise-subtle:   #eef0f3;
-  --rise-fg:       #111827;
-  --rise-fg-2:     #374151;
-  --rise-fg-3:     #6b7280;
-  --rise-fg-4:     #9ca3af;
-  --rise-line:     #e5e7eb;
-  --rise-line-2:   #f3f4f6;
-  --rise-line-3:   #d1d5db;
-  --rise-gradient-card: linear-gradient(133.683deg, #d1faf4 0%, #e6faf5 60%, #f0fdf9 100%);
-  --rise-gradient-card-border: #14E9BC60;
+  --rise-bg:       #f4f4f3;   /* canvas */
+  --rise-surface:  #ffffff;   /* painéis */
+  --rise-raised:   #efefee;   /* controles dentro de painel */
+  --rise-subtle:   #e6e6e5;
+  --rise-fg:       #111111;
+  --rise-fg-2:     #4a4a4a;
+  --rise-fg-3:     #6b6b6b;
+  --rise-fg-4:     #8c8c8c;
+  --rise-line:     #e4e4e3;
+  --rise-line-2:   #eeeeed;
+  --rise-line-3:   #d2d2d0;
+
+  --rise-brand:        #12775f;
+  --rise-brand-subtle: #e2f3ee;
+  --rise-brand-bd:     #8fd3c0;
+  --rise-inverse:      #111111;
+  --rise-inverse-hover:#2a2a2a;
+  --rise-on-inverse:   #ffffff;
+
+  --rise-pos:  #15803d;
+  --rise-neg:  #c62828;
+  --rise-warn: #b45309;
+  --rise-info: #3655c9;
+
+  --rise-ok-bg:   #ebf8ef; --rise-ok-bd:   #a7e3bb; --rise-ok-tx:   #146c34;
+  --rise-warn-bg: #fff7e6; --rise-warn-bd: #f6d38a; --rise-warn-tx: #95420a;
+  --rise-err-bg:  #fdeeee; --rise-err-bd:  #f3b9b9; --rise-err-tx:  #a51d1d;
+  --rise-info-bg: #edf1ff; --rise-info-bd: #bccafa; --rise-info-tx: #2c46a8;
+  --rise-neu-bg:  #efefee; --rise-neu-bd:  #dcdcda; --rise-neu-tx:  #4a4a4a;
+
+  --rise-s1: #12775f; --rise-s2: #3655c9; --rise-s3: #b45309;
+  --rise-s4: #b83a68; --rise-s5: #6a4fc4; --rise-s6: #1e7ea0;
+
+  --rise-hover:   rgba(0, 0, 0, 0.05);
+  --rise-pressed: rgba(0, 0, 0, 0.09);
+  --rise-scrim:   rgba(0, 0, 0, 0.40);
+
+  --rise-gradient-card: linear-gradient(135deg, #e2f3ee 0%, #ffffff 70%);
+  --rise-gradient-card-border: #8fd3c0;
+  color-scheme: light;
 }
 
-/* ── Rise OS brand tokens (dark) ──────────────────────── */
+/* Escuro (Design System Rise) */
 .dark {
-  --rise-bg:       #0a0a0a;
-  --rise-surface:  #0f0f0f;
-  --rise-raised:   #1a1a1a;
-  --rise-subtle:   #222222;
-  --rise-fg:       #eeeeee;
-  --rise-fg-2:     #bdbdbd;
-  --rise-fg-3:     #777777;
-  --rise-fg-4:     #555555;
-  --rise-line:     #333333;
-  --rise-line-2:   #222222;
-  --rise-line-3:   #444444;
-  --rise-gradient-card: linear-gradient(133.683deg, rgb(9, 44, 43) 0%, rgb(15, 27, 27) 60%, rgb(14, 21, 21) 100%);
-  --rise-gradient-card-border: #1e685f;
+  --rise-bg:       #000000;   /* canvas */
+  --rise-surface:  #0b0b0b;   /* raised */
+  --rise-raised:   #161616;   /* popover */
+  --rise-subtle:   #1f1f1f;
+  --rise-fg:       #ededed;
+  --rise-fg-2:     #a8a8a8;
+  --rise-fg-3:     #8a8a8a;
+  --rise-fg-4:     #5a5a5a;
+  --rise-line:     #1f1f1f;
+  --rise-line-2:   #161616;
+  --rise-line-3:   #2e2e2e;
+
+  --rise-brand:        #4acead;
+  --rise-brand-subtle: #0f3d34;
+  --rise-brand-bd:     #2fae8e;
+  --rise-inverse:      #f1f7f7;
+  --rise-inverse-hover:#ffffff;
+  --rise-on-inverse:   #0f0f0f;
+
+  --rise-pos:  #4ade80;
+  --rise-neg:  #f87171;
+  --rise-warn: #f59e0b;
+  --rise-info: #7c9cff;
+
+  --rise-ok-bg:   #052e16; --rise-ok-bd:   #166534; --rise-ok-tx:   #86efac;
+  --rise-warn-bg: #451a03; --rise-warn-bd: #92400e; --rise-warn-tx: #fcd34d;
+  --rise-err-bg:  #450a0a; --rise-err-bd:  #991b1b; --rise-err-tx:  #fca5a5;
+  --rise-info-bg: #172554; --rise-info-bd: #1e40af; --rise-info-tx: #93c5fd;
+  --rise-neu-bg:  #1f1f1f; --rise-neu-bd:  #2e2e2e; --rise-neu-tx:  #c6c6c6;
+
+  --rise-s1: #2fd8a8; --rise-s2: #7c9cff; --rise-s3: #f5a524;
+  --rise-s4: #e4739a; --rise-s5: #9b80e5; --rise-s6: #57c7e8;
+
+  --rise-hover:   rgba(255, 255, 255, 0.06);
+  --rise-pressed: rgba(255, 255, 255, 0.12);
+  --rise-scrim:   rgba(0, 0, 0, 0.64);
+
+  --rise-gradient-card: linear-gradient(135deg, #0f3d34 0%, #0b0b0b 70%);
+  --rise-gradient-card-border: #2fae8e;
+  color-scheme: dark;
 }
 
 :root {
   --font-size: 16px;
-  --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
+  --background: var(--rise-bg);
+  --foreground: var(--rise-fg);
   --card: #ffffff;
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -76,8 +137,8 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: var(--rise-bg);
+  --foreground: var(--rise-fg);
   --card: oklch(0.145 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.145 0 0);
@@ -125,6 +186,27 @@
   --color-rise-line:    var(--rise-line);
   --color-rise-line-2:  var(--rise-line-2);
   --color-rise-line-3:  var(--rise-line-3);
+  --color-rise-hover:   var(--rise-hover);
+  --color-rise-pressed: var(--rise-pressed);
+  --color-brand:        var(--rise-brand);
+  --color-brand-subtle: var(--rise-brand-subtle);
+  --color-brand-bd:     var(--rise-brand-bd);
+  --color-inverse:      var(--rise-inverse);
+  --color-inverse-hover:var(--rise-inverse-hover);
+  --color-on-inverse:   var(--rise-on-inverse);
+  --color-pos:  var(--rise-pos);
+  --color-neg:  var(--rise-neg);
+  --color-warn: var(--rise-warn);
+  --color-info: var(--rise-info);
+  --color-ok-bg: var(--rise-ok-bg);     --color-ok-bd: var(--rise-ok-bd);     --color-ok-tx: var(--rise-ok-tx);
+  --color-warn-bg: var(--rise-warn-bg); --color-warn-bd: var(--rise-warn-bd); --color-warn-tx: var(--rise-warn-tx);
+  --color-err-bg: var(--rise-err-bg);   --color-err-bd: var(--rise-err-bd);   --color-err-tx: var(--rise-err-tx);
+  --color-info-bg: var(--rise-info-bg); --color-info-bd: var(--rise-info-bd); --color-info-tx: var(--rise-info-tx);
+  --color-neu-bg: var(--rise-neu-bg);   --color-neu-bd: var(--rise-neu-bd);   --color-neu-tx: var(--rise-neu-tx);
+  --color-s1: var(--rise-s1); --color-s2: var(--rise-s2); --color-s3: var(--rise-s3);
+  --color-s4: var(--rise-s4); --color-s5: var(--rise-s5); --color-s6: var(--rise-s6);
+  --font-sans: "Funnel Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-data: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -184,6 +266,20 @@
     font-size: var(--font-size);
   }
 
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rise-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--rise-brand) 30%, transparent);
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);
@@ -225,4 +321,11 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+
+/* Números tabulares (Inter), como no Design System */
+.num, .font-data { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
 }

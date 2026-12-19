@@ -54,7 +54,7 @@ function DescricaoFormatada({ texto }: { texto: string }) {
           return (
             <p
               key={index}
-              className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mt-4 first:mt-0 break-words"
+              className="font-semibold text-rise-fg text-[14px] mt-4 first:mt-0 break-words"
             >
               {trimmed}
             </p>
@@ -65,7 +65,7 @@ function DescricaoFormatada({ texto }: { texto: string }) {
           return (
             <div key={index} className="flex items-start gap-2 pl-2">
               <span className="text-rise-fg-3 mt-1.5 text-[6px] shrink-0">●</span>
-              <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed break-words">
+              <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed break-words">
                 {trimmed.slice(2)}
               </p>
             </div>
@@ -75,7 +75,7 @@ function DescricaoFormatada({ texto }: { texto: string }) {
         return (
           <p
             key={index}
-            className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed break-words"
+            className="font-normal text-rise-fg-2 text-[14px] leading-relaxed break-words"
           >
             {trimmed}
           </p>
@@ -176,12 +176,12 @@ export default function TarefaDetail() {
       <div className="min-h-screen bg-rise-bg p-8">
         <div className="max-w-[1200px] mx-auto">
           <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
-            <p className="text-rise-fg-2 font-['Inter:Regular',sans-serif] text-[16px] mb-6">
+            <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
               Tarefa não encontrada
             </p>
             <Link
               to="/tarefas"
-              className="text-[#14E9BC] hover:underline font-['Inter:Medium',sans-serif] text-[14px]"
+              className="text-brand hover:underline font-medium text-[14px]"
             >
               Voltar para Tarefas
             </Link>
@@ -199,11 +199,11 @@ export default function TarefaDetail() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case "planejamento": return "#6B8AFF";
-      case "em-andamento": return "#28d939";
-      case "concluido": return "#bdbdbd";
-      case "pausado": return "#ff6b6b";
-      default: return "#bdbdbd";
+      case "planejamento": return "#7C9CFF";
+      case "em-andamento": return "#4ADE80";
+      case "concluido": return "#8A8A8A";
+      case "pausado": return "#F87171";
+      default: return "#8A8A8A";
     }
   };
 
@@ -219,10 +219,10 @@ export default function TarefaDetail() {
 
   const getPrioridadeColor = (prioridade: string) => {
     switch (prioridade) {
-      case "alta": return "#ff6b6b";
-      case "media": return "#FFA500";
-      case "baixa": return "#6B8AFF";
-      default: return "#bdbdbd";
+      case "alta": return "#F87171";
+      case "media": return "#F5A524";
+      case "baixa": return "#7C9CFF";
+      default: return "#8A8A8A";
     }
   };
 
@@ -395,7 +395,7 @@ export default function TarefaDetail() {
         <div className="mb-6">
           <button
             onClick={() => navigate("/tarefas")}
-            className="flex items-center gap-2 text-rise-fg-2 hover:text-[#14E9BC] transition-colors mb-4 font-['Inter:Medium',sans-serif] text-[14px]"
+            className="flex items-center gap-2 text-rise-fg-2 hover:text-brand transition-colors mb-4 font-medium text-[14px]"
           >
             <ArrowLeft size={20} />
             Voltar para Tarefas
@@ -403,12 +403,12 @@ export default function TarefaDetail() {
 
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <h1 className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[32px] mb-2">
+              <h1 className="font-bold text-rise-fg text-[32px] mb-2">
                 {tarefa.titulo}
               </h1>
               <div className="flex items-center gap-3 flex-wrap">
                 <span
-                  className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif]"
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
                     backgroundColor: `${departamento?.cor}20`,
                     color: departamento?.cor,
@@ -417,7 +417,7 @@ export default function TarefaDetail() {
                   {departamento?.nome}
                 </span>
                 <span
-                  className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif]"
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
                     backgroundColor: `${getStatusColor(tarefa.status)}20`,
                     color: getStatusColor(tarefa.status),
@@ -431,7 +431,7 @@ export default function TarefaDetail() {
                     onChange={(e) => handleMudarEtapa(e.target.value)}
                     disabled={salvandoEtapa}
                     title="Etapa do departamento"
-                    className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif] border border-rise-line bg-rise-raised focus:outline-none focus:border-[#14E9BC] disabled:opacity-50"
+                    className="px-3 py-1 rounded-full text-[12px] font-semibold border border-rise-line bg-rise-raised focus:outline-none focus:border-brand disabled:opacity-50"
                     style={{ color: tarefa.etapa?.cor ?? undefined }}
                   >
                     <option value="">Etapa: nenhuma</option>
@@ -449,7 +449,7 @@ export default function TarefaDetail() {
                   </select>
                 )}
                 <span
-                  className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif]"
+                  className="px-3 py-1 rounded-full text-[12px] font-semibold"
                   style={{
                     backgroundColor: `${getPrioridadeColor(tarefa.prioridade)}20`,
                     color: getPrioridadeColor(tarefa.prioridade),
@@ -458,7 +458,7 @@ export default function TarefaDetail() {
                   Prioridade: {tarefa.prioridade.charAt(0).toUpperCase() + tarefa.prioridade.slice(1)}
                 </span>
                 {tarefa.tipo && (
-                  <span className="px-3 py-1 rounded-full text-[12px] font-['Inter:Semi_Bold',sans-serif] bg-rise-raised border border-rise-line text-rise-fg-2">
+                  <span className="px-3 py-1 rounded-full text-[12px] font-semibold bg-rise-raised border border-rise-line text-rise-fg-2">
                     {tarefa.tipo.charAt(0).toUpperCase() + tarefa.tipo.slice(1)}
                   </span>
                 )}
@@ -468,7 +468,7 @@ export default function TarefaDetail() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => navigate(`/tarefas/${id}/editar`)}
-                className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-rise-subtle transition-colors"
+                className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle transition-colors"
               >
                 <Edit size={16} />
                 Editar
@@ -485,20 +485,20 @@ export default function TarefaDetail() {
           <div className="lg:col-span-2 space-y-6">
             {/* Descrição */}
             <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Descrição
               </h2>
               {tarefa.descricao ? (
                 <DescricaoFormatada texto={tarefa.descricao} />
               ) : (
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed">
+                <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed">
                   Nenhuma descrição disponível.
                 </p>
               )}
 
               {tarefa.tags && tarefa.tags.length > 0 && (
                 <div className="mt-6 pt-6 border-t border-rise-line">
-                  <h3 className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px] mb-3 flex items-center gap-2">
+                  <h3 className="font-medium text-rise-fg-2 text-[14px] mb-3 flex items-center gap-2">
                     <Tag size={16} />
                     Tags
                   </h3>
@@ -506,7 +506,7 @@ export default function TarefaDetail() {
                     {tarefa.tags.map((tag, index) => (
                       <span
                         key={index}
-                        className="px-3 py-1 bg-rise-raised border border-rise-line rounded-full text-[#14E9BC] text-[12px] font-['Inter:Medium',sans-serif]"
+                        className="px-3 py-1 bg-rise-raised border border-rise-line rounded-full text-brand text-[12px] font-medium"
                       >
                         #{tag}
                       </span>
@@ -519,7 +519,7 @@ export default function TarefaDetail() {
             {/* Links Externos */}
             {tarefaExt.tarefa_links && tarefaExt.tarefa_links.length > 0 && (
               <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-                <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-rise-fg text-[18px] mb-4 flex items-center gap-2">
                   <ExternalLink size={20} />
                   Links ({tarefaExt.tarefa_links.length})
                 </h2>
@@ -533,19 +533,19 @@ export default function TarefaDetail() {
                       className="flex items-center justify-between p-3 bg-rise-raised rounded-lg hover:bg-rise-subtle transition-colors group"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-[#14E9BC]/10 rounded flex items-center justify-center flex-shrink-0">
-                          <ExternalLink size={16} className="text-[#14E9BC]" />
+                        <div className="w-8 h-8 bg-brand/10 rounded flex items-center justify-center flex-shrink-0">
+                          <ExternalLink size={16} className="text-brand" />
                         </div>
                         <div>
-                          <p className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px] group-hover:text-[#14E9BC] transition-colors">
+                          <p className="font-medium text-rise-fg text-[14px] group-hover:text-brand transition-colors">
                             {link.titulo}
                           </p>
-                          <p className="text-rise-fg-3 text-[12px] font-['Inter:Regular',sans-serif] capitalize">
+                          <p className="text-rise-fg-3 text-[12px] font-normal capitalize">
                             {link.tipo}
                           </p>
                         </div>
                       </div>
-                      <ExternalLink size={14} className="text-rise-fg-4 group-hover:text-[#14E9BC] transition-colors flex-shrink-0" />
+                      <ExternalLink size={14} className="text-rise-fg-4 group-hover:text-brand transition-colors flex-shrink-0" />
                     </a>
                   ))}
                 </div>
@@ -555,11 +555,11 @@ export default function TarefaDetail() {
             {/* Subtarefas */}
             <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px]">
+                <h2 className="font-semibold text-rise-fg text-[18px]">
                   Subtarefas
                 </h2>
                 {subtarefas.length > 0 && (
-                  <span className="text-rise-fg-2 text-[14px] font-['Inter:Regular',sans-serif]">
+                  <span className="text-rise-fg-2 text-[14px] font-normal">
                     {subtarefas.filter((s: any) => s.concluida).length}/{subtarefas.length}
                   </span>
                 )}
@@ -578,12 +578,12 @@ export default function TarefaDetail() {
                         className="flex items-start gap-3 flex-1 text-left disabled:opacity-60"
                       >
                         {subtarefa.concluida ? (
-                          <CheckCircle2 size={20} className="text-[#28d939] mt-0.5 flex-shrink-0" />
+                          <CheckCircle2 size={20} className="text-pos mt-0.5 flex-shrink-0" />
                         ) : (
                           <Circle size={20} className="text-rise-fg-4 mt-0.5 flex-shrink-0" />
                         )}
                         <span
-                          className={`font-['Inter:Regular',sans-serif] text-[14px] ${
+                          className={`font-normal text-[14px] ${
                             subtarefa.concluida ? "text-rise-fg-3 line-through" : "text-rise-fg"
                           }`}
                         >
@@ -594,7 +594,7 @@ export default function TarefaDetail() {
                         value={subtarefa.responsavel_id ?? ""}
                         onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { responsavel_id: e.target.value || null })}
                         title="Responsável"
-                        className="bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] text-rise-fg-2 max-w-[150px] focus:border-[#14E9BC] focus:outline-none"
+                        className="bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] text-rise-fg-2 max-w-[150px] focus:border-brand focus:outline-none"
                       >
                         <option value="">Sem responsável</option>
                         {usuarios.map((u) => (
@@ -606,16 +606,16 @@ export default function TarefaDetail() {
                         value={subtarefa.prazo ?? ""}
                         onChange={(e) => handleAtualizarSubtarefa(subtarefa.id, { prazo: e.target.value || null })}
                         title="Prazo"
-                        className={`bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] focus:border-[#14E9BC] focus:outline-none ${
+                        className={`bg-transparent border border-rise-line rounded-md px-2 py-1 text-[12px] focus:border-brand focus:outline-none ${
                           subtarefa.prazo && !subtarefa.concluida && subtarefa.prazo < new Date().toLocaleDateString("sv-SE")
-                            ? "text-[#ec5d5e]"
+                            ? "text-neg"
                             : "text-rise-fg-2"
                         }`}
                       />
                       <button
                         onClick={() => handleExcluirSubtarefa(subtarefa.id)}
                         disabled={excluindoSubtarefa === subtarefa.id}
-                        className="text-rise-fg-3 hover:text-[#ff6b6b] transition-colors shrink-0 disabled:opacity-60"
+                        className="text-rise-fg-3 hover:text-neg transition-colors shrink-0 disabled:opacity-60"
                         title="Excluir subtarefa"
                       >
                         <Trash2 size={14} />
@@ -637,12 +637,12 @@ export default function TarefaDetail() {
                     }
                   }}
                   placeholder="Título da subtarefa"
-                  className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+                  className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
                 />
                 <select
                   value={novaSubResp}
                   onChange={(e) => setNovaSubResp(e.target.value)}
-                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-[#14E9BC] focus:outline-none"
+                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none"
                 >
                   <option value="">Responsável</option>
                   {usuarios.map((u) => (
@@ -654,13 +654,13 @@ export default function TarefaDetail() {
                   value={novaSubPrazo}
                   onChange={(e) => setNovaSubPrazo(e.target.value)}
                   title="Prazo (opcional)"
-                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-[#14E9BC] focus:outline-none"
+                  className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-2 text-[13px] focus:border-brand focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleAdicionarSubtarefa}
                   disabled={adicionandoSubtarefa || !novaSubtarefa.trim()}
-                  className="bg-rise-raised border border-rise-line text-[#14E9BC] px-4 py-2 rounded-lg hover:bg-rise-subtle transition-colors flex items-center gap-2 font-['Inter:Medium',sans-serif] text-[14px] whitespace-nowrap disabled:opacity-60"
+                  className="bg-rise-raised border border-rise-line text-brand px-4 py-2 rounded-lg hover:bg-rise-subtle transition-colors flex items-center gap-2 font-medium text-[14px] whitespace-nowrap disabled:opacity-60"
                 >
                   <Plus size={16} />
                   Adicionar
@@ -670,7 +670,7 @@ export default function TarefaDetail() {
 
             {/* Comentários */}
             <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-6 flex items-center gap-2">
+              <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
                 <MessageSquare size={20} />
                 Comentários ({comentariosRaiz.length})
               </h2>
@@ -686,7 +686,7 @@ export default function TarefaDetail() {
                   disabled={enviandoComentario}
                 />
                 {erroComentario && (
-                  <p className="text-[#ec5d5e] text-[12px] mt-1 font-['Inter:Regular',sans-serif]">
+                  <p className="text-neg text-[12px] mt-1 font-normal">
                     {erroComentario}
                   </p>
                 )}
@@ -694,7 +694,7 @@ export default function TarefaDetail() {
                   <button
                     onClick={handleAdicionarComentario}
                     disabled={!novoComentario.trim() || enviandoComentario}
-                    className="bg-[#14E9BC] text-[#000] px-4 py-2 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-inverse text-on-inverse px-4 py-2 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {enviandoComentario ? (
                       <Loader2 size={16} className="animate-spin" />
@@ -720,21 +720,21 @@ export default function TarefaDetail() {
                         {/* Comentário principal */}
                         <div className="bg-rise-raised rounded-lg p-4">
                           <div className="flex items-start gap-3">
-                            <div className="w-8 h-8 rounded-full bg-[#14E9BC]/20 flex items-center justify-center flex-shrink-0">
-                              <span className="text-[#14E9BC] font-['Inter:Semi_Bold',sans-serif] text-[14px]">
+                            <div className="w-8 h-8 rounded-full bg-brand/20 flex items-center justify-center flex-shrink-0">
+                              <span className="text-brand font-semibold text-[14px]">
                                 {inicialAutor}
                               </span>
                             </div>
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px]">
+                                <span className="font-semibold text-rise-fg text-[14px]">
                                   {nomeAutor}
                                 </span>
-                                <span className="text-rise-fg-3 text-[12px] font-['Inter:Regular',sans-serif]">
+                                <span className="text-rise-fg-3 text-[12px] font-normal">
                                   {formatarDataHora(comentario.criado_em)}
                                 </span>
                                 {comentario.editado && (
-                                  <span className="text-rise-fg-4 text-[11px] font-['Inter:Regular',sans-serif]">
+                                  <span className="text-rise-fg-4 text-[11px] font-normal">
                                     (editado)
                                   </span>
                                 )}
@@ -742,11 +742,11 @@ export default function TarefaDetail() {
                               <TextoComMencoes
                                 texto={comentario.conteudo}
                                 alvos={alvosMencao}
-                                className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] whitespace-pre-wrap break-words"
+                                className="font-normal text-rise-fg-2 text-[14px] whitespace-pre-wrap break-words"
                               />
                               <button
                                 onClick={() => setReplyingTo(isReplying ? null : comentario.id)}
-                                className="mt-2 flex items-center gap-1 text-rise-fg-4 hover:text-[#14E9BC] transition-colors text-[12px] font-['Inter:Medium',sans-serif]"
+                                className="mt-2 flex items-center gap-1 text-rise-fg-4 hover:text-brand transition-colors text-[12px] font-medium"
                               >
                                 <Reply size={14} />
                                 {isReplying ? "Cancelar" : "Responder"}
@@ -768,13 +768,13 @@ export default function TarefaDetail() {
                                   placeholder={`Respondendo a ${nomeAutor}...`}
                                   rows={2}
                                   disabled={enviandoResposta === comentario.id}
-                                  className="w-full bg-rise-raised border border-[#14E9BC]/30 rounded-lg p-3 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none resize-none"
+                                  className="w-full bg-rise-raised border border-brand/30 rounded-lg p-3 text-rise-fg text-[13px] focus:border-brand focus:outline-none resize-none"
                                 />
                               </div>
                               <button
                                 onClick={() => handleAdicionarResposta(comentario.id)}
                                 disabled={!replyTexts[comentario.id]?.trim() || enviandoResposta === comentario.id}
-                                className="bg-[#14E9BC] text-[#000] px-3 py-2 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[13px] flex items-center gap-1 hover:bg-[#12d4a8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed self-end"
+                                className="bg-inverse text-on-inverse px-3 py-2 rounded-lg font-semibold text-[13px] flex items-center gap-1 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed self-end"
                               >
                                 {enviandoResposta === comentario.id ? (
                                   <Loader2 size={14} className="animate-spin" />
@@ -794,24 +794,24 @@ export default function TarefaDetail() {
                               return (
                                 <div key={resposta.id} className="bg-rise-surface rounded-lg p-3">
                                   <div className="flex items-start gap-2">
-                                    <div className="w-6 h-6 rounded-full bg-[#6B8AFF]/20 flex items-center justify-center flex-shrink-0">
-                                      <span className="text-[#6B8AFF] font-['Inter:Semi_Bold',sans-serif] text-[11px]">
+                                    <div className="w-6 h-6 rounded-full bg-info/20 flex items-center justify-center flex-shrink-0">
+                                      <span className="text-info font-semibold text-[11px]">
                                         {nomeResposta.charAt(0).toUpperCase()}
                                       </span>
                                     </div>
                                     <div className="flex-1">
                                       <div className="flex items-center gap-2 mb-1">
-                                        <span className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px]">
+                                        <span className="font-semibold text-rise-fg text-[13px]">
                                           {nomeResposta}
                                         </span>
-                                        <span className="text-rise-fg-4 text-[11px] font-['Inter:Regular',sans-serif]">
+                                        <span className="text-rise-fg-4 text-[11px] font-normal">
                                           {formatarDataHora(resposta.criado_em)}
                                         </span>
                                       </div>
                                       <TextoComMencoes
                                         texto={resposta.conteudo}
                                         alvos={alvosMencao}
-                                        className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px] whitespace-pre-wrap break-words"
+                                        className="font-normal text-rise-fg-2 text-[13px] whitespace-pre-wrap break-words"
                                       />
                                     </div>
                                   </div>
@@ -825,7 +825,7 @@ export default function TarefaDetail() {
                   })}
                 </div>
               ) : (
-                <p className="text-rise-fg-3 text-[14px] font-['Inter:Regular',sans-serif] text-center py-8">
+                <p className="text-rise-fg-3 text-[14px] font-normal text-center py-8">
                   Nenhum comentário ainda. Seja o primeiro a comentar!
                 </p>
               )}
@@ -836,51 +836,51 @@ export default function TarefaDetail() {
           <div className="space-y-6">
             {/* Detalhes */}
             <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Detalhes
               </h2>
               <div className="space-y-4">
                 <div>
-                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-['Inter:Medium',sans-serif] mb-2">
+                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-medium mb-2">
                     <User size={16} />
                     Responsável
                   </div>
-                  <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
+                  <p className="font-normal text-rise-fg text-[14px]">
                     {tarefa.responsavel?.nome ?? (
-                      <span className="text-[#f59e0b]">Sem responsável</span>
+                      <span className="text-warn">Sem responsável</span>
                     )}
                   </p>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-['Inter:Medium',sans-serif] mb-2">
+                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-medium mb-2">
                     <Calendar size={16} />
                     Prazo
                   </div>
-                  <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
+                  <p className="font-normal text-rise-fg text-[14px]">
                     {tarefa.prazo ? formatarData(tarefa.prazo) : "—"}
                     {diasDeAtraso(tarefa) > 0 && (
-                      <span className="ml-2 text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ec5d5e]/15 text-[#ec5d5e]">
+                      <span className="ml-2 text-[11px] font-semibold px-1.5 py-0.5 rounded-full bg-neg/15 text-neg">
                         Atrasada há {diasDeAtraso(tarefa)} {diasDeAtraso(tarefa) === 1 ? "dia" : "dias"}
                       </span>
                     )}
                   </p>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-['Inter:Medium',sans-serif] mb-2">
+                  <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-medium mb-2">
                     <Clock size={16} />
                     Data de Criação
                   </div>
-                  <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
+                  <p className="font-normal text-rise-fg text-[14px]">
                     {formatarData(tarefa.criado_em)}
                   </p>
                 </div>
                 {tarefa.visibilidade && (
                   <div>
-                    <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-['Inter:Medium',sans-serif] mb-2">
+                    <div className="flex items-center gap-2 text-rise-fg-2 text-[12px] font-medium mb-2">
                       <Eye size={16} />
                       Visibilidade
                     </div>
-                    <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px] capitalize">
+                    <p className="font-normal text-rise-fg text-[14px] capitalize">
                       {tarefa.visibilidade === "publica"
                         ? "Pública"
                         : tarefa.visibilidade === "departamento"
@@ -897,27 +897,27 @@ export default function TarefaDetail() {
             {/* Progresso */}
             {tarefa.progresso !== undefined && (
               <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-                <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+                <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                   Progresso
                 </h2>
                 <div className="mb-2">
                   <div className="flex justify-between items-center mb-2">
-                    <span className="text-rise-fg-2 text-[12px] font-['Inter:Regular',sans-serif]">
+                    <span className="text-rise-fg-2 text-[12px] font-normal">
                       Conclusão
                     </span>
-                    <span className="text-[#14E9BC] text-[16px] font-['Inter:Semi_Bold',sans-serif]">
+                    <span className="text-brand text-[16px] font-semibold">
                       {tarefa.progresso}%
                     </span>
                   </div>
                   <div className="w-full bg-rise-raised rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-[#14E9BC] h-full rounded-full transition-all duration-500"
+                      className="bg-brand h-full rounded-full transition-all duration-500"
                       style={{ width: `${tarefa.progresso}%` }}
                     />
                   </div>
                 </div>
                 {totalSubtarefas > 0 && (
-                  <p className="text-rise-fg-3 text-[12px] font-['Inter:Regular',sans-serif] mt-3">
+                  <p className="text-rise-fg-3 text-[12px] font-normal mt-3">
                     {subtarefasConcluidas} de {totalSubtarefas} subtarefas concluídas
                   </p>
                 )}
@@ -926,18 +926,18 @@ export default function TarefaDetail() {
 
             {/* Ações Rápidas */}
             <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-              <h2 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
                 Ações
               </h2>
               <div className="space-y-2">
-                <button className="w-full bg-rise-raised border border-rise-line text-rise-fg px-4 py-3 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-rise-subtle transition-colors">
+                <button className="w-full bg-rise-raised border border-rise-line text-rise-fg px-4 py-3 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle transition-colors">
                   <Paperclip size={16} />
                   Adicionar Anexo
                 </button>
                 {podeExcluir && <button
                   onClick={handleExcluirTarefa}
                   disabled={excluindo}
-                  className="w-full bg-rise-raised border border-[#ff6b6b] text-[#ff6b6b] px-4 py-3 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#ff6b6b]/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-rise-raised border border-neg text-neg px-4 py-3 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-neg/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Trash2 size={16} />
                   {excluindo ? "Excluindo..." : "Excluir Tarefa"}

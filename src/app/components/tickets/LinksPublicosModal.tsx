@@ -87,7 +87,7 @@ export function LinksPublicosModal({
         onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between mb-1">
           <h2 className="text-rise-fg text-[18px] font-semibold flex items-center gap-2">
-            <Link2 size={18} className="text-[#14E9BC]" /> Links públicos de solicitação
+            <Link2 size={18} className="text-brand" /> Links públicos de solicitação
           </h2>
           <button onClick={onFechar} className="text-rise-fg-4 hover:text-rise-fg transition-colors"><X size={20} /></button>
         </div>
@@ -100,24 +100,24 @@ export function LinksPublicosModal({
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80}
               placeholder="Nome (ex.: Comercial)"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-[#14E9BC]" />
+              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
             <select value={destino} onChange={(e) => setDestino(e.target.value)}
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-[#14E9BC]">
+              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand">
               <option value="">Departamento que recebe (opcional)</option>
               {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome.trim()}</option>)}
             </select>
             <button onClick={criar} disabled={!nome.trim() || criando}
-              className="bg-[#14E9BC] text-[#000] px-4 py-2 rounded-lg font-semibold text-[13px] hover:bg-[#12d4a8] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5">
+              className="bg-inverse text-on-inverse px-4 py-2 rounded-lg font-semibold text-[13px] hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5">
               {criando ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Criar
             </button>
           </div>
           <p className="text-rise-fg-4 text-[11px] mt-2">O link é copiado automaticamente ao criar.</p>
         </div>
 
-        {erro && <p className="text-[#ec5d5e] text-[13px] mb-3">{erro}</p>}
+        {erro && <p className="text-neg text-[13px] mb-3">{erro}</p>}
 
         {loading ? (
-          <div className="flex justify-center py-8"><Loader2 size={20} className="text-[#14E9BC] animate-spin" /></div>
+          <div className="flex justify-center py-8"><Loader2 size={20} className="text-brand animate-spin" /></div>
         ) : links.length === 0 ? (
           <p className="text-rise-fg-3 text-[13px] text-center py-6">Nenhum link criado ainda.</p>
         ) : (
@@ -128,7 +128,7 @@ export function LinksPublicosModal({
                   <div className="min-w-0">
                     <p className="text-rise-fg text-[14px] font-semibold flex items-center gap-2">
                       {l.nome}
-                      {!l.ativo && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-[#ec5d5e]/15 text-[#ec5d5e]">Desativado</span>}
+                      {!l.ativo && <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-neg/15 text-neg">Desativado</span>}
                     </p>
                     <p className="text-rise-fg-3 text-[12px]">
                       {nomeDept(l.departamento_id)} · {l.total_envios} {l.total_envios === 1 ? "envio" : "envios"}
@@ -143,7 +143,7 @@ export function LinksPublicosModal({
                   <div className="flex items-center gap-1 flex-shrink-0">
                     {l.ativo && (
                       <button onClick={() => copiar(l)} title="Copiar link"
-                        className="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-[#14E9BC] hover:bg-[#14E9BC]/10 transition-colors flex items-center gap-1">
+                        className="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-brand hover:bg-brand/10 transition-colors flex items-center gap-1">
                         {copiado === l.id ? <><Check size={13} /> Copiado</> : <><Copy size={13} /> Copiar</>}
                       </button>
                     )}

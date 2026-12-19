@@ -7,7 +7,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles = {
-  primary: "bg-[#14E9BC] text-[#000] hover:bg-[#12d4a8]",
+  primary: "bg-inverse text-on-inverse hover:bg-inverse-hover",
   secondary: "bg-rise-raised text-rise-fg hover:bg-rise-line border border-rise-line-3",
   outline: "bg-transparent text-rise-fg border border-rise-line hover:bg-rise-raised",
   ghost: "bg-transparent text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg",
@@ -28,7 +28,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-['Inter:Semi_Bold',sans-serif] font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
       {...props}
     >
       {children}

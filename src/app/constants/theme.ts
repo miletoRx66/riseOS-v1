@@ -1,28 +1,28 @@
 // Brand Colors
 export const COLORS = {
   // Primary
-  primary: "#14E9BC",
-  primaryDark: "#12d4a8",
+  primary: "#4ACEAD",
+  primaryDark: "#2FAE8E",
   primaryLight: "#1ffcd4",
   
   // Success
-  success: "#28d939",
+  success: "#4ADE80",
   successLight: "#3ef04e",
   
   // Error
-  error: "#ec5d5e",
+  error: "#F87171",
   errorLight: "#ff6b6c",
   
   // Warning
-  warning: "#f59e0b",
+  warning: "#F5A524",
   warningLight: "#fbbf24",
   
   // Info
-  info: "#6B8AFF",
+  info: "#7C9CFF",
   infoLight: "#8aa4ff",
   
   // Accent
-  accent: "#E879F9",
+  accent: "#E4739A",
   accentLight: "#f0a0fc",
   
   // Neutrals
@@ -36,7 +36,7 @@ export const COLORS = {
   
   // Text
   text: "#eee",
-  textSecondary: "#bdbdbd",
+  textSecondary: "#8A8A8A",
   textMuted: "#999",
   textDisabled: "#666",
   
@@ -62,10 +62,10 @@ export const PRIORITY_COLORS = {
 
 // Department Colors
 export const DEPARTMENT_COLORS = {
-  marketing: "#28d939",
-  ops: "#14E9BC",
-  comercial: "#6B8AFF",
-  produto: "#E879F9",
+  marketing: "#4ADE80",
+  ops: "#4ACEAD",
+  comercial: "#7C9CFF",
+  produto: "#E4739A",
 } as const;
 
 // Status Labels

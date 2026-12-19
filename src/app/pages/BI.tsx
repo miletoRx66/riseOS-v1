@@ -102,7 +102,7 @@ export default function BI() {
     .map((s) => ({
       nome: produtosMap[s.produto_id] ?? s.produto_id.slice(0, 8),
       aum: Number(s.aum_total),
-      cor: produtos.find((p) => p.id === s.produto_id)?.cor ?? "#14E9BC",
+      cor: produtos.find((p) => p.id === s.produto_id)?.cor ?? "#4ACEAD",
     }))
     .sort((a, b) => b.aum - a.aum)
     .slice(0, 5);
@@ -155,7 +155,7 @@ export default function BI() {
     return (
       <div className="min-h-screen bg-rise-bg flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#14E9BC] border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" />
           <p className="text-rise-fg-2 text-[14px]">Carregando painel executivo...</p>
         </div>
       </div>
@@ -170,8 +170,8 @@ export default function BI() {
         <div className="flex items-start justify-between mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#14E9BC] to-[#6B8AFF] flex items-center justify-center">
-                <Activity size={20} className="text-[#000]" />
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-info flex items-center justify-center">
+                <Activity size={20} className="text-on-inverse" />
               </div>
               <h1 className="font-bold text-rise-fg text-[32px] leading-tight">BI Integrado</h1>
             </div>
@@ -190,12 +190,12 @@ export default function BI() {
           {/* AUM Consolidado */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-[#14E9BC]/10 flex items-center justify-center">
-                <DollarSign size={20} className="text-[#14E9BC]" />
+              <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
+                <DollarSign size={20} className="text-brand" />
               </div>
               {feeRatioConsolidado >= 0
-                ? <span className="flex items-center gap-1 text-[#28d939] text-[12px]"><TrendingUp size={12} />{fmtPct(feeRatioConsolidado)} fee</span>
-                : <span className="flex items-center gap-1 text-[#ec5d5e] text-[12px]"><TrendingDown size={12} />{fmtPct(Math.abs(feeRatioConsolidado))} fee</span>
+                ? <span className="flex items-center gap-1 text-pos text-[12px]"><TrendingUp size={12} />{fmtPct(feeRatioConsolidado)} fee</span>
+                : <span className="flex items-center gap-1 text-neg text-[12px]"><TrendingDown size={12} />{fmtPct(Math.abs(feeRatioConsolidado))} fee</span>
               }
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">AUM Consolidado</p>
@@ -206,12 +206,12 @@ export default function BI() {
           {/* Fee Ratio */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-[#6B8AFF]/10 flex items-center justify-center">
-                <TrendingUp size={20} className="text-[#6B8AFF]" />
+              <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center">
+                <TrendingUp size={20} className="text-info" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">Fees Gerados</p>
-            <p className={`text-[28px] font-bold leading-tight ${feesConsolidados >= 0 ? "text-[#28d939]" : "text-[#ec5d5e]"}`}>
+            <p className={`text-[28px] font-bold leading-tight ${feesConsolidados >= 0 ? "text-pos" : "text-neg"}`}>
               {fmtBRL(Math.abs(feesConsolidados))}
             </p>
             <p className="text-rise-fg-4 text-[11px] mt-1">Rentabilidade acumulada</p>
@@ -220,8 +220,8 @@ export default function BI() {
           {/* Eficiência Ops */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-[#28d939]/10 flex items-center justify-center">
-                <CheckCircle2 size={20} className="text-[#28d939]" />
+              <div className="w-10 h-10 rounded-lg bg-pos/10 flex items-center justify-center">
+                <CheckCircle2 size={20} className="text-pos" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">Eficiência Operacional</p>
@@ -232,8 +232,8 @@ export default function BI() {
           {/* OKR Score */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
-              <div className="w-10 h-10 rounded-lg bg-[#E879F9]/10 flex items-center justify-center">
-                <Target size={20} className="text-[#E879F9]" />
+              <div className="w-10 h-10 rounded-lg bg-s4/10 flex items-center justify-center">
+                <Target size={20} className="text-s4" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">OKR Score Médio</p>
@@ -252,7 +252,7 @@ export default function BI() {
                 <h2 className="text-rise-fg text-[16px] font-semibold">Evolução do AUM</h2>
                 <p className="text-rise-fg-4 text-[12px] mt-0.5">Total consolidado por competência</p>
               </div>
-              <span className="text-[#14E9BC] text-[12px] font-semibold bg-[#14E9BC]/10 px-2.5 py-1 rounded-full">
+              <span className="text-brand text-[12px] font-semibold bg-brand/10 px-2.5 py-1 rounded-full">
                 {aumEvolution.length} período{aumEvolution.length !== 1 ? "s" : ""}
               </span>
             </div>
@@ -261,20 +261,20 @@ export default function BI() {
                 <AreaChart data={aumChartData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                   <defs>
                     <linearGradient id="gradAUM" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#14E9BC" stopOpacity={0.25} />
-                      <stop offset="95%" stopColor="#14E9BC" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#4ACEAD" stopOpacity={0.25} />
+                      <stop offset="95%" stopColor="#4ACEAD" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="gradAportes" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6B8AFF" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#6B8AFF" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#7C9CFF" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#7C9CFF" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" />
                   <XAxis dataKey="label" tick={{ fill: "#555", fontSize: 11 }} axisLine={false} tickLine={false} />
                   <YAxis tickFormatter={(v) => fmtBRL(v)} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} width={80} />
                   <Tooltip content={<TooltipAUM />} />
-                  <Area type="monotone" dataKey="total_aportes" name="Aportes" stroke="#6B8AFF" strokeWidth={1.5} fill="url(#gradAportes)" dot={false} />
-                  <Area type="monotone" dataKey="aum_total" name="AUM" stroke="#14E9BC" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "#14E9BC", r: 4 }} />
+                  <Area type="monotone" dataKey="total_aportes" name="Aportes" stroke="#7C9CFF" strokeWidth={1.5} fill="url(#gradAportes)" dot={false} />
+                  <Area type="monotone" dataKey="aum_total" name="AUM" stroke="#4ACEAD" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "#4ACEAD", r: 4 }} />
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
@@ -331,7 +331,7 @@ export default function BI() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
                   <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="nome" tick={{ fill: "#bdbdbd", fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
+                  <YAxis type="category" dataKey="nome" tick={{ fill: "#8A8A8A", fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="okrPct" name="OKR %" radius={[0, 4, 4, 0]} maxBarSize={16}>
                     {deptData.map((d, i) => (
@@ -353,7 +353,7 @@ export default function BI() {
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} margin={{ top: 0, right: 8, left: 0, bottom: 30 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
-                  <XAxis dataKey="nome" tick={{ fill: "#bdbdbd", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval={0} />
+                  <XAxis dataKey="nome" tick={{ fill: "#8A8A8A", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval={0} />
                   <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="taskPct" name="Tarefas %" radius={[4, 4, 0, 0]} maxBarSize={32}>
@@ -395,7 +395,7 @@ export default function BI() {
               </thead>
               <tbody>
                 {deptData.map((d, i) => {
-                  const scoreColor = d.score >= 70 ? "#28d939" : d.score >= 40 ? "#f59e0b" : "#ec5d5e";
+                  const scoreColor = d.score >= 70 ? "#4ADE80" : d.score >= 40 ? "#F5A524" : "#F87171";
                   return (
                     <tr key={d.id} className="border-b border-rise-raised hover:bg-rise-surface transition-colors">
                       <td className="py-3 pr-4 text-rise-fg-4">{i + 1}</td>
@@ -420,7 +420,7 @@ export default function BI() {
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-2">
                           <div className="w-16 bg-rise-raised rounded-full h-1.5">
-                            <div className="h-1.5 rounded-full bg-[#E879F9]" style={{ width: `${d.okrPct}%` }} />
+                            <div className="h-1.5 rounded-full bg-s4" style={{ width: `${d.okrPct}%` }} />
                           </div>
                           <span className="text-rise-fg-2 text-[11px] w-10 text-right">{fmtPct(d.okrPct)}</span>
                         </div>
@@ -428,13 +428,13 @@ export default function BI() {
                       <td className="py-3 px-4 text-center">
                         <div className="flex items-center justify-center gap-2">
                           <div className="w-16 bg-rise-raised rounded-full h-1.5">
-                            <div className="h-1.5 rounded-full bg-[#28d939]" style={{ width: `${d.taskPct}%` }} />
+                            <div className="h-1.5 rounded-full bg-pos" style={{ width: `${d.taskPct}%` }} />
                           </div>
                           <span className="text-rise-fg-2 text-[11px] w-10 text-right">{fmtPct(d.taskPct)}</span>
                         </div>
                       </td>
                       <td className="py-3 pl-4 text-right">
-                        <span className="font-bold text-[15px] px-2.5 py-0.5 rounded-lg text-[#000]"
+                        <span className="font-bold text-[15px] px-2.5 py-0.5 rounded-lg text-on-inverse"
                           style={{ backgroundColor: scoreColor }}>
                           {d.score}
                         </span>

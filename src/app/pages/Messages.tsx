@@ -302,7 +302,7 @@ export default function Messages() {
       ? canalAtivo.outroUsuario?.nome ?? "Conversa"
       : canalAtivo?.departamentoInfo?.nome ?? canalAtivo?.nome ?? "Canal";
 
-  const corCanalAtivo = canalAtivo?.departamentoInfo?.cor ?? "#14E9BC";
+  const corCanalAtivo = canalAtivo?.departamentoInfo?.cor ?? "#4ACEAD";
   const gruposMensagens = agruparMensagensPorData(mensagens);
 
   return (
@@ -311,7 +311,7 @@ export default function Messages() {
       <div className="w-[300px] bg-rise-surface border-r border-rise-line flex flex-col flex-shrink-0">
         <div className="p-4 border-b border-rise-line">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[22px]">Mural de Comunicação</h1>
+            <h1 className="font-bold text-rise-fg text-[22px]">Mural de Comunicação</h1>
           </div>
           {/* Tabs */}
           <div className="flex gap-1 bg-rise-raised rounded-lg p-1">
@@ -319,8 +319,8 @@ export default function Messages() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`flex-1 py-1.5 rounded-md text-[13px] font-['Inter:Medium',sans-serif] transition-all ${
-                  activeTab === tab ? "bg-[#14E9BC] text-[#000]" : "text-rise-fg-2 hover:text-rise-fg"
+                className={`flex-1 py-1.5 rounded-md text-[13px] font-medium transition-all ${
+                  activeTab === tab ? "bg-inverse text-on-inverse" : "text-rise-fg-2 hover:text-rise-fg"
                 }`}
               >
                 {tab === "conversas" ? "Diretas" : "Canais"}
@@ -335,12 +335,12 @@ export default function Messages() {
           ) : activeTab === "conversas" ? (
             <div>
               <div className="px-4 py-3 flex items-center justify-between">
-                <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-['Inter:Medium',sans-serif]">
+                <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-medium">
                   Mensagens Diretas
                 </span>
                 <button
                   onClick={() => setMostrarNovaConversa(!mostrarNovaConversa)}
-                  className="text-rise-fg-2 hover:text-[#14E9BC] transition-colors"
+                  className="text-rise-fg-2 hover:text-brand transition-colors"
                   title="Nova conversa"
                 >
                   <Plus size={16} />
@@ -358,7 +358,7 @@ export default function Messages() {
                       placeholder="Buscar usuário..."
                       value={buscaUsuario}
                       onChange={(e) => setBuscaUsuario(e.target.value)}
-                      className="w-full bg-rise-raised border border-rise-line rounded-lg pl-8 pr-3 py-2 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none"
+                      className="w-full bg-rise-raised border border-rise-line rounded-lg pl-8 pr-3 py-2 text-rise-fg text-[13px] focus:border-brand focus:outline-none"
                     />
                   </div>
                   {buscaUsuario.length > 0 && (
@@ -370,11 +370,11 @@ export default function Messages() {
                           onClick={() => handleIniciarConversaP2P(u.id)}
                           className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-rise-raised transition-colors text-left"
                         >
-                          <div className="w-8 h-8 rounded-full bg-[#14E9BC]/20 flex items-center justify-center text-[11px] font-bold text-[#14E9BC]">
+                          <div className="w-8 h-8 rounded-full bg-brand/20 flex items-center justify-center text-[11px] font-bold text-brand">
                             {getIniciais(u.nome)}
                           </div>
                           <div>
-                            <p className="text-rise-fg text-[13px] font-['Inter:Medium',sans-serif]">{u.nome}</p>
+                            <p className="text-rise-fg text-[13px] font-medium">{u.nome}</p>
                             <p className="text-rise-fg-4 text-[11px]">{u.cargo ?? ""}</p>
                           </div>
                         </button>
@@ -401,14 +401,14 @@ export default function Messages() {
                       key={c.id}
                       onClick={() => { setActiveTab("conversas"); selecionarCanal(c); }}
                       className={`w-full flex items-center gap-3 px-4 py-3 transition-colors text-left ${
-                        isAtivo ? "bg-[#14E9BC]/10 border-r-2 border-[#14E9BC]" : "hover:bg-rise-raised"
+                        isAtivo ? "bg-brand/10 border-r-2 border-brand" : "hover:bg-rise-raised"
                       }`}
                     >
-                      <div className="w-9 h-9 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-bold text-[#14E9BC] flex-shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-bold text-brand flex-shrink-0">
                         {outro ? getIniciais(outro.nome) : "?"}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-rise-fg text-[14px] font-['Inter:Medium',sans-serif] truncate">
+                        <p className="text-rise-fg text-[14px] font-medium truncate">
                           {outro?.nome ?? "Conversa"}
                         </p>
                       </div>
@@ -421,7 +421,7 @@ export default function Messages() {
           ) : (
             <div>
               <div className="px-4 py-3">
-                <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-['Inter:Medium',sans-serif]">
+                <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-medium">
                   Canais de Departamento
                 </span>
               </div>
@@ -436,17 +436,17 @@ export default function Messages() {
                       key={c.id}
                       onClick={() => { setActiveTab("canais"); selecionarCanal(c); }}
                       className={`w-full flex items-center gap-3 px-4 py-3 transition-colors text-left ${
-                        isAtivo ? "bg-[#14E9BC]/10 border-r-2 border-[#14E9BC]" : "hover:bg-rise-raised"
+                        isAtivo ? "bg-brand/10 border-r-2 border-brand" : "hover:bg-rise-raised"
                       }`}
                     >
                       <div
                         className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
-                        style={{ backgroundColor: `${dept?.cor ?? "#14E9BC"}20`, color: dept?.cor ?? "#14E9BC" }}
+                        style={{ backgroundColor: `${dept?.cor ?? "#4ACEAD"}20`, color: dept?.cor ?? "#4ACEAD" }}
                       >
                         <Hash size={16} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-rise-fg text-[14px] font-['Inter:Medium',sans-serif] truncate">
+                        <p className="text-rise-fg text-[14px] font-medium truncate">
                           {dept?.nome ?? "Canal"}
                         </p>
                       </div>
@@ -467,11 +467,11 @@ export default function Messages() {
           <div className="h-[64px] border-b border-rise-line flex items-center px-6 gap-4 flex-shrink-0 bg-rise-surface">
             {canalAtivo.tipo === "p2p" ? (
               <>
-                <div className="w-9 h-9 rounded-full bg-[#14E9BC]/20 flex items-center justify-center text-[12px] font-bold text-[#14E9BC]">
+                <div className="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-[12px] font-bold text-brand">
                   {getIniciais(nomeCanalAtivo)}
                 </div>
                 <div>
-                  <p className="text-rise-fg text-[15px] font-['Inter:Semi_Bold',sans-serif]">{nomeCanalAtivo}</p>
+                  <p className="text-rise-fg text-[15px] font-semibold">{nomeCanalAtivo}</p>
                   <p className="text-rise-fg-4 text-[12px]">Mensagem direta</p>
                 </div>
               </>
@@ -484,7 +484,7 @@ export default function Messages() {
                   <Hash size={18} />
                 </div>
                 <div>
-                  <p className="text-rise-fg text-[15px] font-['Inter:Semi_Bold',sans-serif]">{nomeCanalAtivo}</p>
+                  <p className="text-rise-fg text-[15px] font-semibold">{nomeCanalAtivo}</p>
                   <p className="text-rise-fg-4 text-[12px]">Canal do departamento • {membrosCanal.length} membros</p>
                 </div>
               </>
@@ -493,13 +493,13 @@ export default function Messages() {
               onClick={() => setMostrarMembros((v) => !v)}
               className={`ml-auto flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] transition-colors ${
                 mostrarMembros
-                  ? "bg-[#14E9BC]/10 text-[#14E9BC] border border-[#14E9BC]/30"
+                  ? "bg-brand/10 text-brand border border-brand/30"
                   : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
               }`}
               title="Ver membros"
             >
               <Users size={16} />
-              <span className="font-['Inter:Medium',sans-serif]">Membros</span>
+              <span className="font-medium">Membros</span>
             </button>
           </div>
 
@@ -529,7 +529,7 @@ export default function Messages() {
                     <div key={data}>
                       <div className="flex items-center gap-3 my-4">
                         <div className="flex-1 h-px bg-rise-subtle" />
-                        <span className="text-rise-fg-4 text-[11px] font-['Inter:Medium',sans-serif] whitespace-nowrap">
+                        <span className="text-rise-fg-4 text-[11px] font-medium whitespace-nowrap">
                           {data}
                         </span>
                         <div className="flex-1 h-px bg-rise-subtle" />
@@ -547,7 +547,7 @@ export default function Messages() {
                             className={`flex items-end gap-3 ${isOwn ? "flex-row-reverse" : ""} ${sameSender ? "mt-1" : "mt-4"}`}
                           >
                             {!sameSender ? (
-                              <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[10px] font-bold text-[#14E9BC] flex-shrink-0 mb-0.5">
+                              <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[10px] font-bold text-brand flex-shrink-0 mb-0.5">
                                 {getIniciais(nomeAutor)}
                               </div>
                             ) : (
@@ -557,22 +557,22 @@ export default function Messages() {
                             <div className={`max-w-[65%] ${isOwn ? "items-end" : "items-start"} flex flex-col`}>
                               {!sameSender && (
                                 <div className={`flex items-baseline gap-2 mb-1 ${isOwn ? "flex-row-reverse" : ""}`}>
-                                  <span className="text-rise-fg text-[13px] font-['Inter:Semi_Bold',sans-serif]">
+                                  <span className="text-rise-fg text-[13px] font-semibold">
                                     {isOwn ? "Você" : nomeAutor}
                                   </span>
                                   <span className="text-rise-fg-4 text-[11px]">{formatarHora(msg.criado_em)}</span>
                                 </div>
                               )}
                               <div
-                                className={`px-4 py-2.5 rounded-2xl text-[14px] font-['Inter:Regular',sans-serif] leading-relaxed ${
+                                className={`px-4 py-2.5 rounded-2xl text-[14px] font-normal leading-relaxed ${
                                   isOwn
-                                    ? "bg-[#14E9BC] text-[#000] rounded-br-sm"
+                                    ? "bg-brand-subtle text-rise-fg rounded-br-sm"
                                     : "bg-rise-raised text-rise-fg rounded-bl-sm"
                                 }`}
                               >
                                 {(msg.conteudo ?? "").split(/(@\S+)/g).map((part, pi) =>
                                   part.startsWith("@")
-                                    ? <span key={pi} className={`font-semibold rounded px-0.5 ${isOwn ? "bg-black/10 text-[#004d40]" : "bg-[#14E9BC]/10 text-[#14E9BC]"}`}>{part}</span>
+                                    ? <span key={pi} className={`font-semibold rounded px-0.5 ${isOwn ? "bg-brand/15 text-brand" : "bg-brand/10 text-brand"}`}>{part}</span>
                                     : part
                                 )}
                               </div>
@@ -595,7 +595,7 @@ export default function Messages() {
                 {showMentions && (
                   <div className="mb-2 bg-rise-raised border border-rise-line rounded-xl overflow-hidden shadow-lg">
                     <div className="px-3 py-1.5 border-b border-rise-line">
-                      <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-['Inter:Medium',sans-serif]">Mencionar</span>
+                      <span className="text-rise-fg-4 text-[11px] uppercase tracking-wider font-medium">Mencionar</span>
                     </div>
                     {usuarios
                       .filter((u) => u.id !== userId && (mentionQuery === "" || u.nome.toLowerCase().includes(mentionQuery.toLowerCase())))
@@ -606,11 +606,11 @@ export default function Messages() {
                           onMouseDown={(e) => { e.preventDefault(); handleSelectMention(u); }}
                           className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-rise-raised transition-colors text-left"
                         >
-                          <div className="w-7 h-7 rounded-full bg-[#14E9BC]/20 flex items-center justify-center text-[10px] font-bold text-[#14E9BC] flex-shrink-0">
+                          <div className="w-7 h-7 rounded-full bg-brand/20 flex items-center justify-center text-[10px] font-bold text-brand flex-shrink-0">
                             {getIniciais(u.nome)}
                           </div>
                           <div>
-                            <p className="text-rise-fg text-[13px] font-['Inter:Medium',sans-serif]">{u.nome}</p>
+                            <p className="text-rise-fg text-[13px] font-medium">{u.nome}</p>
                             {u.cargo && <p className="text-rise-fg-4 text-[11px]">{u.cargo}</p>}
                           </div>
                         </button>
@@ -629,7 +629,7 @@ export default function Messages() {
                     onKeyDown={handleKeyDown}
                     placeholder={`Mensagem para ${nomeCanalAtivo}... (use @ para mencionar)`}
                     rows={1}
-                    className="flex-1 bg-rise-raised border border-rise-line rounded-xl px-4 py-3 text-rise-fg text-[14px] placeholder-[#555] focus:border-[#14E9BC] focus:outline-none resize-none font-['Inter:Regular',sans-serif] leading-relaxed"
+                    className="flex-1 bg-rise-raised border border-rise-line rounded-xl px-4 py-3 text-rise-fg text-[14px] placeholder-rise-fg-4 focus:border-brand focus:outline-none resize-none font-normal leading-relaxed"
                     style={{ maxHeight: "120px" }}
                     onInput={(e) => {
                       const t = e.currentTarget;
@@ -640,12 +640,12 @@ export default function Messages() {
                   <button
                     onClick={handleEnviar}
                     disabled={!novaMensagem.trim() || enviando}
-                    className="w-10 h-10 bg-[#14E9BC] rounded-xl flex items-center justify-center hover:bg-[#12d4a8] transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+                    className="w-10 h-10 bg-inverse text-on-inverse rounded-xl flex items-center justify-center hover:bg-inverse-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
                   >
-                    <Send size={18} className="text-[#000]" />
+                    <Send size={18} className="text-on-inverse" />
                   </button>
                 </div>
-                <p className="text-rise-fg-4 text-[11px] mt-2 font-['Inter:Regular',sans-serif]">
+                <p className="text-rise-fg-4 text-[11px] mt-2 font-normal">
                   Enter para enviar • Shift+Enter para nova linha • @ para mencionar
                 </p>
               </div>
@@ -655,7 +655,7 @@ export default function Messages() {
             {mostrarMembros && (
               <div className="w-[220px] border-l border-rise-line bg-rise-surface flex flex-col flex-shrink-0">
                 <div className="p-4 border-b border-rise-line flex items-center justify-between">
-                  <span className="text-rise-fg text-[14px] font-['Inter:Semi_Bold',sans-serif]">
+                  <span className="text-rise-fg text-[14px] font-semibold">
                     Membros ({membrosCanal.length})
                   </span>
                   <button
@@ -671,11 +671,11 @@ export default function Messages() {
                   ) : (
                     membrosCanal.map((m) => (
                       <div key={m.id} className="flex items-center gap-2.5 p-2 rounded-lg hover:bg-rise-raised transition-colors">
-                        <div className="w-8 h-8 rounded-full bg-[#14E9BC]/20 flex items-center justify-center text-[10px] font-bold text-[#14E9BC] flex-shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-brand/20 flex items-center justify-center text-[10px] font-bold text-brand flex-shrink-0">
                           {getIniciais(m.nome)}
                         </div>
                         <div className="min-w-0">
-                          <p className="text-rise-fg text-[13px] font-['Inter:Medium',sans-serif] truncate">{m.nome}</p>
+                          <p className="text-rise-fg text-[13px] font-medium truncate">{m.nome}</p>
                           {m.cargo && <p className="text-rise-fg-4 text-[11px] truncate">{m.cargo}</p>}
                         </div>
                       </div>

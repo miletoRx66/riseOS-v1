@@ -37,14 +37,14 @@ const ICONES: Record<string, typeof Globe> = {
   link: Link2,
 };
 
-const CORES = ["#14E9BC", "#6B8AFF", "#28d939", "#f59e0b", "#f97316", "#ec5d5e", "#E879F9", "#bdbdbd"];
+const CORES = ["#4ACEAD", "#7C9CFF", "#4ADE80", "#F5A524", "#f97316", "#F87171", "#E4739A", "#8A8A8A"];
 
 const VAZIO: HubLinkInput = {
   nome: "",
   descricao: "",
   url: null,
   icone: "globe",
-  cor: "#14E9BC",
+  cor: "#4ACEAD",
   categoria: "Geral",
   departamento_id: null,
 };
@@ -168,8 +168,8 @@ export default function Hub() {
         <div className="mb-10 flex flex-col md:flex-row md:items-start md:justify-between gap-6">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#14E9BC] to-[#6B8AFF] flex items-center justify-center flex-shrink-0">
-                <Globe size={22} className="text-[#000]" />
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-info flex items-center justify-center flex-shrink-0">
+                <Globe size={22} className="text-on-inverse" />
               </div>
               <div>
                 <h1 className="font-bold text-rise-fg text-[32px] leading-tight">Hub de Links</h1>
@@ -203,14 +203,14 @@ export default function Hub() {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar links..."
-            className="w-full bg-rise-surface border border-rise-line rounded-xl pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:outline-none focus:border-[#14E9BC]"
+            className="w-full bg-rise-surface border border-rise-line rounded-xl pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:outline-none focus:border-brand"
           />
         </div>
 
         {carregando ? (
           <p className="text-rise-fg-4 text-[14px]">Carregando links...</p>
         ) : erroCarga ? (
-          <div className="bg-rise-surface border border-[#ec5d5e]/40 rounded-xl p-6 text-[14px]">
+          <div className="bg-rise-surface border border-neg/40 rounded-xl p-6 text-[14px]">
             <p className="text-rise-fg mb-2">Não foi possível carregar os links.</p>
             <p className="text-rise-fg-4 mb-4">{erroCarga}</p>
             <Button size="sm" variant="outline" onClick={carregar}>Tentar de novo</Button>
@@ -289,7 +289,7 @@ function Secao({
         <h2 className={`${apagado ? "text-rise-fg-4" : "text-rise-fg"} text-[18px] font-semibold`}>{titulo}</h2>
         <span
           className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-            apagado ? "bg-rise-line text-rise-fg-4" : "bg-[#14E9BC]/10 text-[#14E9BC]"
+            apagado ? "bg-rise-line text-rise-fg-4" : "bg-brand/10 text-brand"
           }`}
         >
           {contador}
@@ -368,7 +368,7 @@ function CartaoLink({
           <button type="button" className={botao} title="Editar" onClick={onEditar}>
             <Pencil size={14} />
           </button>
-          <button type="button" className={`${botao} hover:!text-[#ec5d5e]`} title="Excluir" onClick={onExcluir}>
+          <button type="button" className={`${botao} hover:!text-neg`} title="Excluir" onClick={onExcluir}>
             <Trash2 size={14} />
           </button>
         </div>
@@ -507,7 +507,7 @@ function FormularioLink({
                 title={chave}
                 onClick={() => setIcone(chave)}
                 className={`w-10 h-10 rounded-lg flex items-center justify-center border transition-colors ${
-                  icone === chave ? "border-[#14E9BC] bg-[#14E9BC]/10" : "border-rise-line hover:bg-rise-raised"
+                  icone === chave ? "border-brand bg-brand/10" : "border-rise-line hover:bg-rise-raised"
                 }`}
                 style={{ color: icone === chave ? cor : undefined }}
               >
@@ -533,7 +533,7 @@ function FormularioLink({
           </div>
         </div>
 
-        {erro && <p className="text-[#ec5d5e] text-[13px]">{erro}</p>}
+        {erro && <p className="text-neg text-[13px]">{erro}</p>}
       </form>
     </Modal>
   );

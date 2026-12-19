@@ -37,15 +37,15 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px] mb-2">
+          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
             Formulários
           </h2>
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[15px]">
+          <p className="font-normal text-rise-fg-2 text-[15px]">
             Crie e gerencie formulários personalizados para o departamento
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Novo Formulário
           </button>
@@ -68,10 +68,10 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
                   <FileText size={24} />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-1">
+                  <h3 className="font-semibold text-rise-fg text-[18px] mb-1">
                     {form.titulo}
                   </h3>
-                  <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] mb-3">
+                  <p className="font-normal text-rise-fg-2 text-[14px] mb-3">
                     {form.descricao}
                   </p>
                   <div className="flex items-center gap-4 text-rise-fg-2 text-[13px]">
@@ -88,7 +88,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
                   className="p-2 rounded-lg bg-rise-raised hover:bg-rise-raised transition-colors"
                   title="Visualizar"
                 >
-                  <Eye size={18} className="text-[#14E9BC]" />
+                  <Eye size={18} className="text-brand" />
                 </button>
                 <button
                   className="p-2 rounded-lg bg-rise-raised hover:bg-rise-raised transition-colors"
@@ -108,7 +108,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
                       className="p-2 rounded-lg bg-rise-raised hover:bg-rise-raised transition-colors"
                       title="Excluir"
                     >
-                      <Trash2 size={18} className="text-[#ec5d5e]" />
+                      <Trash2 size={18} className="text-neg" />
                     </button>
                   </>
                 )}
@@ -122,10 +122,10 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
       {!temPermissao && formularios.length === 0 && (
         <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
           <FileText size={48} className="text-rise-fg-3 mx-auto mb-4" />
-          <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[16px] mb-2">
+          <p className="font-medium text-rise-fg-2 text-[16px] mb-2">
             Nenhum formulário criado ainda
           </p>
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-3 text-[14px]">
+          <p className="font-normal text-rise-fg-3 text-[14px]">
             Apenas executivos do departamento podem criar formulários
           </p>
         </div>

@@ -12,9 +12,9 @@ import Papa from "papaparse";
 import { useAuth } from "../context/AuthContext";
 
 const KANBAN_COLUMNS = [
-  { status: "planejamento", label: "Planejamento", color: "#6B8AFF" },
-  { status: "em-andamento", label: "Em Andamento", color: "#28d939" },
-  { status: "concluido",    label: "Concluído",    color: "#bdbdbd" },
+  { status: "planejamento", label: "Planejamento", color: "#7C9CFF" },
+  { status: "em-andamento", label: "Em Andamento", color: "#4ADE80" },
+  { status: "concluido",    label: "Concluído",    color: "#8A8A8A" },
 ] as const;
 
 interface CSVTarefa {
@@ -357,37 +357,37 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[32px] mb-2">
+            <h1 className="font-bold text-rise-fg text-[32px] mb-2">
               Tarefas
             </h1>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[16px]">
+            <p className="font-normal text-rise-fg-2 text-[16px]">
               Gerencie todas as tarefas dos departamentos
             </p>
           </div>
           <div className="flex items-center gap-3">
             <Link
               to="/tarefas/kanban"
-              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-[#14E9BC] transition-colors"
+              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
             >
               <LayoutGrid size={18} />
               Ver Kanban por Área
             </Link>
             <Link
               to="/tarefas/recorrencias"
-              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-['Inter:Medium',sans-serif] text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-[#14E9BC] transition-colors"
+              className="bg-rise-raised border border-rise-line text-rise-fg px-4 py-2 rounded-lg font-medium text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
             >
               <Repeat size={18} />
               Recorrências
             </Link>
             <button
               onClick={handleOpenImportModal}
-              className="bg-rise-raised border border-rise-line text-rise-fg px-5 py-2.5 rounded-lg font-['Inter:Semi_Bold',sans-serif] font-semibold text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-[#14E9BC] transition-colors"
+              className="bg-rise-raised border border-rise-line text-rise-fg px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-rise-subtle hover:border-brand transition-colors"
             >
               <Upload size={18} />
               Importar Tarefas
             </button>
             <Link to="/tarefas/nova">
-              <button className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+              <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
                 <Plus size={20} />
                 Nova Tarefa
               </button>
@@ -400,9 +400,9 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
         <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1 w-fit">
           <button
             onClick={() => setActiveTab("todas")}
-            className={`px-5 py-2 rounded-md font-['Inter:Medium',sans-serif] text-[14px] transition-colors ${
+            className={`px-5 py-2 rounded-md font-medium text-[14px] transition-colors ${
               activeTab === "todas"
-                ? "bg-[#14E9BC] text-[#000]"
+                ? "bg-inverse text-on-inverse"
                 : "text-rise-fg-2 hover:text-rise-fg"
             }`}
           >
@@ -410,9 +410,9 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
           </button>
           <button
             onClick={() => setActiveTab("minhas")}
-            className={`flex items-center gap-2 px-5 py-2 rounded-md font-['Inter:Medium',sans-serif] text-[14px] transition-colors ${
+            className={`flex items-center gap-2 px-5 py-2 rounded-md font-medium text-[14px] transition-colors ${
               activeTab === "minhas"
-                ? "bg-[#14E9BC] text-[#000]"
+                ? "bg-inverse text-on-inverse"
                 : "text-rise-fg-2 hover:text-rise-fg"
             }`}
           >
@@ -429,7 +429,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
               key={v}
               onClick={() => trocarVisao(v)}
               className={`flex items-center gap-2 px-4 py-2 rounded-md text-[14px] transition-colors ${
-                visao === v ? "bg-rise-raised text-[#14E9BC]" : "text-rise-fg-2 hover:text-rise-fg"
+                visao === v ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"
               }`}
             >
               <Icon size={16} />
@@ -461,68 +461,68 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <button
             onClick={() => toggleStatus("planejamento")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-[#6B8AFF]/60 ${selectedStatus === "planejamento" ? "border-[#6B8AFF]" : "border-rise-line"}`}
+            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-info/60 ${selectedStatus === "planejamento" ? "border-info" : "border-rise-line"}`}
           >
             <div className="flex items-center justify-between mb-2">
-              <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+              <p className="font-medium text-rise-fg-2 text-[14px]">
                 Planejamento
               </p>
-              <span className="px-2 py-1 rounded bg-[#6B8AFF]/20 text-[#6B8AFF] text-[12px] font-['Inter:Semi_Bold',sans-serif]">
+              <span className="px-2 py-1 rounded bg-info/20 text-info text-[12px] font-semibold">
                 {statusCount.planejamento}
               </span>
             </div>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[28px]">
+            <p className="font-bold text-rise-fg text-[28px]">
               {statusCount.planejamento}
             </p>
           </button>
 
           <button
             onClick={() => toggleStatus("em-andamento")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-[#28d939]/60 ${selectedStatus === "em-andamento" ? "border-[#28d939]" : "border-rise-line"}`}
+            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-pos/60 ${selectedStatus === "em-andamento" ? "border-pos" : "border-rise-line"}`}
           >
             <div className="flex items-center justify-between mb-2">
-              <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+              <p className="font-medium text-rise-fg-2 text-[14px]">
                 Em Andamento
               </p>
-              <span className="px-2 py-1 rounded bg-[#28d939]/20 text-[#28d939] text-[12px] font-['Inter:Semi_Bold',sans-serif]">
+              <span className="px-2 py-1 rounded bg-pos/20 text-pos text-[12px] font-semibold">
                 {statusCount["em-andamento"]}
               </span>
             </div>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[28px]">
+            <p className="font-bold text-rise-fg text-[28px]">
               {statusCount["em-andamento"]}
             </p>
           </button>
 
           <button
             onClick={() => toggleStatus("concluido")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-[#bdbdbd]/60 ${selectedStatus === "concluido" ? "border-[#bdbdbd]" : "border-rise-line"}`}
+            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-rise-fg-3/60 ${selectedStatus === "concluido" ? "border-rise-fg-3" : "border-rise-line"}`}
           >
             <div className="flex items-center justify-between mb-2">
-              <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+              <p className="font-medium text-rise-fg-2 text-[14px]">
                 Concluídas
               </p>
-              <span className="px-2 py-1 rounded bg-[#bdbdbd]/20 text-rise-fg-2 text-[12px] font-['Inter:Semi_Bold',sans-serif]">
+              <span className="px-2 py-1 rounded bg-rise-fg-3/20 text-rise-fg-2 text-[12px] font-semibold">
                 {statusCount.concluido}
               </span>
             </div>
-            <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[28px]">
+            <p className="font-bold text-rise-fg text-[28px]">
               {statusCount.concluido}
             </p>
           </button>
 
           <button
             onClick={() => toggleStatus("atrasadas")}
-            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-[#ec5d5e]/60 ${selectedStatus === "atrasadas" ? "border-[#ec5d5e]" : "border-rise-line"}`}
+            className={`bg-rise-surface border rounded-lg p-6 text-left transition-colors hover:border-neg/60 ${selectedStatus === "atrasadas" ? "border-neg" : "border-rise-line"}`}
           >
             <div className="flex items-center justify-between mb-2">
-              <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+              <p className="font-medium text-rise-fg-2 text-[14px]">
                 Atrasadas
               </p>
-              <span className="px-2 py-1 rounded bg-[#ec5d5e]/20 text-[#ec5d5e] text-[12px] font-['Inter:Semi_Bold',sans-serif]">
+              <span className="px-2 py-1 rounded bg-neg/20 text-neg text-[12px] font-semibold">
                 {statusCount.atrasadas}
               </span>
             </div>
-            <p className="font-['Inter:Bold',sans-serif] text-[#ec5d5e] text-[28px]">
+            <p className="font-bold text-neg text-[28px]">
               {statusCount.atrasadas}
             </p>
           </button>
@@ -533,7 +533,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
           <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-2 flex-shrink-0">
               <Filter size={20} className="text-rise-fg-2" />
-              <span className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+              <span className="font-medium text-rise-fg-2 text-[14px]">
                 Filtros:
               </span>
             </div>
@@ -546,14 +546,14 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
                 placeholder="Buscar tarefas..."
-                className="bg-rise-raised border border-rise-line rounded pl-9 pr-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none w-52"
+                className="bg-rise-raised border border-rise-line rounded pl-9 pr-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none w-52"
               />
             </div>
 
             <select
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
             >
               <option value="todos">Todos os Departamentos</option>
               {departamentos.map((dept) => (
@@ -566,7 +566,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
             >
               <option value="todos">Todos os Status</option>
               <option value="planejamento">Planejamento</option>
@@ -579,7 +579,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             <select
               value={selectedPrioridade}
               onChange={(e) => setSelectedPrioridade(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
             >
               <option value="todos">Todas as Prioridades</option>
               <option value="alta">Alta</option>
@@ -590,7 +590,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             <select
               value={selectedTipo}
               onChange={(e) => setSelectedTipo(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] focus:border-[#14E9BC] focus:outline-none"
+              className="bg-rise-raised border border-rise-line rounded px-4 py-2 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
             >
               <option value="todos">Todos os Tipos</option>
               <option value="backend">Backend</option>
@@ -613,7 +613,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   setSelectedTipo("todos");
                   setBusca("");
                 }}
-                className="text-[#14E9BC] hover:underline font-['Inter:Medium',sans-serif] text-[14px]"
+                className="text-brand hover:underline font-medium text-[14px]"
               >
                 Limpar filtros
               </button>
@@ -666,7 +666,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                 {/* Drop zone */}
                 <div
                   className={`flex-1 space-y-2.5 min-h-[200px] rounded-xl p-2 transition-colors ${
-                    isOver ? "bg-[#14E9BC]/5 ring-1 ring-[#14E9BC]/25" : ""
+                    isOver ? "bg-brand/5 ring-1 ring-brand/25" : ""
                   }`}
                 >
                   {colTasks.length > 0 ? (
@@ -698,7 +698,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   ) : (
                     <div
                       className={`border border-dashed rounded-xl p-8 text-center transition-colors ${
-                        isOver ? "border-[#14E9BC]/40 bg-[#14E9BC]/5" : "border-rise-line-2"
+                        isOver ? "border-brand/40 bg-brand/5" : "border-rise-line-2"
                       }`}
                     >
                       <p className="text-rise-fg-4 text-[13px]">
@@ -721,10 +721,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div>
-                <h2 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+                <h2 className="font-bold text-rise-fg text-[24px]">
                   Importar Tarefas via CSV
                 </h2>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] mt-1">
+                <p className="font-normal text-rise-fg-2 text-[14px] mt-1">
                   {importStep === "upload" && "Faça upload do arquivo CSV com suas tarefas"}
                   {importStep === "preview" && `${parsedData.length} tarefas encontradas - Revise antes de importar`}
                   {importStep === "success" && "Importação concluída com sucesso!"}
@@ -743,10 +743,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
               <div className="p-6">
                 {/* Instruções */}
                 <div className="bg-rise-raised border border-rise-line rounded-lg p-4 mb-6">
-                  <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] mb-3">
+                  <h3 className="font-semibold text-rise-fg text-[14px] mb-3">
                     Formato do arquivo CSV
                   </h3>
-                  <div className="space-y-2 text-[13px] font-['Inter:Regular',sans-serif] text-rise-fg-2">
+                  <div className="space-y-2 text-[13px] font-normal text-rise-fg-2">
                     <p>• <strong className="text-rise-fg">Colunas obrigatórias:</strong> titulo, departamento, responsavel, prazo</p>
                     <p>• <strong className="text-rise-fg">Colunas opcionais:</strong> status, prioridade, descricao</p>
                     <p>• <strong className="text-rise-fg">Departamentos válidos:</strong> marketing, ops, comercial, produto</p>
@@ -756,7 +756,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   </div>
                   <button
                     onClick={downloadExemploCSV}
-                    className="mt-4 text-[#14E9BC] hover:underline font-['Inter:Medium',sans-serif] text-[13px] flex items-center gap-2"
+                    className="mt-4 text-brand hover:underline font-medium text-[13px] flex items-center gap-2"
                   >
                     <FileSpreadsheet size={16} />
                     Baixar arquivo CSV de exemplo
@@ -770,7 +770,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   onDrop={handleDrop}
                   className={`border-2 border-dashed rounded-lg p-10 text-center transition-all cursor-pointer ${
                     isDragging
-                      ? "border-[#14E9BC] bg-[#14E9BC]/10"
+                      ? "border-brand bg-brand/10"
                       : "border-rise-line hover:border-rise-fg-4 hover:bg-rise-raised"
                   }`}
                 >
@@ -786,26 +786,26 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                       className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
                       style={{ backgroundColor: "#14E9BC20" }}
                     >
-                      <FileSpreadsheet size={40} className="text-[#14E9BC]" />
+                      <FileSpreadsheet size={40} className="text-brand" />
                     </div>
                     {csvFile ? (
                       <div>
-                        <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px] mb-1">
+                        <p className="font-semibold text-rise-fg text-[16px] mb-1">
                           {csvFile.name}
                         </p>
-                        <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px]">
+                        <p className="font-normal text-rise-fg-2 text-[14px]">
                           {(csvFile.size / 1024).toFixed(1)} KB
                         </p>
                       </div>
                     ) : (
                       <>
-                        <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-2">
+                        <p className="font-semibold text-rise-fg text-[18px] mb-2">
                           Arraste e solte seu arquivo CSV aqui
                         </p>
-                        <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] mb-3">
+                        <p className="font-normal text-rise-fg-2 text-[14px] mb-3">
                           ou clique para selecionar
                         </p>
-                        <p className="font-['Inter:Regular',sans-serif] text-rise-fg-4 text-[12px]">
+                        <p className="font-normal text-rise-fg-4 text-[12px]">
                           Apenas arquivos .csv
                         </p>
                       </>
@@ -815,18 +815,18 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
 
                 {/* Erros */}
                 {importErrors.length > 0 && (
-                  <div className="mt-6 bg-[#ec5d5e]/10 border border-[#ec5d5e]/30 rounded-lg p-4">
+                  <div className="mt-6 bg-neg/10 border border-neg/30 rounded-lg p-4">
                     <div className="flex items-start gap-3">
-                      <AlertCircle size={20} className="text-[#ec5d5e] flex-shrink-0 mt-0.5" />
+                      <AlertCircle size={20} className="text-neg flex-shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="font-['Inter:Semi_Bold',sans-serif] text-[#ec5d5e] text-[14px] mb-2">
+                        <h4 className="font-semibold text-neg text-[14px] mb-2">
                           Erros encontrados no arquivo:
                         </h4>
                         <ul className="space-y-1">
                           {importErrors.map((error, index) => (
                             <li
                               key={index}
-                              className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[13px]"
+                              className="font-normal text-neg text-[13px]"
                             >
                               • {error}
                             </li>
@@ -843,12 +843,12 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             {importStep === "preview" && (
               <div className="p-6">
                 {importErrors.length > 0 && (
-                  <div className="mb-6 bg-[#ec5d5e]/10 border border-[#ec5d5e]/30 rounded-lg p-4">
+                  <div className="mb-6 bg-neg/10 border border-neg/30 rounded-lg p-4">
                     <div className="flex items-start gap-3">
-                      <AlertCircle size={20} className="text-[#ec5d5e] flex-shrink-0 mt-0.5" />
+                      <AlertCircle size={20} className="text-neg flex-shrink-0 mt-0.5" />
                       <ul className="space-y-1">
                         {importErrors.map((error, index) => (
-                          <li key={index} className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[13px]">
+                          <li key={index} className="font-normal text-neg text-[13px]">
                             • {error}
                           </li>
                         ))}
@@ -861,22 +861,22 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                     <table className="w-full">
                       <thead className="bg-rise-surface sticky top-0">
                         <tr>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Título
                           </th>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Departamento
                           </th>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Status
                           </th>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Prioridade
                           </th>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Responsável
                           </th>
-                          <th className="px-4 py-3 text-left font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[13px] border-b border-rise-line">
+                          <th className="px-4 py-3 text-left font-semibold text-rise-fg text-[13px] border-b border-rise-line">
                             Prazo
                           </th>
                         </tr>
@@ -884,7 +884,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                       <tbody>
                         {parsedData.map((task, index) => (
                           <tr key={index} className="border-b border-rise-line hover:bg-rise-raised">
-                            <td className="px-4 py-3 font-['Inter:Regular',sans-serif] text-rise-fg text-[13px]">
+                            <td className="px-4 py-3 font-normal text-rise-fg text-[13px]">
                               {task.titulo}
                             </td>
                             <td className="px-4 py-3">
@@ -892,10 +892,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                                 const dept = departamentos.find((d) => d.id === task.departamento);
                                 return (
                                   <span
-                                    className="px-2 py-1 rounded text-[11px] font-['Inter:Medium',sans-serif]"
+                                    className="px-2 py-1 rounded text-[11px] font-medium"
                                     style={{
-                                      backgroundColor: `${dept?.cor ?? "#14E9BC"}20`,
-                                      color: dept?.cor ?? "#14E9BC",
+                                      backgroundColor: `${dept?.cor ?? "#4ACEAD"}20`,
+                                      color: dept?.cor ?? "#4ACEAD",
                                     }}
                                   >
                                     {dept?.nome ?? task.departamento}
@@ -904,27 +904,27 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                               })()}
                             </td>
                             <td className="px-4 py-3">
-                              <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[11px] font-['Inter:Regular',sans-serif]">
+                              <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[11px] font-normal">
                                 {statusLabels[task.status]}
                               </span>
                             </td>
                             <td className="px-4 py-3">
                               <span
-                                className={`px-2 py-1 rounded text-[11px] font-['Inter:Medium',sans-serif] ${
+                                className={`px-2 py-1 rounded text-[11px] font-medium ${
                                   task.prioridade === "alta"
-                                    ? "bg-[#ec5d5e]/20 text-[#ec5d5e]"
+                                    ? "bg-neg/20 text-neg"
                                     : task.prioridade === "media"
-                                    ? "bg-[#f59e0b]/20 text-[#f59e0b]"
-                                    : "bg-[#6B8AFF]/20 text-[#6B8AFF]"
+                                    ? "bg-warn/20 text-warn"
+                                    : "bg-info/20 text-info"
                                 }`}
                               >
                                 {prioridadeLabels[task.prioridade]}
                               </span>
                             </td>
-                            <td className="px-4 py-3 font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px]">
+                            <td className="px-4 py-3 font-normal text-rise-fg-2 text-[13px]">
                               {task.responsavel}
                             </td>
-                            <td className="px-4 py-3 font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px]">
+                            <td className="px-4 py-3 font-normal text-rise-fg-2 text-[13px]">
                               {paraData(task.prazo).toLocaleDateString("pt-BR")}
                             </td>
                           </tr>
@@ -934,10 +934,10 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between bg-[#14E9BC]/10 border border-[#14E9BC]/30 rounded-lg p-4">
+                <div className="flex items-center justify-between bg-brand/10 border border-brand/30 rounded-lg p-4">
                   <div className="flex items-center gap-3">
-                    <CheckCircle size={20} className="text-[#14E9BC]" />
-                    <p className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+                    <CheckCircle size={20} className="text-brand" />
+                    <p className="font-medium text-rise-fg text-[14px]">
                       {parsedData.length} {parsedData.length === 1 ? "tarefa pronta" : "tarefas prontas"} para importação
                     </p>
                   </div>
@@ -948,13 +948,13 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
             {/* Step: Success */}
             {importStep === "success" && (
               <div className="p-10 text-center">
-                <div className="w-20 h-20 bg-[#28d939]/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <CheckCircle size={40} className="text-[#28d939]" />
+                <div className="w-20 h-20 bg-pos/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <CheckCircle size={40} className="text-pos" />
                 </div>
-                <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[24px] mb-3">
+                <h3 className="font-semibold text-rise-fg text-[24px] mb-3">
                   {parsedData.length} {parsedData.length === 1 ? "Tarefa Importada" : "Tarefas Importadas"}!
                 </h3>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[15px]">
+                <p className="font-normal text-rise-fg-2 text-[15px]">
                   As tarefas foram adicionadas com sucesso ao sistema.
                 </p>
               </div>
@@ -965,7 +965,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
               <div className="flex items-center justify-end gap-3 p-6 border-t border-rise-line">
                 <button
                   onClick={handleCloseImportModal}
-                  className="px-5 py-2.5 rounded-lg bg-rise-raised text-rise-fg-2 font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-rise-raised transition-colors"
+                  className="px-5 py-2.5 rounded-lg bg-rise-raised text-rise-fg-2 font-semibold text-[14px] hover:bg-rise-raised transition-colors"
                 >
                   Cancelar
                 </button>
@@ -973,7 +973,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                   <button
                     onClick={handleConfirmImport}
                     disabled={importando}
-                    className="px-5 py-2.5 rounded-lg bg-[#14E9BC] text-[#000] font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-[#12d4a8] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-5 py-2.5 rounded-lg bg-inverse text-on-inverse font-semibold text-[14px] hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {importando
                       ? `Importando... (${importCount}/${parsedData.length})`

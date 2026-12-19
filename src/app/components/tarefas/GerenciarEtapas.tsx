@@ -8,7 +8,7 @@ import {
 } from "../../../lib/services/etapas";
 import { moverEtapa, ordenarEtapas, STATUS_BASE, type Etapa, type StatusBase } from "../../../lib/etapas";
 
-const CORES = ["#6B8AFF", "#14E9BC", "#28d939", "#f59e0b", "#f97316", "#ec5d5e", "#E879F9", "#bdbdbd"];
+const CORES = ["#7C9CFF", "#4ACEAD", "#4ADE80", "#F5A524", "#f97316", "#F87171", "#E4739A", "#8A8A8A"];
 
 function msgErro(e: unknown): string {
   if (e && typeof e === "object" && "message" in e) return String((e as { message: unknown }).message);
@@ -103,7 +103,7 @@ export function GerenciarEtapas({
   };
 
   const ordenadas = ordenarEtapas(etapas);
-  const campo = "bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:outline-none focus:border-[#14E9BC]";
+  const campo = "bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:outline-none focus:border-brand";
 
   return (
     <Modal isOpen onClose={onFechar} title="Etapas por departamento">
@@ -183,7 +183,7 @@ export function GerenciarEtapas({
                               <button type="button" disabled={i === doGrupo.length - 1} onClick={() => mover(etapa, 1)} className="p-1.5 text-rise-fg-3 hover:text-rise-fg disabled:opacity-30" title="Descer">
                                 <ArrowDown size={14} />
                               </button>
-                              <button type="button" onClick={() => excluir(etapa)} className="p-1.5 text-rise-fg-3 hover:text-[#ec5d5e]" title="Excluir">
+                              <button type="button" onClick={() => excluir(etapa)} className="p-1.5 text-rise-fg-3 hover:text-neg" title="Excluir">
                                 <Trash2 size={14} />
                               </button>
                             </>
@@ -224,7 +224,7 @@ export function GerenciarEtapas({
                     type="button"
                     onClick={adicionar}
                     disabled={!novoNome.trim() || salvando}
-                    className="flex items-center gap-1.5 bg-[#14E9BC] text-[#000] px-3 py-2 rounded-lg text-[13px] font-semibold disabled:opacity-50"
+                    className="flex items-center gap-1.5 bg-inverse text-on-inverse px-3 py-2 rounded-lg text-[13px] font-semibold disabled:opacity-50"
                   >
                     <Plus size={14} /> Adicionar
                   </button>

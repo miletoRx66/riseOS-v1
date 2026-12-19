@@ -41,7 +41,7 @@ export function HistoricoTarefa({ tarefaId, versao = 0 }: { tarefaId: string; ve
 
       {loading ? (
         <div className="flex justify-center py-4">
-          <Loader2 size={18} className="text-[#14E9BC] animate-spin" />
+          <Loader2 size={18} className="text-brand animate-spin" />
         </div>
       ) : erro ? (
         <p className="text-rise-fg-3 text-[13px]">Não foi possível carregar o histórico.</p>
@@ -52,7 +52,7 @@ export function HistoricoTarefa({ tarefaId, versao = 0 }: { tarefaId: string; ve
           <ol className="relative border-l border-rise-line ml-1.5 space-y-4">
             {visiveis.map((a) => (
               <li key={a.id} className="pl-4 relative">
-                <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#14E9BC]" />
+                <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-brand" />
                 <p className="text-rise-fg-2 text-[13px] leading-snug">
                   <span className="text-rise-fg font-semibold">{a.usuario?.nome ?? "Sistema"}</span>{" "}
                   {descreverAtividade(a)}
@@ -64,7 +64,7 @@ export function HistoricoTarefa({ tarefaId, versao = 0 }: { tarefaId: string; ve
           {itens.length > 6 && (
             <button
               onClick={() => setExpandido((v) => !v)}
-              className="mt-4 text-[12px] text-rise-fg-3 hover:text-[#14E9BC] transition-colors"
+              className="mt-4 text-[12px] text-rise-fg-3 hover:text-brand transition-colors"
             >
               {expandido ? "Mostrar menos" : `Ver todo o histórico (${itens.length})`}
             </button>

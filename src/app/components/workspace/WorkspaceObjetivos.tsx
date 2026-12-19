@@ -64,9 +64,9 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
     filtro === "todos" ? objetivos : objetivos.filter((obj) => obj.tipo === filtro);
 
   const getCorProgresso = (progresso: number) => {
-    if (progresso >= 80) return "#28d939";
-    if (progresso >= 50) return "#f59e0b";
-    return "#ec5d5e";
+    if (progresso >= 80) return "#4ADE80";
+    if (progresso >= 50) return "#F5A524";
+    return "#F87171";
   };
 
   return (
@@ -74,15 +74,15 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px] mb-2">
+          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
             Objetivos e Metas
           </h2>
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[15px]">
+          <p className="font-normal text-rise-fg-2 text-[15px]">
             Defina e acompanhe objetivos semanais, mensais e anuais
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Novo Objetivo
           </button>
@@ -100,9 +100,9 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
           <button
             key={f.id}
             onClick={() => setFiltro(f.id as any)}
-            className={`px-4 py-2 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[13px] transition-all ${
+            className={`px-4 py-2 rounded-lg font-semibold text-[13px] transition-all ${
               filtro === f.id
-                ? "bg-[#14E9BC] text-[#000]"
+                ? "bg-inverse text-on-inverse"
                 : "bg-rise-surface border border-rise-line text-rise-fg-2 hover:border-rise-fg-4"
             }`}
           >
@@ -120,7 +120,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
               key={obj.id}
               className={`bg-rise-surface border rounded-lg p-6 transition-all ${
                 obj.status === "concluido"
-                  ? "border-[#28d939]/40 bg-[#28d939]/5"
+                  ? "border-pos/40 bg-pos/5"
                   : "border-rise-line hover:border-rise-fg-4"
               }`}
             >
@@ -134,30 +134,30 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px]">
+                      <h3 className="font-semibold text-rise-fg text-[18px]">
                         {obj.titulo}
                       </h3>
-                      <span className="px-3 py-1 rounded-full bg-[#14E9BC]/20 text-[#14E9BC] border border-[#14E9BC]/40 text-[11px] font-['Inter:Semi_Bold',sans-serif] uppercase">
+                      <span className="px-3 py-1 rounded-full bg-brand/20 text-brand border border-brand/40 text-[11px] font-semibold uppercase">
                         {obj.tipo}
                       </span>
                       {obj.status === "concluido" && (
-                        <span className="px-3 py-1 rounded-full bg-[#28d939]/20 text-[#28d939] border border-[#28d939]/40 text-[11px] font-['Inter:Semi_Bold',sans-serif]">
+                        <span className="px-3 py-1 rounded-full bg-pos/20 text-pos border border-pos/40 text-[11px] font-semibold">
                           CONCLUÍDO
                         </span>
                       )}
                     </div>
-                    <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] mb-4">
+                    <p className="font-normal text-rise-fg-2 text-[14px] mb-4">
                       Meta: {obj.meta}
                     </p>
                     
                     {/* Progress Bar */}
                     <div className="mb-4">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[13px]">
+                        <span className="font-medium text-rise-fg-2 text-[13px]">
                           Progresso
                         </span>
                         <span
-                          className="font-['Inter:Bold',sans-serif] text-[18px]"
+                          className="font-bold text-[18px]"
                           style={{ color: corProgresso }}
                         >
                           {obj.progresso}%
@@ -197,7 +197,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
                       className="p-2 rounded-lg bg-rise-raised hover:bg-rise-raised transition-colors"
                       title="Excluir"
                     >
-                      <Trash2 size={18} className="text-[#ec5d5e]" />
+                      <Trash2 size={18} className="text-neg" />
                     </button>
                   </div>
                 )}
@@ -211,34 +211,34 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
           <div className="flex items-center gap-3 mb-2">
-            <TrendingUp size={20} className="text-[#28d939]" />
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+            <TrendingUp size={20} className="text-pos" />
+            <p className="font-medium text-rise-fg-2 text-[14px]">
               Em Andamento
             </p>
           </div>
-          <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+          <p className="font-bold text-rise-fg text-[24px]">
             {objetivos.filter((o) => o.status === "em-andamento").length}
           </p>
         </div>
         <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
           <div className="flex items-center gap-3 mb-2">
-            <Target size={20} className="text-[#14E9BC]" />
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+            <Target size={20} className="text-brand" />
+            <p className="font-medium text-rise-fg-2 text-[14px]">
               Concluídos
             </p>
           </div>
-          <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+          <p className="font-bold text-rise-fg text-[24px]">
             {objetivos.filter((o) => o.status === "concluido").length}
           </p>
         </div>
         <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
           <div className="flex items-center gap-3 mb-2">
-            <Calendar size={20} className="text-[#f59e0b]" />
-            <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px]">
+            <Calendar size={20} className="text-warn" />
+            <p className="font-medium text-rise-fg-2 text-[14px]">
               Taxa de Sucesso
             </p>
           </div>
-          <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px]">
+          <p className="font-bold text-rise-fg text-[24px]">
             {Math.round((objetivos.filter((o) => o.status === "concluido").length / objetivos.length) * 100)}%
           </p>
         </div>

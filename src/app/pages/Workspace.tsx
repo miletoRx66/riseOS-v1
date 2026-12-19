@@ -55,7 +55,7 @@ export default function Workspace() {
     return (
       <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
         <div className="text-center">
-          <AlertCircle size={48} className="text-[#ec5d5e] mx-auto mb-4" />
+          <AlertCircle size={48} className="text-neg mx-auto mb-4" />
           <p className="text-rise-fg-2 text-[18px]">Departamento não encontrado</p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export default function Workspace() {
         <div className="mb-8">
           <Link
             to="/departamentos"
-            className="flex items-center gap-2 text-[#14E9BC] hover:underline mb-4 font-['Inter:Medium',sans-serif] text-[14px]"
+            className="flex items-center gap-2 text-brand hover:underline mb-4 font-medium text-[14px]"
           >
             <ArrowLeft size={16} />
             Voltar para Departamentos
@@ -92,10 +92,10 @@ export default function Workspace() {
                 {departamento.nome[0]}
               </div>
               <div>
-                <h1 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px] mb-1">
+                <h1 className="font-bold text-rise-fg text-[32px] mb-1">
                   Workspace {departamento.nome}
                 </h1>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[16px]">
+                <p className="font-normal text-rise-fg-2 text-[16px]">
                   Gerencie formulários, documentos, automações e objetivos
                 </p>
               </div>
@@ -105,21 +105,21 @@ export default function Workspace() {
             <div
               className={`flex items-center gap-2 px-4 py-2 rounded-lg border ${
                 temPermissao
-                  ? "bg-[#28d939]/10 border-[#28d939]/40"
-                  : "bg-[#ec5d5e]/10 border-[#ec5d5e]/40"
+                  ? "bg-pos/10 border-pos/40"
+                  : "bg-neg/10 border-neg/40"
               }`}
             >
               {temPermissao ? (
                 <>
-                  <div className="w-2 h-2 rounded-full bg-[#28d939]" />
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-[#28d939] text-[13px]">
+                  <div className="w-2 h-2 rounded-full bg-pos" />
+                  <span className="font-semibold text-pos text-[13px]">
                     Permissão de Edição
                   </span>
                 </>
               ) : (
                 <>
-                  <Lock size={16} className="text-[#ec5d5e]" />
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-[#ec5d5e] text-[13px]">
+                  <Lock size={16} className="text-neg" />
+                  <span className="font-semibold text-neg text-[13px]">
                     Somente Visualização
                   </span>
                 </>
@@ -137,24 +137,24 @@ export default function Workspace() {
               className="w-12 h-12 rounded-full bg-rise-raised"
             />
             <div className="flex-1">
-              <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[15px]">
+              <p className="font-semibold text-rise-fg text-[15px]">
                 {usuario.nome}
               </p>
-              <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px]">
+              <p className="font-normal text-rise-fg-2 text-[13px]">
                 {usuario.cargo} • {usuario.email}
               </p>
             </div>
-            <div className="px-3 py-1 rounded-full bg-[#14E9BC]/10 border border-[#14E9BC]/40">
-              <span className="font-['Inter:Semi_Bold',sans-serif] text-[#14E9BC] text-[12px]">
+            <div className="px-3 py-1 rounded-full bg-brand/10 border border-brand/40">
+              <span className="font-semibold text-brand text-[12px]">
                 {usuario.permissoes.includes("admin") ? "ADMIN" : "EXECUTIVO"}
               </span>
             </div>
             <button
               onClick={handleLogout}
-              className="ml-4 px-3 py-2 rounded-lg bg-[#ec5d5e]/10 border border-[#ec5d5e]/40 flex items-center gap-2 hover:bg-[#ec5d5e]/20 transition-colors"
+              className="ml-4 px-3 py-2 rounded-lg bg-neg/10 border border-neg/40 flex items-center gap-2 hover:bg-neg/20 transition-colors"
             >
-              <LogOut size={14} className="text-[#ec5d5e]" />
-              <span className="font-['Inter:Semi_Bold',sans-serif] text-[#ec5d5e] text-[12px]">
+              <LogOut size={14} className="text-neg" />
+              <span className="font-semibold text-neg text-[12px]">
                 Sair
               </span>
             </button>
@@ -173,12 +173,12 @@ export default function Workspace() {
                   onClick={() => setActiveTab(tab.id as TabType)}
                   className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
                     isActive
-                      ? "border-[#14E9BC] text-[#14E9BC]"
+                      ? "border-brand text-brand"
                       : "border-transparent text-rise-fg-2 hover:text-rise-fg"
                   }`}
                 >
                   <Icon size={18} />
-                  <span className="font-['Inter:Semi_Bold',sans-serif] text-[14px]">
+                  <span className="font-semibold text-[14px]">
                     {tab.label}
                   </span>
                 </button>

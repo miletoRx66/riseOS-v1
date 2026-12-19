@@ -25,7 +25,7 @@ export function AnexosTicket({ ticketId }: { ticketId: string }) {
     }
   }
 
-  if (loading) return <Loader2 size={14} className="text-[#14E9BC] animate-spin" />;
+  if (loading) return <Loader2 size={14} className="text-brand animate-spin" />;
   if (anexos.length === 0) return null;
 
   return (
@@ -34,7 +34,7 @@ export function AnexosTicket({ ticketId }: { ticketId: string }) {
       <div className="flex flex-wrap gap-2">
         {anexos.map((a) => (
           <button key={a.id} onClick={() => abrir(a)}
-            className="flex items-center gap-1.5 bg-rise-bg border border-rise-line rounded-lg px-3 py-1.5 text-[12px] text-rise-fg-2 hover:border-[#14E9BC] hover:text-[#14E9BC] transition-colors max-w-full">
+            className="flex items-center gap-1.5 bg-rise-bg border border-rise-line rounded-lg px-3 py-1.5 text-[12px] text-rise-fg-2 hover:border-brand hover:text-brand transition-colors max-w-full">
             {abrindo === a.id ? <Loader2 size={12} className="animate-spin" />
               : a.tipo_mime === "application/pdf" ? <FileText size={12} /> : <ImageIcon size={12} />}
             <span className="truncate max-w-[200px]">{a.nome}</span>

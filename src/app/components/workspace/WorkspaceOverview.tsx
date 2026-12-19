@@ -36,42 +36,42 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
       label: "Membros do Time",
       valor: departamento.membros,
       icon: Users,
-      cor: "#14E9BC",
+      cor: "#4ACEAD",
       descricao: "colaboradores ativos",
     },
     {
       label: "Tarefas em Andamento",
       valor: tarefasEmAndamento,
       icon: CheckSquare,
-      cor: "#28d939",
+      cor: "#4ADE80",
       descricao: "tarefas ativas",
     },
     {
       label: "Tarefas Concluídas",
       valor: tarefasConcluidas,
       icon: TrendingUp,
-      cor: "#6B8AFF",
+      cor: "#7C9CFF",
       descricao: "tarefas finalizadas",
     },
     {
       label: "Documentos",
       valor: departamento.documentos,
       icon: FileText,
-      cor: "#E879F9",
+      cor: "#E4739A",
       descricao: "documentos disponíveis",
     },
     {
       label: "OKRs Ativos",
       valor: okrs.length,
       icon: Target,
-      cor: "#f59e0b",
+      cor: "#F5A524",
       descricao: `${progressoMedioOKRs.toFixed(0)}% de progresso médio`,
     },
     {
       label: "Automações",
       valor: 0,
       icon: Zap,
-      cor: "#ec5d5e",
+      cor: "#F87171",
       descricao: "automações configuradas",
     },
   ];
@@ -79,11 +79,11 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
   return (
     <div className="space-y-8">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-br from-[#14E9BC]/10 to-transparent border border-[#14E9BC]/20 rounded-lg p-6">
-        <h2 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px] mb-2">
+      <div className="bg-gradient-to-br from-brand/10 to-transparent border border-brand/20 rounded-lg p-6">
+        <h2 className="font-bold text-rise-fg text-[24px] mb-2">
           Bem-vindo ao Workspace {departamento.nome}!
         </h2>
-        <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[15px] leading-relaxed">
+        <p className="font-normal text-rise-fg-2 text-[15px] leading-relaxed">
           {temPermissao
             ? "Você tem permissão total para criar e gerenciar formulários, documentos, automações e objetivos deste departamento."
             : "Você pode visualizar todas as informações, mas apenas executivos do departamento podem editar e criar novos itens."}
@@ -92,7 +92,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
       {/* Stats Grid */}
       <div>
-        <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[20px] mb-4">
+        <h3 className="font-semibold text-rise-fg text-[20px] mb-4">
           Estatísticas do Workspace
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -111,13 +111,13 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
                     <Icon size={24} style={{ color: stat.cor }} />
                   </div>
                 </div>
-                <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[14px] mb-2">
+                <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
                   {stat.label}
                 </p>
-                <p className="font-['Inter:Bold',sans-serif] text-rise-fg text-[32px] mb-1">
+                <p className="font-bold text-rise-fg text-[32px] mb-1">
                   {stat.valor}
                 </p>
-                <p className="font-['Inter:Regular',sans-serif] text-rise-fg-3 text-[13px]">
+                <p className="font-normal text-rise-fg-3 text-[13px]">
                   {stat.descricao}
                 </p>
               </div>
@@ -128,18 +128,18 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
       {/* Funcionalidades Disponíveis */}
       <div>
-        <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[20px] mb-4">
+        <h3 className="font-semibold text-rise-fg text-[20px] mb-4">
           Funcionalidades do Workspace
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
             <div className="flex items-center gap-3 mb-3">
-              <FileText size={24} className="text-[#14E9BC]" />
-              <h4 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+              <FileText size={24} className="text-brand" />
+              <h4 className="font-semibold text-rise-fg text-[16px]">
                 Formulários Personalizados
               </h4>
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed">
+            <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed">
               Crie formulários customizados para coleta de dados, pesquisas internas e processos do
               departamento.
             </p>
@@ -147,12 +147,12 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
             <div className="flex items-center gap-3 mb-3">
-              <FileText size={24} className="text-[#28d939]" />
-              <h4 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+              <FileText size={24} className="text-pos" />
+              <h4 className="font-semibold text-rise-fg text-[16px]">
                 Gestão de Documentos
               </h4>
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed">
+            <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed">
               Importe, exporte e edite documentos. Organize arquivos por categorias e mantenha tudo
               centralizado.
             </p>
@@ -160,12 +160,12 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Zap size={24} className="text-[#f59e0b]" />
-              <h4 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+              <Zap size={24} className="text-warn" />
+              <h4 className="font-semibold text-rise-fg text-[16px]">
                 Automações Inteligentes
               </h4>
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed">
+            <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed">
               Configure triggers e ações automáticas baseadas em eventos. Economize tempo em tarefas
               repetitivas.
             </p>
@@ -173,12 +173,12 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Target size={24} className="text-[#6B8AFF]" />
-              <h4 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[16px]">
+              <Target size={24} className="text-info" />
+              <h4 className="font-semibold text-rise-fg text-[16px]">
                 Objetivos e Metas
               </h4>
             </div>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[14px] leading-relaxed">
+            <p className="font-normal text-rise-fg-2 text-[14px] leading-relaxed">
               Defina objetivos semanais, mensais e anuais. Acompanhe o progresso e mantenha o time
               alinhado.
             </p>
@@ -188,21 +188,21 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
 
       {/* Quick Actions */}
       {temPermissao && (
-        <div className="bg-rise-surface border border-[#14E9BC]/40 rounded-lg p-6">
-          <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+        <div className="bg-rise-surface border border-brand/40 rounded-lg p-6">
+          <h3 className="font-semibold text-rise-fg text-[18px] mb-4">
             Ações Rápidas
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <button className="bg-[#14E9BC] text-[#000] px-4 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-[#12d4a8] transition-colors">
+            <button className="bg-inverse text-on-inverse px-4 py-3 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors">
               Criar Formulário
             </button>
-            <button className="bg-[#28d939] text-[#000] px-4 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-[#20b82e] transition-colors">
+            <button className="bg-pos text-on-inverse px-4 py-3 rounded-lg font-semibold text-[14px] hover:opacity-90 transition-colors">
               Upload Documento
             </button>
-            <button className="bg-[#f59e0b] text-[#000] px-4 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-[#d97706] transition-colors">
+            <button className="bg-warn text-on-inverse px-4 py-3 rounded-lg font-semibold text-[14px] hover:bg-warn transition-colors">
               Nova Automação
             </button>
-            <button className="bg-[#6B8AFF] text-[#fff] px-4 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] hover:bg-[#5578ff] transition-colors">
+            <button className="bg-info text-on-inverse px-4 py-3 rounded-lg font-semibold text-[14px] hover:opacity-90 transition-colors">
               Novo Objetivo
             </button>
           </div>

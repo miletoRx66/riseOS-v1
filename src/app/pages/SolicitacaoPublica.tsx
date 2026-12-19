@@ -26,8 +26,8 @@ const FORM_VAZIO = {
 function Logo() {
   return (
     <div className="flex items-center gap-3 mb-6">
-      <div className="w-10 h-10 bg-gradient-to-br from-[#14E9BC] to-[#28d939] rounded-xl flex items-center justify-center">
-        <span className="font-bold text-[#000] text-[20px]">R</span>
+      <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded-xl flex items-center justify-center">
+        <span className="font-bold text-on-inverse text-[20px]">R</span>
       </div>
       <span className="font-bold text-rise-fg text-[20px]">Rise Finance · Suporte</span>
     </div>
@@ -109,9 +109,9 @@ export default function SolicitacaoPublica() {
     setEstado("form");
   }
 
-  const campo = "w-full bg-rise-bg border rounded-lg px-4 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none";
-  const borda = (k: string) => (erros[k] ? "border-[#ec5d5e]" : "border-rise-line");
-  const Erro = ({ k }: { k: string }) => (erros[k] ? <p className="text-[#ec5d5e] text-[12px] mt-1">{erros[k]}</p> : null);
+  const campo = "w-full bg-rise-bg border rounded-lg px-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none";
+  const borda = (k: string) => (erros[k] ? "border-neg" : "border-rise-line");
+  const Erro = ({ k }: { k: string }) => (erros[k] ? <p className="text-neg text-[12px] mt-1">{erros[k]}</p> : null);
 
   return (
     <div className="min-h-screen bg-rise-bg flex justify-center p-4 sm:py-12">
@@ -121,13 +121,13 @@ export default function SolicitacaoPublica() {
 
           {estado === "carregando" && (
             <div className="flex justify-center py-16">
-              <Loader2 size={24} className="text-[#14E9BC] animate-spin" />
+              <Loader2 size={24} className="text-brand animate-spin" />
             </div>
           )}
 
           {estado === "invalido" && (
             <div className="text-center py-8">
-              <AlertCircle size={40} className="text-[#ec5d5e] mx-auto mb-3" />
+              <AlertCircle size={40} className="text-neg mx-auto mb-3" />
               <h1 className="text-rise-fg text-[20px] font-bold mb-2">Link inválido ou desativado</h1>
               <p className="text-rise-fg-2 text-[14px]">Peça um novo link à equipe da Rise Finance.</p>
             </div>
@@ -135,17 +135,17 @@ export default function SolicitacaoPublica() {
 
           {estado === "enviado" && (
             <div className="text-center py-6">
-              <CheckCircle2 size={44} className="text-[#28d939] mx-auto mb-3" />
+              <CheckCircle2 size={44} className="text-pos mx-auto mb-3" />
               <h1 className="text-rise-fg text-[22px] font-bold mb-2">Solicitação recebida</h1>
               <p className="text-rise-fg-2 text-[14px] mb-5">
                 A equipe foi avisada e vai analisar. Guarde o protocolo para acompanhar:
               </p>
-              <p className="inline-block font-mono text-[22px] font-bold tracking-wider text-[#14E9BC] bg-[#14E9BC]/10 rounded-lg px-5 py-2 mb-6">
+              <p className="inline-block font-mono text-[22px] font-bold tracking-wider text-brand bg-brand/10 rounded-lg px-5 py-2 mb-6">
                 {protocolo}
               </p>
               <div>
                 <button onClick={novaSolicitacao}
-                  className="text-[14px] text-rise-fg-2 hover:text-[#14E9BC] underline underline-offset-4 transition-colors">
+                  className="text-[14px] text-rise-fg-2 hover:text-brand underline underline-offset-4 transition-colors">
                   Enviar outra solicitação
                 </button>
               </div>
@@ -180,9 +180,9 @@ export default function SolicitacaoPublica() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(Object.entries(TIPOS_SOLICITACAO) as [TipoSolicitacao, { label: string; ajuda: string }][]).map(([v, c]) => (
                       <label key={v} className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
-                        form.tipo === v ? "border-[#14E9BC] bg-[#14E9BC]/5" : "border-rise-line hover:border-rise-fg-4"}`}>
+                        form.tipo === v ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-fg-4"}`}>
                         <input type="radio" name="tipo" checked={form.tipo === v}
-                          onChange={() => setForm({ ...form, tipo: v })} className="mt-1 accent-[#14E9BC]" />
+                          onChange={() => setForm({ ...form, tipo: v })} className="mt-1 accent-brand" />
                         <span>
                           <span className="block text-rise-fg text-[14px] font-semibold">{c.label}</span>
                           <span className="block text-rise-fg-3 text-[12px]">{c.ajuda}</span>
@@ -213,7 +213,7 @@ export default function SolicitacaoPublica() {
                   <div className="flex flex-wrap gap-2">
                     {(Object.entries(URGENCIAS) as [Urgencia, { label: string }][]).map(([v, c]) => (
                       <label key={v} className={`px-3.5 py-2 rounded-lg border text-[13px] cursor-pointer transition-colors ${
-                        form.urgencia === v ? "border-[#14E9BC] bg-[#14E9BC]/5 text-rise-fg font-semibold" : "border-rise-line text-rise-fg-2 hover:border-rise-fg-4"}`}>
+                        form.urgencia === v ? "border-brand bg-brand/5 text-rise-fg font-semibold" : "border-rise-line text-rise-fg-2 hover:border-rise-fg-4"}`}>
                         <input type="radio" name="urgencia" className="sr-only" checked={form.urgencia === v}
                           onChange={() => setForm({ ...form, urgencia: v })} />
                         {c.label}
@@ -233,7 +233,7 @@ export default function SolicitacaoPublica() {
                             <span className="truncate">{a.name}</span>
                           </span>
                           <button type="button" onClick={() => setArquivos(arquivos.filter((_, j) => j !== i))}
-                            aria-label={`Remover ${a.name}`} className="text-rise-fg-3 hover:text-[#ec5d5e]">
+                            aria-label={`Remover ${a.name}`} className="text-rise-fg-3 hover:text-neg">
                             <X size={14} />
                           </button>
                         </li>
@@ -242,7 +242,7 @@ export default function SolicitacaoPublica() {
                   )}
                   {arquivos.length < MAX_ARQUIVOS && (
                     <button type="button" onClick={() => inputArquivo.current?.click()}
-                      className="w-full border border-dashed border-rise-line-3 rounded-lg py-3 text-[13px] text-rise-fg-3 hover:text-[#14E9BC] hover:border-[#14E9BC]/50 transition-colors flex items-center justify-center gap-2">
+                      className="w-full border border-dashed border-rise-line-3 rounded-lg py-3 text-[13px] text-rise-fg-3 hover:text-brand hover:border-brand/50 transition-colors flex items-center justify-center gap-2">
                       <Paperclip size={14} /> Anexar print ou PDF (até {MAX_ARQUIVOS}, 5 MB cada)
                     </button>
                   )}
@@ -259,14 +259,14 @@ export default function SolicitacaoPublica() {
                 </div>
 
                 {erroEnvio && (
-                  <div className="bg-[#ec5d5e]/10 border border-[#ec5d5e]/40 rounded-lg p-3 flex items-start gap-2">
-                    <AlertCircle size={16} className="text-[#ec5d5e] flex-shrink-0 mt-0.5" />
-                    <p className="text-[#ec5d5e] text-[13px]">{erroEnvio}</p>
+                  <div className="bg-neg/10 border border-neg/40 rounded-lg p-3 flex items-start gap-2">
+                    <AlertCircle size={16} className="text-neg flex-shrink-0 mt-0.5" />
+                    <p className="text-neg text-[13px]">{erroEnvio}</p>
                   </div>
                 )}
 
                 <button type="submit" disabled={enviando}
-                  className="w-full bg-gradient-to-r from-[#14E9BC] to-[#28d939] text-[#000] py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2">
+                  className="w-full bg-gradient-to-r from-brand to-pos text-on-inverse py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2">
                   {enviando ? <><Loader2 size={16} className="animate-spin" /> Enviando...</> : <><Send size={16} /> Enviar solicitação</>}
                 </button>
               </div>

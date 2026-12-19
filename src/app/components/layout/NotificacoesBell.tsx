@@ -13,14 +13,14 @@ import {
 } from "../../../lib/services/notificacoes";
 
 const NOTIF_CONFIG: Record<string, { icon: typeof Bell; cor: string }> = {
-  nova_mensagem:  { icon: MessageSquare, cor: "#14E9BC" },
-  novo_comentario:{ icon: MessageCircle, cor: "#6B8AFF" },
-  okr_atualizado: { icon: Target,        cor: "#E879F9" },
-  novo_documento: { icon: FileText,      cor: "#f59e0b" },
-  tarefa_atrasada:{ icon: AlertCircle,   cor: "#ec5d5e" },
-  mencao:         { icon: AtSign,        cor: "#14E9BC" },
-  subtarefa_atribuida: { icon: ListChecks, cor: "#6B8AFF" },
-  ticket_publico: { icon: Ticket,        cor: "#f59e0b" },
+  nova_mensagem:  { icon: MessageSquare, cor: "#4ACEAD" },
+  novo_comentario:{ icon: MessageCircle, cor: "#7C9CFF" },
+  okr_atualizado: { icon: Target,        cor: "#E4739A" },
+  novo_documento: { icon: FileText,      cor: "#F5A524" },
+  tarefa_atrasada:{ icon: AlertCircle,   cor: "#F87171" },
+  mencao:         { icon: AtSign,        cor: "#4ACEAD" },
+  subtarefa_atribuida: { icon: ListChecks, cor: "#7C9CFF" },
+  ticket_publico: { icon: Ticket,        cor: "#F5A524" },
 };
 
 function tempoRelativo(iso: string): string {
@@ -103,19 +103,19 @@ export function NotificacoesBell({ userId }: Props) {
         onClick={() => setOpen((v) => !v)}
         className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
           open
-            ? "bg-rise-raised text-[#14E9BC] border border-[#14E9BC]/30"
+            ? "bg-rise-raised text-brand border border-brand/30"
             : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
         }`}
       >
         <div className="relative">
           <Bell size={20} />
           {unreadCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-[#ec5d5e] text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5 leading-none">
+            <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-neg text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5 leading-none">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
         </div>
-        <span className="font-['Inter:Medium',sans-serif] font-medium text-[14px]">Notificações</span>
+        <span className="font-medium text-[14px]">Notificações</span>
       </button>
 
       {/* Painel */}
@@ -124,11 +124,11 @@ export function NotificacoesBell({ userId }: Props) {
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-rise-line">
             <div className="flex items-center gap-2">
-              <span className="text-rise-fg text-[15px] font-['Inter:Semi_Bold',sans-serif]">
+              <span className="text-rise-fg text-[15px] font-semibold">
                 Notificações
               </span>
               {unreadCount > 0 && (
-                <span className="bg-[#ec5d5e] text-white text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none">
+                <span className="bg-neg text-white text-[10px] font-bold rounded-full px-1.5 py-0.5 leading-none">
                   {unreadCount}
                 </span>
               )}
@@ -137,7 +137,7 @@ export function NotificacoesBell({ userId }: Props) {
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarcarTodas}
-                  className="flex items-center gap-1 text-[#14E9BC] text-[12px] hover:opacity-80 transition-opacity"
+                  className="flex items-center gap-1 text-brand text-[12px] hover:opacity-80 transition-opacity"
                 >
                   <CheckCheck size={13} />
                   Marcar todas como lidas
@@ -173,7 +173,7 @@ export function NotificacoesBell({ userId }: Props) {
                     {/* Indicador de não lida */}
                     <div className="flex-shrink-0 pt-2">
                       {!notif.lida
-                        ? <span className="w-2 h-2 rounded-full bg-[#ec5d5e] block" />
+                        ? <span className="w-2 h-2 rounded-full bg-neg block" />
                         : <span className="w-2 h-2 block" />
                       }
                     </div>

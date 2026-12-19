@@ -46,15 +46,15 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-['Inter:Bold',sans-serif] text-rise-fg text-[24px] mb-2">
+          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
             Automações
           </h2>
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[15px]">
+          <p className="font-normal text-rise-fg-2 text-[15px]">
             Configure triggers e ações automáticas baseadas em eventos
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Nova Automação
           </button>
@@ -72,21 +72,21 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
               <div className="flex items-start gap-4 flex-1">
                 <div
                   className={`w-12 h-12 rounded-lg flex items-center justify-center ${
-                    auto.status === "ativa" ? "bg-[#28d939]/20" : "bg-[#666]/20"
+                    auto.status === "ativa" ? "bg-pos/20" : "bg-rise-fg-4/20"
                   }`}
                 >
-                  <Zap size={24} className={auto.status === "ativa" ? "text-[#28d939]" : "text-rise-fg-3"} />
+                  <Zap size={24} className={auto.status === "ativa" ? "text-pos" : "text-rise-fg-3"} />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px]">
+                    <h3 className="font-semibold text-rise-fg text-[18px]">
                       {auto.nome}
                     </h3>
                     <span
-                      className={`px-3 py-1 rounded-full text-[11px] font-['Inter:Semi_Bold',sans-serif] ${
+                      className={`px-3 py-1 rounded-full text-[11px] font-semibold ${
                         auto.status === "ativa"
-                          ? "bg-[#28d939]/20 text-[#28d939] border border-[#28d939]/40"
-                          : "bg-[#666]/20 text-[#999] border border-[#666]/40"
+                          ? "bg-pos/20 text-pos border border-pos/40"
+                          : "bg-rise-fg-4/20 text-rise-fg-3 border border-rise-fg-4/40"
                       }`}
                     >
                       {auto.status === "ativa" ? "ATIVA" : "PAUSADA"}
@@ -94,18 +94,18 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
                   </div>
                   <div className="grid grid-cols-2 gap-4 mb-3">
                     <div>
-                      <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[12px] mb-1">
+                      <p className="font-medium text-rise-fg-2 text-[12px] mb-1">
                         TRIGGER
                       </p>
-                      <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
+                      <p className="font-normal text-rise-fg text-[14px]">
                         {auto.trigger}
                       </p>
                     </div>
                     <div>
-                      <p className="font-['Inter:Medium',sans-serif] text-rise-fg-2 text-[12px] mb-1">
+                      <p className="font-medium text-rise-fg-2 text-[12px] mb-1">
                         AÇÃO
                       </p>
-                      <p className="font-['Inter:Regular',sans-serif] text-rise-fg text-[14px]">
+                      <p className="font-normal text-rise-fg text-[14px]">
                         {auto.acao}
                       </p>
                     </div>
@@ -136,9 +136,9 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
                     title={auto.status === "ativa" ? "Pausar" : "Ativar"}
                   >
                     {auto.status === "ativa" ? (
-                      <Pause size={18} className="text-[#f59e0b]" />
+                      <Pause size={18} className="text-warn" />
                     ) : (
-                      <Play size={18} className="text-[#28d939]" />
+                      <Play size={18} className="text-pos" />
                     )}
                   </button>
                   <button
@@ -151,7 +151,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
                     className="p-2 rounded-lg bg-rise-raised hover:bg-rise-raised transition-colors"
                     title="Excluir"
                   >
-                    <Trash2 size={18} className="text-[#ec5d5e]" />
+                    <Trash2 size={18} className="text-neg" />
                   </button>
                 </div>
               )}
@@ -162,7 +162,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
 
       {/* Triggers Disponíveis */}
       <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-        <h3 className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[18px] mb-4">
+        <h3 className="font-semibold text-rise-fg text-[18px] mb-4">
           Triggers Disponíveis
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -176,7 +176,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
           ].map((trigger) => (
             <div
               key={trigger}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[13px]"
+              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 font-normal text-rise-fg-2 text-[13px]"
             >
               {trigger}
             </div>

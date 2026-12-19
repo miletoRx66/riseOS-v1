@@ -67,22 +67,22 @@ export default function TarefasRecorrencias() {
         <div className="mb-6">
           <Link
             to="/tarefas"
-            className="flex items-center gap-2 text-rise-fg-2 hover:text-[#14E9BC] transition-colors mb-4 font-['Inter:Medium',sans-serif] text-[14px]"
+            className="flex items-center gap-2 text-rise-fg-2 hover:text-brand transition-colors mb-4 font-medium text-[14px]"
           >
             <ArrowLeft size={20} />
             Voltar para Tarefas
           </Link>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[32px] mb-2">
+              <h1 className="font-bold text-rise-fg text-[32px] mb-2">
                 Recorrências de Tarefas
               </h1>
-              <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[16px]">
+              <p className="font-normal text-rise-fg-2 text-[16px]">
                 Regras que geram tarefas automaticamente
               </p>
             </div>
             <Link to="/tarefas/nova">
-              <button className="bg-[#14E9BC] text-[#000] px-6 py-3 rounded-lg font-['Inter:Semi_Bold',sans-serif] font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+              <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
                 <Plus size={20} />
                 Nova Recorrência
               </button>
@@ -108,29 +108,29 @@ export default function TarefasRecorrencias() {
                   className="bg-rise-surface border border-rise-line rounded-lg p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <Repeat size={18} className="text-[#14E9BC] shrink-0" />
+                    <Repeat size={18} className="text-brand shrink-0" />
                     <div>
-                      <h4 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[16px]">
+                      <h4 className="font-semibold text-rise-fg text-[16px]">
                         {r.titulo}
                       </h4>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-['Inter:Regular',sans-serif]">
+                        <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-normal">
                           {formatarFrequencia(r)}
                         </span>
-                        <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-['Inter:Regular',sans-serif]">
+                        <span className="px-2 py-1 rounded bg-rise-raised text-rise-fg-2 text-[12px] font-normal">
                           {dept?.nome ?? r.departamento_id}
                         </span>
                         <span
-                          className="px-2 py-1 rounded text-[12px] font-['Inter:Medium',sans-serif]"
+                          className="px-2 py-1 rounded text-[12px] font-medium"
                           style={{
                             backgroundColor: r.ativo ? "#28d93920" : "#6B8AFF20",
-                            color: r.ativo ? "#28d939" : "#6B8AFF",
+                            color: r.ativo ? "#4ADE80" : "#7C9CFF",
                           }}
                         >
                           {r.ativo ? "Ativa" : "Pausada"}
                         </span>
                       </div>
-                      <p className="text-rise-fg-3 text-[12px] font-['Inter:Regular',sans-serif] mt-1">
+                      <p className="text-rise-fg-3 text-[12px] font-normal mt-1">
                         Próxima geração: {formatDate(r.proxima_geracao)}
                         {r.data_fim && ` · Termina em ${formatDate(r.data_fim)}`}
                       </p>
@@ -146,7 +146,7 @@ export default function TarefasRecorrencias() {
                     </button>
                     <button
                       onClick={() => handleExcluir(r)}
-                      className="bg-rise-raised border border-rise-line text-rise-fg p-2 rounded-lg hover:border-[#ff6b6b] hover:text-[#ff6b6b] transition-colors"
+                      className="bg-rise-raised border border-rise-line text-rise-fg p-2 rounded-lg hover:border-neg hover:text-neg transition-colors"
                       title="Excluir"
                     >
                       <Trash2 size={16} />

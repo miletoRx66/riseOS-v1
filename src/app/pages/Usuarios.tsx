@@ -181,8 +181,8 @@ export default function Usuarios() {
     }
   }
 
-  const campo = "w-full bg-rise-raised border rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none";
-  const erroCls = (k: string) => (erros[k] ? "border-[#ec5d5e]" : "border-rise-line");
+  const campo = "w-full bg-rise-raised border rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none";
+  const erroCls = (k: string) => (erros[k] ? "border-neg" : "border-rise-line");
 
   return (
     <div className="min-h-screen bg-rise-bg p-4 md:p-8">
@@ -196,7 +196,7 @@ export default function Usuarios() {
           </div>
           <button
             onClick={abrirConvite}
-            className="bg-[#14E9BC] text-[#000] px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors"
+            className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
           >
             <UserPlus size={18} /> Convidar pessoa
           </button>
@@ -208,13 +208,13 @@ export default function Usuarios() {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por nome, e-mail ou cargo"
-            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none"
+            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
           />
         </div>
 
         {loading ? (
           <div className="flex justify-center py-16">
-            <Loader2 size={24} className="text-[#14E9BC] animate-spin" />
+            <Loader2 size={24} className="text-brand animate-spin" />
           </div>
         ) : (
           <div className="bg-rise-surface border border-rise-line rounded-lg overflow-x-auto">
@@ -260,27 +260,27 @@ export default function Usuarios() {
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-1">
                           {ocupado ? (
-                            <Loader2 size={16} className="text-[#14E9BC] animate-spin m-2" />
+                            <Loader2 size={16} className="text-brand animate-spin m-2" />
                           ) : (
                             <>
                               <button onClick={() => abrirEdicao(u)} title="Editar acesso"
-                                className="p-2 rounded-lg text-rise-fg-3 hover:text-[#14E9BC] hover:bg-rise-raised transition-colors">
+                                className="p-2 rounded-lg text-rise-fg-3 hover:text-brand hover:bg-rise-raised transition-colors">
                                 <Pencil size={16} />
                               </button>
                               {u.status === "convite_pendente" && (
                                 <button onClick={() => executar(u, "reenviar")} title="Reenviar convite"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-[#14E9BC] hover:bg-rise-raised transition-colors">
+                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-brand hover:bg-rise-raised transition-colors">
                                   <Mail size={16} />
                                 </button>
                               )}
                               {!souEu && (u.status === "desativado" ? (
                                 <button onClick={() => executar(u, "reativar")} title="Reativar"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-[#28d939] hover:bg-rise-raised transition-colors">
+                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-pos hover:bg-rise-raised transition-colors">
                                   <UserCheck size={16} />
                                 </button>
                               ) : (
                                 <button onClick={() => executar(u, "desativar")} title="Desativar"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-[#ec5d5e] hover:bg-rise-raised transition-colors">
+                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-neg hover:bg-rise-raised transition-colors">
                                   <UserX size={16} />
                                 </button>
                               ))}
@@ -321,7 +321,7 @@ export default function Usuarios() {
                   <label className="block text-rise-fg text-[13px] font-semibold mb-1.5">E-mail *</label>
                   <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="nome@risefinance.com.br" className={`${campo} ${erroCls("email")}`} />
-                  {erros.email && <p className="text-[#ec5d5e] text-[12px] mt-1">{erros.email}</p>}
+                  {erros.email && <p className="text-neg text-[12px] mt-1">{erros.email}</p>}
                 </div>
               ) : (
                 <p className="text-rise-fg-3 text-[13px]">{modal.alvo.email}</p>
@@ -331,7 +331,7 @@ export default function Usuarios() {
                 <label className="block text-rise-fg text-[13px] font-semibold mb-1.5">Nome *</label>
                 <input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })}
                   className={`${campo} ${erroCls("nome")}`} />
-                {erros.nome && <p className="text-[#ec5d5e] text-[12px] mt-1">{erros.nome}</p>}
+                {erros.nome && <p className="text-neg text-[12px] mt-1">{erros.nome}</p>}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -361,13 +361,13 @@ export default function Usuarios() {
                   {ACESSOS.map((a) => (
                     <label key={a}
                       className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-                        form.acesso === a ? "border-[#14E9BC] bg-[#14E9BC]/5" : "border-rise-line hover:border-rise-fg-4"
+                        form.acesso === a ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-fg-4"
                       }`}>
                       <input type="radio" name="acesso" checked={form.acesso === a}
-                        onChange={() => setForm({ ...form, acesso: a })} className="mt-1 accent-[#14E9BC]" />
+                        onChange={() => setForm({ ...form, acesso: a })} className="mt-1 accent-brand" />
                       <span>
                         <span className="text-rise-fg text-[14px] font-semibold flex items-center gap-1.5">
-                          {a === "admin" && <ShieldCheck size={14} className="text-[#14E9BC]" />}
+                          {a === "admin" && <ShieldCheck size={14} className="text-brand" />}
                           {ACESSO_CONFIG[a].label}
                         </span>
                         <span className="text-rise-fg-3 text-[12px]">{ACESSO_CONFIG[a].descricao}</span>
@@ -386,7 +386,7 @@ export default function Usuarios() {
                     <option value="">Selecione</option>
                     {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome.trim()}</option>)}
                   </select>
-                  {erros.departamento_acesso && <p className="text-[#ec5d5e] text-[12px] mt-1">{erros.departamento_acesso}</p>}
+                  {erros.departamento_acesso && <p className="text-neg text-[12px] mt-1">{erros.departamento_acesso}</p>}
                 </div>
               )}
 
@@ -399,7 +399,7 @@ export default function Usuarios() {
 
             <div className="flex gap-2 mt-6">
               <button onClick={salvar} disabled={salvando}
-                className="flex-1 bg-[#14E9BC] text-[#000] py-2.5 rounded-lg font-semibold text-[14px] hover:bg-[#12d4a8] transition-colors disabled:opacity-50">
+                className="flex-1 bg-inverse text-on-inverse py-2.5 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors disabled:opacity-50">
                 {salvando ? "Salvando..." : modal.modo === "convidar" ? "Enviar convite" : "Salvar"}
               </button>
               <button onClick={() => setModal(null)} disabled={salvando}

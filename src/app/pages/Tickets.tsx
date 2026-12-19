@@ -17,24 +17,24 @@ import {
 // ── Config ────────────────────────────────────────────────────────────────────
 
 const TIPO_CONFIG = {
-  incidente:  { label: "Incidente",   icon: AlertTriangle, color: "#ec5d5e" },
-  bug:        { label: "Bug",         icon: Bug,           color: "#f59e0b" },
-  solicitacao:{ label: "Solicitação", icon: Wrench,        color: "#6B8AFF" },
-  melhoria:   { label: "Melhoria",    icon: Lightbulb,     color: "#14E9BC" },
+  incidente:  { label: "Incidente",   icon: AlertTriangle, color: "#F87171" },
+  bug:        { label: "Bug",         icon: Bug,           color: "#F5A524" },
+  solicitacao:{ label: "Solicitação", icon: Wrench,        color: "#7C9CFF" },
+  melhoria:   { label: "Melhoria",    icon: Lightbulb,     color: "#4ACEAD" },
 };
 
 const STATUS_CONFIG = {
-  aberto:       { label: "Aberto",       color: "#ec5d5e" },
-  em_analise:   { label: "Em Análise",   color: "#f59e0b" },
-  em_progresso: { label: "Em Progresso", color: "#6B8AFF" },
-  resolvido:    { label: "Resolvido",    color: "#28d939" },
+  aberto:       { label: "Aberto",       color: "#F87171" },
+  em_analise:   { label: "Em Análise",   color: "#F5A524" },
+  em_progresso: { label: "Em Progresso", color: "#7C9CFF" },
+  resolvido:    { label: "Resolvido",    color: "#4ADE80" },
   fechado:      { label: "Fechado",      color: "#555"    },
 };
 
 const PRIORIDADE_CONFIG = {
-  baixa:   { label: "Baixa",    color: "#6B8AFF" },
-  media:   { label: "Média",    color: "#f59e0b" },
-  alta:    { label: "Alta",     color: "#ec5d5e" },
+  baixa:   { label: "Baixa",    color: "#7C9CFF" },
+  media:   { label: "Média",    color: "#F5A524" },
+  alta:    { label: "Alta",     color: "#F87171" },
   critica: { label: "Crítica",  color: "#ff0040" },
 };
 
@@ -141,8 +141,8 @@ export default function Tickets() {
         <div className="flex items-start justify-between mb-8">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-[#ec5d5e]/15 flex items-center justify-center">
-                <Ticket size={20} className="text-[#ec5d5e]" />
+              <div className="w-10 h-10 rounded-xl bg-neg/15 flex items-center justify-center">
+                <Ticket size={20} className="text-neg" />
               </div>
               <h1 className="font-bold text-rise-fg text-[32px]">Tickets</h1>
             </div>
@@ -154,7 +154,7 @@ export default function Tickets() {
             {usuario?.isAdmin && (
               <button
                 onClick={() => setLinksAberto(true)}
-                className="border border-rise-line text-rise-fg-2 px-4 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:border-[#14E9BC] hover:text-[#14E9BC] transition-colors"
+                className="border border-rise-line text-rise-fg-2 px-4 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:border-brand hover:text-brand transition-colors"
               >
                 <Link2 size={16} />
                 Links públicos
@@ -162,7 +162,7 @@ export default function Tickets() {
             )}
             <button
               onClick={() => setModalAberto(true)}
-              className="bg-[#14E9BC] text-[#000] px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors"
+              className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
             >
               <Plus size={18} />
               Novo Ticket
@@ -173,9 +173,9 @@ export default function Tickets() {
         {/* KPIs */}
         <div className="grid grid-cols-3 gap-4 mb-6">
           {[
-            { label: "Abertos",   value: counts.abertos,   color: "#ec5d5e" },
+            { label: "Abertos",   value: counts.abertos,   color: "#F87171" },
             { label: "Críticos",  value: counts.criticos,  color: "#ff0040" },
-            { label: "Resolvidos",value: counts.resolvidos, color: "#28d939" },
+            { label: "Resolvidos",value: counts.resolvidos, color: "#4ADE80" },
           ].map((k) => (
             <div key={k.label} className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
               <p className="text-rise-fg-4 text-[12px] mb-1">{k.label}</p>
@@ -194,7 +194,7 @@ export default function Tickets() {
             {["todos", ...Object.keys(STATUS_CONFIG)].map((s) => (
               <button key={s} onClick={() => setFiltroStatus(s)}
                 className={`px-3 py-1 rounded-lg text-[12px] font-medium transition-colors ${
-                  filtroStatus === s ? "bg-[#14E9BC]/15 border border-[#14E9BC]/40 text-[#14E9BC]" : "text-rise-fg-3 hover:text-rise-fg-2"
+                  filtroStatus === s ? "bg-brand/15 border border-brand/40 text-brand" : "text-rise-fg-3 hover:text-rise-fg-2"
                 }`}>
                 {s === "todos" ? "Todos" : STATUS_CONFIG[s as keyof typeof STATUS_CONFIG]?.label}
               </button>
@@ -205,7 +205,7 @@ export default function Tickets() {
             {["todos", ...Object.keys(TIPO_CONFIG)].map((t) => (
               <button key={t} onClick={() => setFiltroTipo(t)}
                 className={`px-3 py-1 rounded-lg text-[12px] font-medium transition-colors ${
-                  filtroTipo === t ? "bg-[#14E9BC]/15 border border-[#14E9BC]/40 text-[#14E9BC]" : "text-rise-fg-3 hover:text-rise-fg-2"
+                  filtroTipo === t ? "bg-brand/15 border border-brand/40 text-brand" : "text-rise-fg-3 hover:text-rise-fg-2"
                 }`}>
                 {t === "todos" ? "Todos tipos" : TIPO_CONFIG[t as keyof typeof TIPO_CONFIG]?.label}
               </button>
@@ -217,7 +217,7 @@ export default function Tickets() {
         {/* Board por status */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 size={24} className="text-[#14E9BC] animate-spin" />
+            <Loader2 size={24} className="text-brand animate-spin" />
           </div>
         ) : (
           <div className="flex gap-4 overflow-x-auto pb-6">
@@ -263,7 +263,7 @@ export default function Tickets() {
                         </div>
 
                         {ticket.origem === "publico" && (
-                          <span className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#6B8AFF]/15 text-[#6B8AFF] mb-1.5">
+                          <span className="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-info/15 text-info mb-1.5">
                             Externo{ticket.protocolo ? ` · ${ticket.protocolo}` : ""}
                           </span>
                         )}
@@ -306,7 +306,7 @@ export default function Tickets() {
                   value={form.titulo}
                   onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
                   placeholder="Descreva o problema ou solicitação"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none"
+                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
                 />
               </div>
 
@@ -314,14 +314,14 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Tipo</label>
                   <select value={form.tipo} onChange={(e) => setForm((f) => ({ ...f, tipo: e.target.value as TicketDB["tipo"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none">
+                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
                     {Object.entries(TIPO_CONFIG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prioridade</label>
                   <select value={form.prioridade} onChange={(e) => setForm((f) => ({ ...f, prioridade: e.target.value as TicketDB["prioridade"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none">
+                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
                     {Object.entries(PRIORIDADE_CONFIG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
                   </select>
                 </div>
@@ -331,7 +331,7 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Departamento</label>
                   <select value={form.departamento_id} onChange={(e) => setForm((f) => ({ ...f, departamento_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none">
+                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
                     <option value="">Nenhum</option>
                     {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
                   </select>
@@ -339,7 +339,7 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Responsável</label>
                   <select value={form.responsavel_id} onChange={(e) => setForm((f) => ({ ...f, responsavel_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none">
+                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -349,7 +349,7 @@ export default function Tickets() {
               <div>
                 <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prazo</label>
                 <input type="date" value={form.prazo} onChange={(e) => setForm((f) => ({ ...f, prazo: e.target.value }))}
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-[#14E9BC] focus:outline-none" />
+                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
               </div>
 
               <div>
@@ -359,7 +359,7 @@ export default function Tickets() {
                   onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
                   rows={3}
                   placeholder="Contexto adicional..."
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-[#14E9BC] focus:outline-none"
+                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none"
                 />
               </div>
             </div>
@@ -370,7 +370,7 @@ export default function Tickets() {
                 Cancelar
               </button>
               <button onClick={handleCriar} disabled={!form.titulo.trim() || salvando}
-                className="flex-1 bg-[#14E9BC] text-[#000] py-2.5 rounded-lg font-semibold text-[14px] hover:bg-[#12d4a8] transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+                className="flex-1 bg-inverse text-on-inverse py-2.5 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
                 {salvando ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
                 {salvando ? "Criando..." : "Criar Ticket"}
               </button>
@@ -408,14 +408,14 @@ export default function Tickets() {
             )}
 
             {detalhe.origem === "publico" && (
-              <div className="bg-[#6B8AFF]/10 border border-[#6B8AFF]/25 rounded-xl p-3 mb-5 text-[13px]">
-                <p className="text-[#6B8AFF] text-[11px] font-semibold mb-1">
+              <div className="bg-info/10 border border-info/25 rounded-xl p-3 mb-5 text-[13px]">
+                <p className="text-info text-[11px] font-semibold mb-1">
                   Solicitação externa{detalhe.protocolo ? ` · protocolo ${detalhe.protocolo}` : ""}
                 </p>
                 <p className="text-rise-fg font-semibold">{detalhe.solicitante_nome ?? "—"}</p>
                 {detalhe.solicitante_email && (
                   <a href={`mailto:${detalhe.solicitante_email}?subject=${encodeURIComponent(`[${detalhe.protocolo ?? "RiseOS"}] ${detalhe.titulo}`)}`}
-                    className="text-[#14E9BC] hover:underline">
+                    className="text-brand hover:underline">
                     {detalhe.solicitante_email}
                   </a>
                 )}
@@ -429,7 +429,7 @@ export default function Tickets() {
                 { label: "Status",      value: STATUS_CONFIG[detalhe.status]?.label,          color: STATUS_CONFIG[detalhe.status]?.color },
                 { label: "Prioridade",  value: PRIORIDADE_CONFIG[detalhe.prioridade]?.label,  color: PRIORIDADE_CONFIG[detalhe.prioridade]?.color },
                 { label: "Responsável", value: detalhe.responsavel?.nome ?? "—",              color: "#eee" },
-                { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "#bdbdbd" },
+                { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "#8A8A8A" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
                   <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
@@ -459,14 +459,14 @@ export default function Tickets() {
             <div className="flex gap-3">
               {detalhe.status !== "fechado" && detalhe.status !== "resolvido" && (
                 <button onClick={() => avancarStatus(detalhe)}
-                  className="flex-1 bg-[#6B8AFF]/15 border border-[#6B8AFF]/30 text-[#6B8AFF] py-2.5 rounded-lg text-[13px] font-semibold hover:bg-[#6B8AFF]/25 transition-colors flex items-center justify-center gap-2">
+                  className="flex-1 bg-info/15 border border-info/30 text-info py-2.5 rounded-lg text-[13px] font-semibold hover:bg-info/25 transition-colors flex items-center justify-center gap-2">
                   <ChevronRight size={15} />
                   Avançar Status
                 </button>
               )}
               {(detalhe.status === "resolvido" || detalhe.status === "em_progresso") && (
                 <button onClick={() => handleFechar(detalhe.id)}
-                  className="flex-1 bg-[#28d939]/15 border border-[#28d939]/30 text-[#28d939] py-2.5 rounded-lg text-[13px] font-semibold hover:bg-[#28d939]/25 transition-colors flex items-center justify-center gap-2">
+                  className="flex-1 bg-pos/15 border border-pos/30 text-pos py-2.5 rounded-lg text-[13px] font-semibold hover:bg-pos/25 transition-colors flex items-center justify-center gap-2">
                   <CheckCircle2 size={15} />
                   Fechar Ticket
                 </button>

@@ -73,7 +73,7 @@ export function CampoMencao({ value, onChange, alvos, onSubmit, placeholder, row
         onKeyDown={onKeyDown}
         onBlur={() => setTimeout(() => setFechado(true), 150)}
         onFocus={() => setFechado(false)}
-        className={className ?? "w-full bg-rise-raised border border-rise-line rounded-lg p-4 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none resize-none"}
+        className={className ?? "w-full bg-rise-raised border border-rise-line rounded-lg p-4 text-rise-fg text-[14px] focus:border-brand focus:outline-none resize-none"}
       />
       {sugestoes.length > 0 && (
         <div className="absolute left-0 right-0 bottom-full mb-1 z-30 bg-rise-surface border border-rise-line rounded-lg shadow-xl overflow-hidden max-w-sm">
@@ -82,12 +82,12 @@ export function CampoMencao({ value, onChange, alvos, onSubmit, placeholder, row
               key={`${a.tipo}-${a.id}`}
               type="button"
               onMouseDown={(e) => { e.preventDefault(); escolher(a); }}
-              className={`w-full flex items-center gap-2 px-3 py-2 text-left text-[13px] ${i === indice ? "bg-rise-raised text-[#14E9BC]" : "text-rise-fg hover:bg-rise-raised"}`}
+              className={`w-full flex items-center gap-2 px-3 py-2 text-left text-[13px] ${i === indice ? "bg-rise-raised text-brand" : "text-rise-fg hover:bg-rise-raised"}`}
             >
               {a.tipo === "departamento" ? (
-                <span className="w-6 h-6 rounded-md bg-[#6B8AFF]/20 text-[#6B8AFF] flex items-center justify-center"><Users size={13} /></span>
+                <span className="w-6 h-6 rounded-md bg-info/20 text-info flex items-center justify-center"><Users size={13} /></span>
               ) : (
-                <span className="w-6 h-6 rounded-full bg-[#14E9BC]/20 text-[#14E9BC] flex items-center justify-center text-[11px] font-semibold">
+                <span className="w-6 h-6 rounded-full bg-brand/20 text-brand flex items-center justify-center text-[11px] font-semibold">
                   {a.nome.charAt(0).toUpperCase()}
                 </span>
               )}
@@ -107,7 +107,7 @@ export function TextoComMencoes({ texto, alvos, className }: { texto: string; al
     <p className={className}>
       {separarMencoes(texto, alvos).map((t, i) =>
         t.alvo ? (
-          <span key={i} className={t.alvo.tipo === "departamento" ? "text-[#6B8AFF] font-medium" : "text-[#14E9BC] font-medium"}>
+          <span key={i} className={t.alvo.tipo === "departamento" ? "text-info font-medium" : "text-brand font-medium"}>
             {t.texto}
           </span>
         ) : (

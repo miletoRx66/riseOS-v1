@@ -8,15 +8,15 @@ import { Plus, Filter, List } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
-  "planejamento":  { label: "Planejamento",  color: "#6B8AFF" },
-  "em-andamento":  { label: "Em Andamento",  color: "#28d939" },
-  "concluido":     { label: "Concluído",     color: "#bdbdbd" },
+  "planejamento":  { label: "Planejamento",  color: "#7C9CFF" },
+  "em-andamento":  { label: "Em Andamento",  color: "#4ADE80" },
+  "concluido":     { label: "Concluído",     color: "#8A8A8A" },
 };
 
 const PRIORIDADE_COLOR: Record<string, string> = {
-  alta:  "#ec5d5e",
-  media: "#f59e0b",
-  baixa: "#6B8AFF",
+  alta:  "#F87171",
+  media: "#F5A524",
+  baixa: "#7C9CFF",
 };
 
 function formatarData(data: string) {
@@ -125,7 +125,7 @@ export default function TarefasKanban() {
               Todas as Tarefas
             </Link>
             <Link to="/tarefas/nova">
-              <button className="bg-[#14E9BC] text-[#000] px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-[#12d4a8] transition-colors">
+              <button className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
                 <Plus size={18} />
                 Nova Tarefa
               </button>
@@ -151,7 +151,7 @@ export default function TarefasKanban() {
               onClick={() => setFiltroStatus(opt.value)}
               className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
                 filtroStatus === opt.value
-                  ? "bg-[#14E9BC]/15 border border-[#14E9BC]/40 text-[#14E9BC]"
+                  ? "bg-brand/15 border border-brand/40 text-brand"
                   : "text-rise-fg-3 hover:text-rise-fg-2"
               }`}
             >
@@ -222,7 +222,7 @@ export default function TarefasKanban() {
                 {/* Drop zone */}
                 <div
                   className={`flex-1 space-y-2.5 min-h-[180px] rounded-xl p-2 transition-colors ${
-                    isOver ? "bg-[#14E9BC]/5 ring-1 ring-[#14E9BC]/25" : ""
+                    isOver ? "bg-brand/5 ring-1 ring-brand/25" : ""
                   }`}
                 >
                   {deptTarefas.length > 0 ? (
@@ -239,7 +239,7 @@ export default function TarefasKanban() {
                     <div
                       className={`border border-dashed rounded-xl p-6 text-center transition-colors ${
                         isOver
-                          ? "border-[#14E9BC]/40 bg-[#14E9BC]/5"
+                          ? "border-brand/40 bg-brand/5"
                           : "border-rise-line-2"
                       }`}
                     >
@@ -271,7 +271,7 @@ export default function TarefasKanban() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-[#555]" />
+                    <div className="w-3 h-3 rounded-full bg-rise-fg-4" />
                     <span className="text-rise-fg-4 font-semibold text-[14px]">Sem Área</span>
                   </div>
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rise-subtle text-rise-fg-4">
@@ -281,7 +281,7 @@ export default function TarefasKanban() {
               </div>
               <div
                 className={`flex-1 space-y-2.5 min-h-[180px] rounded-xl p-2 transition-colors ${
-                  dragOverDept === "__sem_dept__" ? "bg-[#ffffff08] ring-1 ring-[#555]/25" : ""
+                  dragOverDept === "__sem_dept__" ? "bg-rise-hover ring-1 ring-rise-fg-4/25" : ""
                 }`}
               >
                 {semDept.map((tarefa) => (
@@ -346,7 +346,7 @@ function KanbanCard({
           </div>
 
           {/* Título */}
-          <h4 className="text-rise-fg text-[13px] font-semibold leading-snug mb-3 group-hover:text-[#14E9BC] transition-colors line-clamp-2">
+          <h4 className="text-rise-fg text-[13px] font-semibold leading-snug mb-3 group-hover:text-brand transition-colors line-clamp-2">
             {tarefa.titulo}
           </h4>
 
@@ -355,11 +355,11 @@ function KanbanCard({
             <div className="mb-3">
               <div className="flex justify-between items-center mb-1">
                 <span className="text-rise-fg-4 text-[10px]">Progresso</span>
-                <span className="text-[#14E9BC] text-[10px] font-semibold">{tarefa.progresso}%</span>
+                <span className="text-brand text-[10px] font-semibold">{tarefa.progresso}%</span>
               </div>
               <div className="w-full bg-rise-raised rounded-full h-1">
                 <div
-                  className="bg-[#14E9BC] h-1 rounded-full"
+                  className="bg-brand h-1 rounded-full"
                   style={{ width: `${tarefa.progresso}%` }}
                 />
               </div>
@@ -369,8 +369,8 @@ function KanbanCard({
           {/* Footer */}
           <div className="flex items-center justify-between pt-2.5 border-t border-rise-raised">
             <div className="flex items-center gap-1.5">
-              <div className="w-5 h-5 rounded-full bg-[#14E9BC]/15 flex items-center justify-center">
-                <span className="text-[#14E9BC] text-[9px] font-bold">
+              <div className="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center">
+                <span className="text-brand text-[9px] font-bold">
                   {tarefa.responsavel?.nome?.charAt(0) ?? "?"}
                 </span>
               </div>
@@ -380,7 +380,7 @@ function KanbanCard({
             </div>
             {tarefa.prazo && (
               <span
-                className={`text-[10px] font-medium ${atrasada ? "text-[#ec5d5e]" : "text-rise-fg-3"}`}
+                className={`text-[10px] font-medium ${atrasada ? "text-neg" : "text-rise-fg-3"}`}
               >
                 {atrasada ? "⚠ " : ""}{formatarData(tarefa.prazo)}
               </span>

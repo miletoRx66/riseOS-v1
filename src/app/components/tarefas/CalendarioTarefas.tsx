@@ -7,9 +7,9 @@ import { gradeDoMes, isoLocal } from "../../../lib/calendario";
 const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const COR_STATUS: Record<string, string> = {
-  planejamento: "#6B8AFF",
-  "em-andamento": "#28d939",
-  pausado: "#f59e0b",
+  planejamento: "#7C9CFF",
+  "em-andamento": "#4ADE80",
+  pausado: "#F5A524",
   concluido: "#8a8a8a",
 };
 const MAX_POR_DIA = 3;
@@ -45,14 +45,14 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
     <div className="bg-rise-surface border border-rise-line rounded-lg p-5 mb-8">
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div className="flex items-center gap-2">
-          <button onClick={() => mudarMes(-1)} className="w-8 h-8 rounded-lg border border-rise-line flex items-center justify-center text-rise-fg-2 hover:text-[#14E9BC]" aria-label="Mês anterior">
+          <button onClick={() => mudarMes(-1)} className="w-8 h-8 rounded-lg border border-rise-line flex items-center justify-center text-rise-fg-2 hover:text-brand" aria-label="Mês anterior">
             <ChevronLeft size={16} />
           </button>
           <h3 className="text-rise-fg font-semibold text-[16px] min-w-[160px] text-center">{MESES[mes]} {ano}</h3>
-          <button onClick={() => mudarMes(1)} className="w-8 h-8 rounded-lg border border-rise-line flex items-center justify-center text-rise-fg-2 hover:text-[#14E9BC]" aria-label="Próximo mês">
+          <button onClick={() => mudarMes(1)} className="w-8 h-8 rounded-lg border border-rise-line flex items-center justify-center text-rise-fg-2 hover:text-brand" aria-label="Próximo mês">
             <ChevronRight size={16} />
           </button>
-          <button onClick={() => { setAno(hoje.getFullYear()); setMes(hoje.getMonth()); }} className="ml-2 text-[12px] text-[#14E9BC] hover:underline">
+          <button onClick={() => { setAno(hoje.getFullYear()); setMes(hoje.getMonth()); }} className="ml-2 text-[12px] text-brand hover:underline">
             Hoje
           </button>
         </div>
@@ -79,13 +79,13 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
             <div
               key={d.iso}
               className={`min-h-[96px] rounded-md p-1.5 border ${
-                d.iso === hojeIso ? "border-[#14E9BC]" : atrasadoNoDia ? "border-[#ec5d5e]/40" : "border-rise-line"
+                d.iso === hojeIso ? "border-brand" : atrasadoNoDia ? "border-neg/40" : "border-rise-line"
               } ${d.doMes ? "bg-rise-raised" : "bg-rise-bg opacity-50"}`}
             >
-              <div className={`text-right text-[11px] mb-1 ${d.iso === hojeIso ? "text-[#14E9BC] font-bold" : "text-rise-fg-3"}`}>{d.dia}</div>
+              <div className={`text-right text-[11px] mb-1 ${d.iso === hojeIso ? "text-brand font-bold" : "text-rise-fg-3"}`}>{d.dia}</div>
               <div className="space-y-0.5">
                 {visiveis.map((t) => {
-                  const cor = COR_STATUS[t.status] ?? "#6B8AFF";
+                  const cor = COR_STATUS[t.status] ?? "#7C9CFF";
                   return (
                     <Link
                       key={t.id}
@@ -99,7 +99,7 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
                   );
                 })}
                 {lista.length > MAX_POR_DIA && (
-                  <button onClick={() => setDiaAberto(aberto ? null : d.iso)} className="text-[10px] text-rise-fg-3 hover:text-[#14E9BC] px-1">
+                  <button onClick={() => setDiaAberto(aberto ? null : d.iso)} className="text-[10px] text-rise-fg-3 hover:text-brand px-1">
                     {aberto ? "menos" : `+${lista.length - MAX_POR_DIA} mais`}
                   </button>
                 )}

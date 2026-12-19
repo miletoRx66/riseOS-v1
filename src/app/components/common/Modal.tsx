@@ -43,7 +43,7 @@ export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) 
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-rise-line">
-          <h2 className="font-['Inter:Semi_Bold',sans-serif] font-semibold text-rise-fg text-[20px]">
+          <h2 className="font-semibold text-rise-fg text-[20px]">
             {title}
           </h2>
           <button

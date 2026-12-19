@@ -48,8 +48,8 @@ export default function Login() {
     <div className="min-h-screen bg-rise-bg flex items-center justify-center p-4">
       {/* Background Pattern */}
       <div className="absolute inset-0 overflow-hidden opacity-5">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#14E9BC] rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#28d939] rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pos rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-md relative z-10">
@@ -57,8 +57,8 @@ export default function Login() {
           {/* Logo */}
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#14E9BC] to-[#28d939] rounded-xl flex items-center justify-center">
-                <span className="font-bold text-[#000] text-[24px]">R</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-xl flex items-center justify-center">
+                <span className="font-bold text-on-inverse text-[24px]">R</span>
               </div>
               <span className="font-bold text-rise-fg text-[28px]">Rise Admin</span>
             </div>
@@ -85,7 +85,7 @@ export default function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seu@risefinance.com.br"
                   required
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none transition-colors"
+                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
                   disabled={carregando}
                 />
               </div>
@@ -99,7 +99,7 @@ export default function Login() {
                 </label>
                 <Link
                   to="/esqueceu-senha"
-                  className="text-[#14E9BC] text-[12px] hover:opacity-80 transition-opacity"
+                  className="text-brand text-[12px] hover:opacity-80 transition-opacity"
                 >
                   Esqueceu sua senha?
                 </Link>
@@ -112,7 +112,7 @@ export default function Login() {
                   onChange={(e) => setSenha(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-12 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none transition-colors"
+                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-12 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
                   disabled={carregando}
                 />
                 <button
@@ -128,17 +128,17 @@ export default function Login() {
 
             {/* Erro */}
             {erro && (
-              <div className="bg-[#ec5d5e]/10 border border-[#ec5d5e]/40 rounded-lg p-3 flex items-center gap-3">
-                <AlertCircle size={18} className="text-[#ec5d5e] flex-shrink-0" />
-                <p className="text-[#ec5d5e] text-[13px]">{erro}</p>
+              <div className="bg-neg/10 border border-neg/40 rounded-lg p-3 flex items-center gap-3">
+                <AlertCircle size={18} className="text-neg flex-shrink-0" />
+                <p className="text-neg text-[13px]">{erro}</p>
               </div>
             )}
 
             {/* Sucesso */}
             {sucesso && (
-              <div className="bg-[#28d939]/10 border border-[#28d939]/40 rounded-lg p-3 flex items-center gap-3">
-                <CheckCircle size={18} className="text-[#28d939] flex-shrink-0" />
-                <p className="text-[#28d939] text-[13px]">Login realizado! Redirecionando...</p>
+              <div className="bg-pos/10 border border-pos/40 rounded-lg p-3 flex items-center gap-3">
+                <CheckCircle size={18} className="text-pos flex-shrink-0" />
+                <p className="text-pos text-[13px]">Login realizado! Redirecionando...</p>
               </div>
             )}
 
@@ -146,7 +146,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={carregando || sucesso}
-              className="w-full bg-gradient-to-r from-[#14E9BC] to-[#28d939] text-[#000] py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-brand to-pos text-on-inverse py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {carregando ? "Entrando..." : sucesso ? "Sucesso!" : "Entrar"}
             </button>

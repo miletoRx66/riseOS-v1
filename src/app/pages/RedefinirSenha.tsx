@@ -100,7 +100,7 @@ export default function RedefinirSenha() {
   if (verificando) {
     return (
       <div className="min-h-screen bg-rise-bg flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-[#14E9BC] border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-brand border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -108,24 +108,24 @@ export default function RedefinirSenha() {
   return (
     <div className="min-h-screen bg-rise-bg flex items-center justify-center p-4">
       <div className="absolute inset-0 overflow-hidden opacity-5">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#14E9BC] rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#28d939] rounded-full blur-3xl" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pos rounded-full blur-3xl" />
       </div>
 
       <div className="w-full max-w-md relative z-10">
         <div className="bg-rise-surface border border-rise-line rounded-2xl p-8">
           {/* Logo */}
           <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#14E9BC] to-[#28d939] rounded-xl flex items-center justify-center">
-              <span className="font-bold text-[#000] text-[20px]">R</span>
+            <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded-xl flex items-center justify-center">
+              <span className="font-bold text-on-inverse text-[20px]">R</span>
             </div>
             <span className="font-bold text-rise-fg text-[22px]">Rise Admin</span>
           </div>
 
           {sucesso ? (
             <div className="text-center">
-              <div className="w-16 h-16 bg-[#28d939]/10 border border-[#28d939]/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-[#28d939]" />
+              <div className="w-16 h-16 bg-pos/10 border border-pos/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle size={32} className="text-pos" />
               </div>
               <h2 className="text-rise-fg text-[22px] font-bold mb-2">Senha redefinida!</h2>
               <p className="text-rise-fg-2 text-[14px]">
@@ -134,8 +134,8 @@ export default function RedefinirSenha() {
             </div>
           ) : !sessaoValida ? (
             <div className="text-center">
-              <div className="w-16 h-16 bg-[#ec5d5e]/10 border border-[#ec5d5e]/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <AlertCircle size={32} className="text-[#ec5d5e]" />
+              <div className="w-16 h-16 bg-neg/10 border border-neg/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <AlertCircle size={32} className="text-neg" />
               </div>
               <h2 className="text-rise-fg text-[22px] font-bold mb-2">Link inválido</h2>
               <p className="text-rise-fg-2 text-[14px] mb-6">
@@ -143,7 +143,7 @@ export default function RedefinirSenha() {
               </p>
               <button
                 onClick={() => navigate("/esqueceu-senha")}
-                className="w-full bg-gradient-to-r from-[#14E9BC] to-[#28d939] text-[#000] py-3 rounded-lg font-semibold text-[14px] hover:opacity-90 transition-opacity"
+                className="w-full bg-gradient-to-r from-brand to-pos text-on-inverse py-3 rounded-lg font-semibold text-[14px] hover:opacity-90 transition-opacity"
               >
                 Solicitar novo link
               </button>
@@ -168,7 +168,7 @@ export default function RedefinirSenha() {
                       onChange={(e) => setNovaSenha(e.target.value)}
                       placeholder="Mínimo 8 caracteres"
                       required
-                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-12 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none transition-colors"
+                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-12 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
                     />
                     <button
                       type="button"
@@ -192,7 +192,7 @@ export default function RedefinirSenha() {
                       onChange={(e) => setConfirmarSenha(e.target.value)}
                       placeholder="Repita a nova senha"
                       required
-                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-[#14E9BC] focus:outline-none transition-colors"
+                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
                     />
                   </div>
                 </div>
@@ -206,10 +206,10 @@ export default function RedefinirSenha() {
                           key={i}
                           className={`h-1 flex-1 rounded-full transition-colors ${
                             novaSenha.length >= i * 3
-                              ? i <= 1 ? "bg-[#ec5d5e]"
-                              : i <= 2 ? "bg-[#f59e0b]"
-                              : i <= 3 ? "bg-[#14E9BC]"
-                              : "bg-[#28d939]"
+                              ? i <= 1 ? "bg-neg"
+                              : i <= 2 ? "bg-warn"
+                              : i <= 3 ? "bg-brand"
+                              : "bg-pos"
                               : "bg-rise-line"
                           }`}
                         />
@@ -222,16 +222,16 @@ export default function RedefinirSenha() {
                 )}
 
                 {erro && (
-                  <div className="bg-[#ec5d5e]/10 border border-[#ec5d5e]/40 rounded-lg p-3 flex items-center gap-2">
-                    <AlertCircle size={16} className="text-[#ec5d5e] flex-shrink-0" />
-                    <p className="text-[#ec5d5e] text-[13px]">{erro}</p>
+                  <div className="bg-neg/10 border border-neg/40 rounded-lg p-3 flex items-center gap-2">
+                    <AlertCircle size={16} className="text-neg flex-shrink-0" />
+                    <p className="text-neg text-[13px]">{erro}</p>
                   </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={carregando || !novaSenha || !confirmarSenha}
-                  className="w-full bg-gradient-to-r from-[#14E9BC] to-[#28d939] text-[#000] py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-gradient-to-r from-brand to-pos text-on-inverse py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {carregando ? "Salvando..." : "Salvar nova senha"}
                 </button>

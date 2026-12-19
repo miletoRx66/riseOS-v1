@@ -2,9 +2,9 @@ import { useState } from "react";
 import type { Confianca, KrSnapshotDB } from "../../../lib/services/okrs";
 
 export const CONFIANCA: Record<Confianca, { rotulo: string; cor: string }> = {
-  alta: { rotulo: "Confiança alta", cor: "#28d939" },
-  media: { rotulo: "Confiança média", cor: "#f59e0b" },
-  baixa: { rotulo: "Confiança baixa", cor: "#ec5d5e" },
+  alta: { rotulo: "Confiança alta", cor: "#4ADE80" },
+  media: { rotulo: "Confiança média", cor: "#F5A524" },
+  baixa: { rotulo: "Confiança baixa", cor: "#F87171" },
 };
 
 function dataHora(iso: string): string {

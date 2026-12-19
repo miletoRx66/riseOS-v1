@@ -100,10 +100,10 @@ export function MainLayout() {
       {/* Logo */}
       <div className="p-6 border-b border-rise-line flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#14E9BC] to-[#28d939] rounded-lg flex items-center justify-center">
-            <span className="font-['Inter:Bold',sans-serif] font-bold text-[#000] text-[16px]">R</span>
+          <div className="w-8 h-8 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center">
+            <span className="font-bold text-on-inverse text-[16px]">R</span>
           </div>
-          <span className="font-['Inter:Bold',sans-serif] font-bold text-rise-fg text-[18px]">Rise Admin</span>
+          <span className="font-bold text-rise-fg text-[18px]">Rise Admin</span>
         </div>
         {/* Fechar drawer (mobile) */}
         <button
@@ -123,10 +123,10 @@ export function MainLayout() {
             className="w-10 h-10 rounded-full bg-rise-line flex-shrink-0"
           />
           <div className="flex-1 min-w-0">
-            <p className="font-['Inter:Semi_Bold',sans-serif] text-rise-fg text-[14px] truncate">
+            <p className="font-semibold text-rise-fg text-[14px] truncate">
               {usuario?.nome || "Admin Rise"}
             </p>
-            <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px] truncate">
+            <p className="font-normal text-rise-fg-2 text-[12px] truncate">
               {usuario?.cargo || "Administrador"}
             </p>
           </div>
@@ -134,10 +134,10 @@ export function MainLayout() {
 
         <button
           onClick={handleLogout}
-          className="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-[#ec5d5e] hover:bg-rise-raised transition-colors border border-rise-line hover:border-[#ec5d5e]/40"
+          className="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-neg hover:bg-rise-raised transition-colors border border-rise-line hover:border-neg/40"
         >
           <LogOut size={16} />
-          <span className="font-['Inter:Medium',sans-serif] text-[13px]">Sair</span>
+          <span className="font-medium text-[13px]">Sair</span>
         </button>
       </div>
 
@@ -154,17 +154,17 @@ export function MainLayout() {
                 to={item.path}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                   active
-                    ? "bg-rise-raised text-[#14E9BC] border border-[#14E9BC]/30"
+                    ? "bg-rise-raised text-brand border border-brand/30"
                     : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
                 }`}
               >
                 <div className="relative flex-shrink-0">
                   <Icon size={20} />
                   {item.path === "/mensagens" && hasUnread && (
-                    <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#ec5d5e] rounded-full" />
+                    <span className="absolute -top-1 -right-1 w-2 h-2 bg-neg rounded-full" />
                   )}
                 </div>
-                <span className="font-['Inter:Medium',sans-serif] font-medium text-[14px]">
+                <span className="font-medium text-[14px]">
                   {item.label}
                 </span>
               </Link>
@@ -180,19 +180,19 @@ export function MainLayout() {
           to="/perfil"
           className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
             isActive("/perfil")
-              ? "bg-rise-raised text-[#14E9BC] border border-[#14E9BC]/30"
+              ? "bg-rise-raised text-brand border border-brand/30"
               : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
           }`}
         >
           <UserCircle size={20} />
-          <span className="font-['Inter:Medium',sans-serif] font-medium text-[14px]">Meu Perfil</span>
+          <span className="font-medium text-[14px]">Meu Perfil</span>
         </Link>
         <button
           onClick={toggleTheme}
           className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg transition-colors"
         >
           {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-          <span className="font-['Inter:Medium',sans-serif] font-medium text-[14px]">
+          <span className="font-medium text-[14px]">
             {theme === "dark" ? "Modo Claro" : "Modo Escuro"}
           </span>
         </button>
@@ -238,8 +238,8 @@ export function MainLayout() {
             <Menu size={22} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-gradient-to-br from-[#14E9BC] to-[#28d939] rounded flex items-center justify-center">
-              <span className="font-bold text-[#000] text-[11px]">R</span>
+            <div className="w-6 h-6 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center">
+              <span className="font-bold text-on-inverse text-[11px]">R</span>
             </div>
             <span className="font-bold text-rise-fg text-[15px]">Rise Admin</span>
           </div>

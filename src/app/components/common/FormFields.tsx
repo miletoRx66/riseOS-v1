@@ -11,27 +11,27 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-2">
         {label && (
-          <label className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+          <label className="font-medium text-rise-fg text-[14px]">
             {label}
-            {props.required && <span className="text-[#ec5d5e] ml-1">*</span>}
+            {props.required && <span className="text-neg ml-1">*</span>}
           </label>
         )}
         <input
           ref={ref}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] transition-colors focus:outline-none ${
+          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none ${
             error
-              ? "border-[#ec5d5e] focus:border-[#ec5d5e]"
-              : "border-rise-line focus:border-[#14E9BC]"
+              ? "border-neg focus:border-neg"
+              : "border-rise-line focus:border-brand"
           } ${className}`}
           {...props}
         />
         {error && (
-          <p className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[12px]">
+          <p className="font-normal text-neg text-[12px]">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+          <p className="font-normal text-rise-fg-2 text-[12px]">
             {helperText}
           </p>
         )}
@@ -54,28 +54,28 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     return (
       <div className="flex flex-col gap-2">
         {label && (
-          <label className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+          <label className="font-medium text-rise-fg text-[14px]">
             {label}
-            {props.required && <span className="text-[#ec5d5e] ml-1">*</span>}
+            {props.required && <span className="text-neg ml-1">*</span>}
           </label>
         )}
         <textarea
           ref={ref}
           rows={rows}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] transition-colors focus:outline-none resize-none ${
+          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none resize-none ${
             error
-              ? "border-[#ec5d5e] focus:border-[#ec5d5e]"
-              : "border-rise-line focus:border-[#14E9BC]"
+              ? "border-neg focus:border-neg"
+              : "border-rise-line focus:border-brand"
           } ${className}`}
           {...props}
         />
         {error && (
-          <p className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[12px]">
+          <p className="font-normal text-neg text-[12px]">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+          <p className="font-normal text-rise-fg-2 text-[12px]">
             {helperText}
           </p>
         )}
@@ -98,17 +98,17 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="flex flex-col gap-2">
         {label && (
-          <label className="font-['Inter:Medium',sans-serif] text-rise-fg text-[14px]">
+          <label className="font-medium text-rise-fg text-[14px]">
             {label}
-            {props.required && <span className="text-[#ec5d5e] ml-1">*</span>}
+            {props.required && <span className="text-neg ml-1">*</span>}
           </label>
         )}
         <select
           ref={ref}
-          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-['Inter:Regular',sans-serif] text-[14px] transition-colors focus:outline-none ${
+          className={`bg-rise-raised border rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] transition-colors focus:outline-none ${
             error
-              ? "border-[#ec5d5e] focus:border-[#ec5d5e]"
-              : "border-rise-line focus:border-[#14E9BC]"
+              ? "border-neg focus:border-neg"
+              : "border-rise-line focus:border-brand"
           } ${className}`}
           {...props}
         >
@@ -119,12 +119,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           ))}
         </select>
         {error && (
-          <p className="font-['Inter:Regular',sans-serif] text-[#ec5d5e] text-[12px]">
+          <p className="font-normal text-neg text-[12px]">
             {error}
           </p>
         )}
         {helperText && !error && (
-          <p className="font-['Inter:Regular',sans-serif] text-rise-fg-2 text-[12px]">
+          <p className="font-normal text-rise-fg-2 text-[12px]">
             {helperText}
           </p>
         )}
