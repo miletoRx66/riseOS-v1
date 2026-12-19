@@ -36,9 +36,9 @@ function tempoRelativo(iso: string): string {
   return new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
 }
 
-interface Props { userId: string; recolhido?: boolean }
+interface Props { userId: string }
 
-export function NotificacoesBell({ userId, recolhido = false }: Props) {
+export function NotificacoesBell({ userId }: Props) {
   const navigate = useNavigate();
   const [notifs, setNotifs]       = useState<NotificacaoDB[]>([]);
   const [open, setOpen]           = useState(false);
@@ -99,31 +99,28 @@ export function NotificacoesBell({ userId, recolhido = false }: Props) {
 
   return (
     <div className="relative" ref={panelRef}>
-      {/* Botão do sino */}
+      {/* Botão do sino (barra superior) */}
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
-        title={recolhido ? "Notificações" : undefined}
-        aria-label="Notificações"
-        className={`w-full flex items-center gap-3 ${recolhido ? "justify-center px-0" : "px-4"} py-3 rounded-lg transition-colors ${
-          open
-            ? "bg-rise-raised text-brand border border-brand/30"
-            : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
+        title="Notificações"
+        aria-label={unreadCount > 0 ? `Notificações (${unreadCount} não lidas)` : "Notificações"}
+        aria-expanded={open}
+        className={`relative size-[34px] rounded-[8px] grid place-items-center transition-colors ${
+          open ? "bg-rise-hover text-rise-fg" : "text-rise-fg-2 hover:bg-rise-hover hover:text-rise-fg"
         }`}
       >
-        <div className="relative">
-          <Bell size={20} />
-          {unreadCount > 0 && (
-            <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 bg-neg text-white text-[9px] font-bold rounded-full flex items-center justify-center px-0.5 leading-none">
-              {unreadCount > 9 ? "9+" : unreadCount}
-            </span>
-          )}
-        </div>
-        {!recolhido && <span className="font-medium text-[14px]">Notificações</span>}
+        <Bell size={18} />
+        {unreadCount > 0 && (
+          <span className="absolute top-1 right-1 min-w-[15px] h-[15px] bg-neg text-white text-[9px] font-bold rounded-full flex items-center justify-center px-1 leading-none ring-2 ring-rise-bg num">
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </span>
+        )}
       </button>
 
       {/* Painel */}
       {open && (
-        <div className="absolute left-full bottom-0 ml-2 w-[360px] bg-rise-surface border border-rise-line rounded-xl shadow-2xl z-50 overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-[min(380px,calc(100vw-24px))] bg-rise-surface border border-rise-line-3 rounded-[12px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)] z-50 overflow-hidden">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-rise-line">
             <div className="flex items-center gap-2">

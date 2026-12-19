@@ -106,7 +106,7 @@ export default function TarefasKanban() {
   const semDept = getSemDept();
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-full mx-auto">
 
         {/* Header */}

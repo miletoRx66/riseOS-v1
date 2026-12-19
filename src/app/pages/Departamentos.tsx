@@ -82,7 +82,7 @@ export default function Departamentos() {
   };
 
   return (
-    <div className="min-h-screen bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-8">

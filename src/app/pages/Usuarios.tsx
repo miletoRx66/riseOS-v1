@@ -186,7 +186,7 @@ export default function Usuarios() {
   const erroCls = (k: string) => (erros[k] ? "border-neg" : "border-rise-line");
 
   return (
-    <div className="min-h-screen bg-rise-bg p-4 md:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-4 md:p-8">
       <div className="max-w-[1200px] mx-auto">
         <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
           <div>

@@ -62,7 +62,7 @@ export default function TarefasRecorrencias() {
     new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
         <div className="mb-6">
           <Link

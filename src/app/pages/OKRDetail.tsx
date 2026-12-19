@@ -16,6 +16,7 @@ import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { ArrowLeft, Target, Calendar, User, Trash2, MessageCircle, Send } from "lucide-react";
+import { useTituloPagina } from "../context/TituloPaginaContext";
 
 interface CheckinEmEdicao {
   krId: string;
@@ -32,6 +33,7 @@ function msgErro(e: unknown): string {
 export default function OKRDetail() {
   const { id } = useParams();
   const [okr, setOkr] = useState<OkrDB | null>(null);
+  useTituloPagina(okr?.titulo);
   const [dept, setDept] = useState<DepartamentoDB | null>(null);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [usuarios, setUsuarios] = useState<UsuarioDB[]>([]);
@@ -172,7 +174,7 @@ export default function OKRDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2">Carregando...</p>
       </div>
     );
@@ -180,7 +182,7 @@ export default function OKRDetail() {
 
   if (!okr) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[18px]">OKR não encontrado</p>
       </div>
     );
@@ -189,7 +191,7 @@ export default function OKRDetail() {
   const cor = dept?.cor ?? "var(--rise-brand)";
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[900px] mx-auto">
         {/* Back */}
         <Link

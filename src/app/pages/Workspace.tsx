@@ -20,6 +20,7 @@ import { WorkspaceFormularios } from "../components/workspace/WorkspaceFormulari
 import { WorkspaceDocumentos } from "../components/workspace/WorkspaceDocumentos";
 import { WorkspaceAutomacoes } from "../components/workspace/WorkspaceAutomacoes";
 import { WorkspaceObjetivos } from "../components/workspace/WorkspaceObjetivos";
+import { useTituloPagina } from "../context/TituloPaginaContext";
 
 type TabType = "overview" | "formularios" | "documentos" | "automacoes" | "objetivos";
 
@@ -29,6 +30,7 @@ export default function Workspace() {
   const { usuario, podeEditar, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<TabType>("overview");
   const [departamento, setDepartamento] = useState<DepartamentoComStats | null>(null);
+  useTituloPagina(departamento?.nome);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function Workspace() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[16px]">Carregando...</p>
       </div>
     );
@@ -55,7 +57,7 @@ export default function Workspace() {
 
   if (!departamento) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <div className="text-center">
           <AlertCircle size={48} className="text-neg mx-auto mb-4" />
           <p className="text-rise-fg-2 text-[18px]">Departamento não encontrado</p>
@@ -73,7 +75,7 @@ export default function Workspace() {
   ];
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-8">

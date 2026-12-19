@@ -307,7 +307,7 @@ export default function Messages() {
   const gruposMensagens = agruparMensagensPorData(mensagens);
 
   return (
-    <div className="h-screen bg-rise-bg flex overflow-hidden">
+    <div className="h-[calc(100dvh-3.5rem)] bg-rise-bg flex overflow-hidden">
       {/* Sidebar */}
       <div className="w-[300px] bg-rise-surface border-r border-rise-line flex flex-col flex-shrink-0">
         <div className="p-4 border-b border-rise-line">

@@ -61,7 +61,7 @@ export default function Perfil() {
   }
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[640px] mx-auto">
         <h1 className="font-bold text-rise-fg text-[32px] mb-8">
           Meu Perfil

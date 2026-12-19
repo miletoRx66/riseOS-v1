@@ -59,7 +59,7 @@ export default function EditarTarefa() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
         <div className="max-w-[900px] mx-auto">
           <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
@@ -146,7 +146,7 @@ export default function EditarTarefa() {
   };
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-6">

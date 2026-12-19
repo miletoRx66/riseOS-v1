@@ -13,12 +13,14 @@ import { ParceirosB2B } from "../components/common/ParceirosB2B";
 import DepartamentoFinanceiro from "./DepartamentoFinanceiro";
 import DepartamentoComercial from "./DepartamentoComercial";
 import { useAuth } from "../context/AuthContext";
+import { useTituloPagina } from "../context/TituloPaginaContext";
 
 export default function DepartamentoDetail() {
   const { id } = useParams();
   const { usuario, podeEditar, isLoading: authLoading } = useAuth();
 
   const [departamento, setDepartamento] = useState<DepartamentoComStats | null>(null);
+  useTituloPagina(departamento?.nome);
   const [tarefas, setTarefas] = useState<TarefaDB[]>([]);
   const [okrs, setOkrs] = useState<OkrDB[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,7 +43,7 @@ export default function DepartamentoDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[16px]">Carregando...</p>
       </div>
     );
@@ -51,7 +53,7 @@ export default function DepartamentoDetail() {
   // durante transições de sessão (buildUsuario ainda em andamento)
   if (!authLoading && departamento && !usuario?.isAdmin && !podeEditar(departamento.id)) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex flex-col items-center justify-center gap-4">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex flex-col items-center justify-center gap-4">
         <div className="w-16 h-16 rounded-2xl bg-neg/10 flex items-center justify-center">
           <Lock size={28} className="text-neg" />
         </div>
@@ -76,7 +78,7 @@ export default function DepartamentoDetail() {
 
   if (!departamento) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[18px]">Departamento não encontrado</p>
       </div>
     );
@@ -113,7 +115,7 @@ export default function DepartamentoDetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-8">

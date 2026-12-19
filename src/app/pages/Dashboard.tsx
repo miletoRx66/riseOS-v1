@@ -37,7 +37,7 @@ export default function Dashboard() {
   const recentTasks = tarefas.filter((t) => t.status === "em-andamento").slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-6 sm:mb-8">

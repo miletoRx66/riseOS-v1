@@ -35,6 +35,7 @@ import {
   Loader2,
   Plus,
 } from "lucide-react";
+import { useTituloPagina } from "../context/TituloPaginaContext";
 
 // Renderiza a descrição preservando quebras de linha e reconhecendo
 // seções numeradas ("1. Título") e itens de lista ("- item") como
@@ -93,6 +94,7 @@ export default function TarefaDetail() {
   const { toast } = useToast();
 
   const [tarefa, setTarefa] = useState<TarefaDB | null>(null);
+  useTituloPagina(tarefa?.titulo);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [loading, setLoading] = useState(true);
   const [comentarios, setComentarios] = useState<ComentarioDB[]>([]);
@@ -166,7 +168,7 @@ export default function TarefaDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[16px]">Carregando...</p>
       </div>
     );
@@ -174,7 +176,7 @@ export default function TarefaDetail() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
         <div className="max-w-[1200px] mx-auto">
           <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
@@ -390,7 +392,7 @@ export default function TarefaDetail() {
   const comentariosRaiz = comentarios.filter((c) => !c.parent_id);
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-6">

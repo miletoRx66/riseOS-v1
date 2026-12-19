@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router";
 import {
   LayoutDashboard,
@@ -11,13 +11,13 @@ import {
   MessageSquare,
   Sun,
   Moon,
-  UserCircle,
   Globe,
   Activity,
   Ticket,
   UserCog,
   Menu,
   X,
+  ChevronRight,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react";
@@ -26,12 +26,23 @@ import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import { supabase } from "../../../lib/supabase";
 import { NotificacoesBell } from "./NotificacoesBell";
+import { TituloPaginaProvider, useTituloPaginaAtual } from "../../context/TituloPaginaContext";
+import { montarMigalhas } from "../../../lib/migalhas";
 
 export function MainLayout() {
+  return (
+    <TituloPaginaProvider>
+      <Shell />
+    </TituloPaginaProvider>
+  );
+}
+
+function Shell() {
   const location = useLocation();
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const tituloAtual = useTituloPaginaAtual();
   const [hasUnread, setHasUnread] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [recolhida, setRecolhida] = useState(() => {
@@ -87,39 +98,75 @@ export function MainLayout() {
   };
 
   const isAdmin = usuario?.isAdmin ?? false;
+  const nome = usuario?.nome || "Usuário";
+  const cargo = usuario?.cargo || (isAdmin ? "Administrador" : "");
 
-  const menuItems = [
-    { path: "/",              label: "Início",               icon: LayoutDashboard, sempre: true },
-    { path: "/departamentos", label: "Departamentos",        icon: Building2,       sempre: true },
-    { path: "/tarefas",       label: "Tarefas",              icon: CheckSquare,     sempre: true },
-    { path: "/okrs",          label: "OKRs",                 icon: Target,          sempre: true },
-    { path: "/mensagens",     label: "Mural de Comunicação", icon: MessageSquare,   sempre: true },
-    { path: "/documentos",    label: "Documentos",           icon: FileText,        sempre: true },
-    { path: "/relatorios",    label: "Relatórios",           icon: BarChart3,       sempre: true },
-    { path: "/tickets",       label: "Tickets",              icon: Ticket,          sempre: true },
-    { path: "/hub",           label: "Hub de Links",         icon: Globe,           sempre: true },
-    { path: "/bi",            label: "BI Integrado",         icon: Activity,        sempre: false, adminOnly: true },
-    { path: "/usuarios",      label: "Usuários",             icon: UserCog,         sempre: false, adminOnly: true },
-  ].filter((item) => item.sempre || (item.adminOnly && isAdmin));
+  type Item = { path: string; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean };
+  const secoes: { titulo: string; itens: Item[] }[] = [
+    {
+      titulo: "Geral",
+      itens: [
+        { path: "/",              label: "Início",        icon: LayoutDashboard },
+        { path: "/tarefas",       label: "Tarefas",       icon: CheckSquare },
+        { path: "/okrs",          label: "OKRs",          icon: Target },
+        { path: "/departamentos", label: "Departamentos", icon: Building2 },
+      ],
+    },
+    {
+      titulo: "Comunicação",
+      itens: [
+        { path: "/mensagens",  label: "Mural de comunicação", icon: MessageSquare },
+        { path: "/tickets",    label: "Tickets",              icon: Ticket },
+        { path: "/documentos", label: "Documentos",           icon: FileText },
+        { path: "/hub",        label: "Hub de links",         icon: Globe },
+      ],
+    },
+    {
+      titulo: "Análise",
+      itens: [
+        { path: "/relatorios", label: "Relatórios",   icon: BarChart3 },
+        { path: "/bi",         label: "BI integrado", icon: Activity, adminOnly: true },
+      ],
+    },
+    {
+      titulo: "Administração",
+      itens: [{ path: "/usuarios", label: "Usuários", icon: UserCog, adminOnly: true }],
+    },
+  ]
+    .map((sec) => ({ ...sec, itens: sec.itens.filter((i) => !i.adminOnly || isAdmin) }))
+    .filter((sec) => sec.itens.length > 0);
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
-    return location.pathname.startsWith(path);
+    if (path === "/departamentos") return /^\/(departamentos|workspace)(\/|$)/.test(location.pathname);
+    if (path === "/relatorios") return /^\/(relatorios|relatorio)(\/|$)/.test(location.pathname);
+    return location.pathname === path || location.pathname.startsWith(path + "/");
   };
+
+  const migalhas = montarMigalhas(location.pathname, tituloAtual);
+
+  useEffect(() => {
+    const atual = migalhas[migalhas.length - 1]?.label;
+    document.title = atual && location.pathname !== "/" ? `${atual} · Rise OS` : "Rise OS";
+  }, [migalhas.map((m) => m.label).join("|"), location.pathname]);
+
+  const itemCls = (active: boolean, c: boolean) =>
+    `flex items-center gap-2.5 min-h-10 ${c ? "justify-center px-0" : "px-3"} py-2 rounded-[8px] text-[13px] font-medium transition-colors ${
+      active ? "bg-rise-raised text-rise-fg" : "text-rise-fg-2 hover:bg-rise-hover hover:text-rise-fg"
+    }`;
 
   const sidebarContent = (c: boolean) => (
     <>
-      {/* Logo */}
-      <div className={`border-b border-rise-line flex items-center ${c ? "flex-col gap-3 px-2 py-4" : "justify-between p-6"}`}>
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center flex-shrink-0">
-            <span className="font-bold text-on-inverse text-[16px]">R</span>
-          </div>
-          {!c && <span className="font-bold text-rise-fg text-[18px]">Rise Admin</span>}
-        </div>
+      {/* Marca */}
+      <div className={`flex items-center ${c ? "flex-col gap-3 px-0 pt-1 pb-4" : "justify-between px-1 pt-1 pb-5"}`}>
+        <Link to="/" className="flex items-center gap-2.5 min-w-0" aria-label="Rise OS — início">
+          <span className="size-7 rounded-[7px] bg-inverse text-on-inverse grid place-items-center flex-shrink-0 font-bold text-[14px]">R</span>
+          {!c && <span className="font-semibold text-rise-fg text-[15px] tracking-[-0.01em]">Rise OS</span>}
+        </Link>
         {/* Recolher / expandir (desktop) */}
         <button
-          className="hidden md:flex w-8 h-8 items-center justify-center rounded-lg text-rise-fg-3 hover:bg-rise-hover hover:text-rise-fg transition-colors"
+          type="button"
+          className="hidden md:grid size-8 place-items-center rounded-[8px] text-rise-fg-3 hover:bg-rise-hover hover:text-rise-fg transition-colors"
           onClick={alternarRecolhida}
           aria-label={c ? "Expandir menu" : "Recolher menu"}
           aria-expanded={!c}
@@ -129,100 +176,77 @@ export function MainLayout() {
         </button>
         {/* Fechar drawer (mobile) */}
         <button
-          className="md:hidden text-rise-fg-4 hover:text-rise-fg transition-colors"
+          type="button"
+          className="md:hidden size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:bg-rise-hover hover:text-rise-fg"
           onClick={() => setSidebarOpen(false)}
           aria-label="Fechar menu"
         >
-          <X size={20} />
-        </button>
-      </div>
-
-      {/* User Profile */}
-      <div className={`border-b border-rise-line ${c ? "px-2 py-3" : "p-4"}`}>
-        <div className={`flex items-center gap-3 rounded-lg ${c ? "justify-center" : "p-3 bg-rise-raised"}`} title={c ? `${usuario?.nome || "Admin Rise"} · ${usuario?.cargo || "Administrador"}` : undefined}>
-          <AvatarIniciais nome={usuario?.nome || "Admin Rise"} />
-          {!c && <div className="flex-1 min-w-0">
-            <p className="font-semibold text-rise-fg text-[14px] truncate">
-              {usuario?.nome || "Admin Rise"}
-            </p>
-            <p className="font-normal text-rise-fg-2 text-[12px] truncate">
-              {usuario?.cargo || "Administrador"}
-            </p>
-          </div>}
-        </div>
-
-        <button
-          onClick={handleLogout}
-          aria-label="Sair"
-          title={c ? "Sair" : undefined}
-          className={`w-full mt-2 flex items-center justify-center gap-2 ${c ? "px-0" : "px-4"} py-2 rounded-lg text-neg hover:bg-rise-raised transition-colors border border-rise-line hover:border-neg/40`}
-        >
-          <LogOut size={16} />
-          {!c && <span className="font-medium text-[13px]">Sair</span>}
+          <X size={18} />
         </button>
       </div>
 
       {/* Menu */}
-      <nav className={`flex-1 overflow-y-auto ${c ? "px-2 py-3" : "p-4"}`} aria-label="Menu principal">
-        <div className="space-y-1">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const active = isActive(item.path);
-
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                aria-label={c ? item.label : undefined}
-                aria-current={active ? "page" : undefined}
-                title={c ? item.label : undefined}
-                className={`flex items-center gap-3 ${c ? "justify-center px-0" : "px-4"} py-3 rounded-lg transition-colors ${
-                  active
-                    ? "bg-rise-raised text-brand border border-brand/30"
-                    : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
-                }`}
-              >
-                <div className="relative flex-shrink-0">
-                  <Icon size={20} />
-                  {item.path === "/mensagens" && hasUnread && (
-                    <span className="absolute -top-1 -right-1 w-2 h-2 bg-neg rounded-full" />
-                  )}
-                </div>
-                {!c && <span className="font-medium text-[14px]">{item.label}</span>}
-              </Link>
-            );
-          })}
-        </div>
+      <nav className="flex-1 overflow-y-auto -mx-1 px-1" aria-label="Menu principal">
+        {secoes.map((sec, i) => (
+          <div key={sec.titulo} className="flex flex-col gap-0.5">
+            {c ? (
+              i > 0 && <div className="my-3 mx-2 border-t border-rise-line" aria-hidden />
+            ) : (
+              <p className={`text-[11px] font-semibold uppercase tracking-[0.08em] text-rise-fg-3 px-2.5 pb-2 ${i === 0 ? "pt-1" : "pt-[18px]"}`}>
+                {sec.titulo}
+              </p>
+            )}
+            {sec.itens.map((item) => {
+              const Icon = item.icon;
+              const active = isActive(item.path);
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  aria-label={c ? item.label : undefined}
+                  aria-current={active ? "page" : undefined}
+                  title={c ? item.label : undefined}
+                  className={itemCls(active, c)}
+                >
+                  <span className="relative flex-shrink-0">
+                    <Icon size={18} />
+                    {item.path === "/mensagens" && hasUnread && (
+                      <span className="absolute -top-0.5 -right-0.5 size-2 bg-neg rounded-full ring-2 ring-rise-surface" />
+                    )}
+                  </span>
+                  {!c && <span className="truncate">{item.label}</span>}
+                </Link>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      {/* Notificações + Perfil + Tema */}
-      <div className={`border-t border-rise-line space-y-1 ${c ? "px-2 py-3" : "p-4"}`}>
-        {usuario && <NotificacoesBell userId={usuario.id} recolhido={c} />}
+      {/* Rodapé: usuário + sair */}
+      <div className={`mt-3 pt-3 border-t border-rise-line flex items-center gap-2 ${c ? "flex-col" : ""}`}>
         <Link
           to="/perfil"
-          aria-label={c ? "Meu Perfil" : undefined}
-          title={c ? "Meu Perfil" : undefined}
-          className={`flex items-center gap-3 ${c ? "justify-center px-0" : "px-4"} py-3 rounded-lg transition-colors ${
-            isActive("/perfil")
-              ? "bg-rise-raised text-brand border border-brand/30"
-              : "text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg"
-          }`}
+          title={c ? `${nome} · Meu perfil` : "Meu perfil"}
+          aria-label={c ? "Meu perfil" : undefined}
+          aria-current={isActive("/perfil") ? "page" : undefined}
+          className={`flex items-center gap-2.5 min-w-0 rounded-[8px] transition-colors hover:bg-rise-hover ${c ? "p-1" : "flex-1 p-1.5"} ${isActive("/perfil") ? "bg-rise-raised" : ""}`}
         >
-          <UserCircle size={20} />
-          {!c && <span className="font-medium text-[14px]">Meu Perfil</span>}
-        </Link>
-        <button
-          onClick={toggleTheme}
-          aria-label={theme === "dark" ? "Modo Claro" : "Modo Escuro"}
-          title={c ? (theme === "dark" ? "Modo Claro" : "Modo Escuro") : undefined}
-          className={`w-full flex items-center gap-3 ${c ? "justify-center px-0" : "px-4"} py-3 rounded-lg text-rise-fg-2 hover:bg-rise-raised hover:text-rise-fg transition-colors`}
-        >
-          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          <AvatarIniciais nome={nome} tamanho="sm" />
           {!c && (
-            <span className="font-medium text-[14px]">
-              {theme === "dark" ? "Modo Claro" : "Modo Escuro"}
+            <span className="min-w-0">
+              <span className="block font-medium text-rise-fg text-[13px] truncate">{nome}</span>
+              {cargo && <span className="block text-rise-fg-3 text-[12px] truncate">{cargo}</span>}
             </span>
           )}
+        </Link>
+        <button
+          type="button"
+          onClick={handleLogout}
+          aria-label="Sair"
+          title="Sair"
+          className="size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:bg-err-bg hover:text-neg transition-colors flex-shrink-0"
+        >
+          <LogOut size={16} />
         </button>
       </div>
     </>
@@ -230,52 +254,84 @@ export function MainLayout() {
 
   return (
     <div className="flex min-h-screen bg-rise-bg">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-3 focus:py-2 focus:rounded-[8px] focus:bg-inverse focus:text-on-inverse text-[13px] font-semibold"
+      >
+        Pular para o conteúdo
+      </a>
 
-      {/* ── Sidebar desktop (sempre visível em md+) ── */}
+      {/* ── Menu lateral desktop ── */}
       <aside
-        className={`hidden md:flex md:flex-col flex-shrink-0 sticky top-0 h-screen bg-rise-surface border-r border-rise-line transition-[width] duration-200 ${recolhida ? "w-[72px]" : "w-[240px]"}`}
+        className={`hidden md:flex md:flex-col flex-shrink-0 sticky top-0 h-screen bg-rise-surface border-r border-rise-line pt-4 pb-3 transition-[width] duration-200 ${recolhida ? "w-[72px] px-3" : "w-[240px] px-3"}`}
       >
         {sidebarContent(recolhida)}
       </aside>
 
-      {/* ── Sidebar mobile (drawer + overlay) ── */}
+      {/* ── Menu lateral mobile (gaveta) ── */}
       {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/60 z-40 md:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] z-40 md:hidden" onClick={() => setSidebarOpen(false)} aria-hidden />
       )}
       <aside
-        className={`
-          fixed top-0 left-0 h-full w-[260px] bg-rise-surface border-r border-rise-line
-          flex flex-col z-50 md:hidden
-          transition-transform duration-200 ease-in-out
-          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-        `}
+        aria-hidden={!sidebarOpen}
+        className={`fixed top-0 left-0 h-full w-[272px] max-w-[85vw] bg-rise-surface border-r border-rise-line pt-4 pb-3 px-3 flex flex-col z-50 md:hidden transition-transform duration-200 ease-in-out ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full invisible"
+        }`}
       >
         {sidebarContent(false)}
       </aside>
 
-      {/* ── Main Content ── */}
+      {/* ── Conteúdo ── */}
       <div className="flex-1 flex flex-col min-w-0">
-
-        {/* Topbar mobile (hamburger) */}
-        <header className="md:hidden flex items-center gap-3 px-4 py-3 bg-rise-surface border-b border-rise-line flex-shrink-0">
+        {/* Barra superior */}
+        <header className="sticky top-0 z-30 h-14 flex items-center gap-3 px-3 md:px-6 bg-[color-mix(in_srgb,var(--rise-bg)_86%,transparent)] backdrop-blur-[8px] border-b border-rise-line-2">
           <button
+            type="button"
             onClick={() => setSidebarOpen(true)}
-            className="text-rise-fg-2 hover:text-rise-fg transition-colors"
+            aria-label="Abrir menu"
+            className="md:hidden size-[34px] grid place-items-center rounded-[8px] text-rise-fg-2 hover:bg-rise-hover hover:text-rise-fg"
           >
-            <Menu size={22} />
+            <Menu size={20} />
           </button>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center">
-              <span className="font-bold text-on-inverse text-[11px]">R</span>
-            </div>
-            <span className="font-bold text-rise-fg text-[15px]">Rise Admin</span>
+
+          <nav aria-label="Você está em" className="min-w-0 flex-1">
+            <ol className="flex items-center gap-1.5 text-[13px] leading-5 min-w-0">
+              {migalhas.map((m, i) => {
+                const ultima = i === migalhas.length - 1;
+                return (
+                  <Fragment key={i}>
+                    {i > 0 && <ChevronRight size={14} className={`text-rise-fg-4 flex-shrink-0 ${i < migalhas.length - 1 ? "max-sm:hidden" : ""}`} aria-hidden />}
+                    <li className={`min-w-0 ${!ultima ? "max-sm:hidden flex-shrink-0" : "truncate"}`}>
+                      {m.to && !ultima ? (
+                        <Link to={m.to} className="text-rise-fg-3 hover:text-rise-fg transition-colors whitespace-nowrap">{m.label}</Link>
+                      ) : (
+                        <span aria-current="page" className="text-rise-fg font-medium truncate block">{m.label}</span>
+                      )}
+                    </li>
+                  </Fragment>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Usar tema claro" : "Usar tema escuro"}
+              title={theme === "dark" ? "Tema claro" : "Tema escuro"}
+              className="size-[34px] grid place-items-center rounded-[8px] text-rise-fg-2 hover:bg-rise-hover hover:text-rise-fg transition-colors"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            {usuario && <NotificacoesBell userId={usuario.id} />}
+            <Link to="/perfil" aria-label="Meu perfil" title={nome} className="ml-1 rounded-full">
+              <AvatarIniciais nome={nome} tamanho="sm" />
+            </Link>
           </div>
         </header>
 
-        <main className="flex-1 overflow-auto">
+        <main id="conteudo" tabIndex={-1} className="flex-1 overflow-auto focus:outline-none">
           <Outlet />
         </main>
       </div>

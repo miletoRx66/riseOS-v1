@@ -8,10 +8,12 @@ import { ArrowLeft, TrendingUp, Users, FileText, CheckCircle2, Clock, Target, Do
 import { exportarRelatorioDepartamento } from "../utils/pdfGenerator";
 import { concluidasPorMes } from "../../lib/indicadoresTarefas";
 import { paraData } from "../../lib/format";
+import { useTituloPagina } from "../context/TituloPaginaContext";
 
 export default function RelatorioDepartamento() {
   const { id } = useParams<{ id: string }>();
   const [dept, setDept] = useState<DepartamentoComStats | null>(null);
+  useTituloPagina(dept?.nome);
   const [tarefas, setTarefas] = useState<TarefaDB[]>([]);
   const [okrs, setOkrs] = useState<OkrDB[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,7 +46,7 @@ export default function RelatorioDepartamento() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <p className="text-rise-fg-2 text-[16px]">Carregando...</p>
       </div>
     );
@@ -52,7 +54,7 @@ export default function RelatorioDepartamento() {
 
   if (!dept) {
     return (
-      <div className="min-h-screen bg-rise-bg p-8 flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <div className="text-center">
           <h1 className="font-bold text-rise-fg text-[24px] mb-4">
             Departamento não encontrado
@@ -81,7 +83,7 @@ export default function RelatorioDepartamento() {
   const maxTrend = Math.max(1, ...monthlyTrend.map((p) => p.valor));
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <div className="mb-8">

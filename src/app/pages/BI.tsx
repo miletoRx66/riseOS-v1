@@ -154,7 +154,7 @@ export default function BI() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-rise-bg flex items-center justify-center">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" />
           <p className="text-rise-fg-2 text-[14px]">Carregando painel executivo...</p>
@@ -164,7 +164,7 @@ export default function BI() {
   }
 
   return (
-    <div className="min-h-screen bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}

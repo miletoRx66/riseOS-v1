@@ -3,7 +3,7 @@ import { Home } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-rise-bg flex items-center justify-center p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg flex items-center justify-center p-8">
       <div className="text-center">
         <h1 className="font-bold text-rise-fg text-[72px] mb-4">
           404
