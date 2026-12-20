@@ -28,6 +28,7 @@ export const TABELAS: Record<string, { rotulo: string; rota?: (id: string) => st
   profiles: { rotulo: "Perfil", rota: () => "/usuarios" },
   leads: { rotulo: "Lead", rota: (id) => `/leads?lead=${id}` },
   lead_origens: { rotulo: "Origem de leads", rota: () => "/leads" },
+  departamento_releases: { rotulo: "Release", rota: () => "/departamentos/produto" },
 };
 
 const CAMPOS: Record<string, string> = {
@@ -38,6 +39,7 @@ const CAMPOS: Record<string, string> = {
   etapa_id: "Etapa", resolucao: "Resolução", publico: "Link público", campos: "Perguntas", label: "Nome",
   cor: "Cor", ativo: "Ativa", frequencia: "Frequência", parceiro: "Parceiro", aum: "AUM", tags: "Etiquetas",
   usuario_id: "Pessoa", categoria_id: "Categoria", produto: "Produto", proximos_passos: "Próximos passos",
+  inicio: "Início", entrega_prevista: "Entrega prevista", entrega_real: "Entrega real", leitura_aberta: "Aberto para a empresa",
 };
 
 export const rotuloCampo = (c: string) => CAMPOS[c] ?? c.replace(/_/g, " ");

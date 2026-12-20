@@ -1,0 +1,55 @@
+import { supabase } from "../supabase";
+import type { StatusRelease } from "../releases";
+
+// Tabela nova (migration 025) ainda fora dos tipos gerados
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = (table: string) => (supabase.from as any)(table);
+
+export interface ReleaseDB {
+  id: string;
+  departamento_id: string;
+  nome: string;
+  descricao: string | null;
+  inicio: string | null;
+  entrega_prevista: string;
+  entrega_real: string | null;
+  status: StatusRelease;
+  criado_em: string;
+  atualizado_em: string;
+}
+
+export type ReleaseInput = Pick<ReleaseDB, "nome" | "descricao" | "inicio" | "entrega_prevista" | "entrega_real" | "status">;
+
+export async function listarReleases(departamento: string): Promise<ReleaseDB[]> {
+  const { data, error } = await db("departamento_releases")
+    .select("*")
+    .eq("departamento_id", departamento)
+    .order("entrega_prevista", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+export async function criarRelease(departamento: string, r: ReleaseInput): Promise<void> {
+  const { error } = await db("departamento_releases").insert({ ...r, departamento_id: departamento });
+  if (error) throw error;
+}
+
+export async function atualizarRelease(id: string, r: ReleaseInput): Promise<void> {
+  const { error } = await db("departamento_releases").update(r).eq("id", id);
+  if (error) throw error;
+}
+
+export async function excluirRelease(id: string): Promise<void> {
+  const { error } = await db("departamento_releases").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export function mensagemErroRelease(e: unknown): string {
+  const m = e && typeof e === "object" && "message" in e ? String((e as { message: unknown }).message) : "";
+  if (/row-level security|permission denied/i.test(m)) return "Só a equipe do departamento pode alterar as releases.";
+  if (/datas_check/.test(m)) return "O início precisa ser antes da entrega prevista.";
+  if (/real_check/.test(m)) return "A entrega real não pode ser antes do início.";
+  if (/entregue_check/.test(m)) return "Release entregue precisa da data de entrega real (e só ela tem essa data).";
+  if (/nome_check/.test(m)) return "Dê um nome de 2 a 120 caracteres.";
+  return m || "Erro desconhecido";
+}

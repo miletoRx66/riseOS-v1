@@ -5,6 +5,8 @@ export interface DepartamentoDB {
   nome: string;
   cor: string;
   icon: string;
+  /** Toda a empresa vê a página do departamento (só leitura). Migration 025. */
+  leitura_aberta?: boolean;
 }
 
 export interface DepartamentoComStats extends DepartamentoDB {
@@ -18,7 +20,7 @@ const db = (table: string) => (supabase.from as any)(table);
 
 export async function getDepartamentos(): Promise<DepartamentoDB[]> {
   const { data, error } = await db("departamentos")
-    .select("id, nome, cor, icon")
+    .select("id, nome, cor, icon, leitura_aberta")
     .order("nome");
 
   if (error) throw error;
@@ -48,7 +50,7 @@ export async function criarDepartamento(input: {
 
 export async function atualizarDepartamento(
   id: string,
-  input: { nome: string; cor: string; icon: string }
+  input: { nome: string; cor: string; icon: string; leitura_aberta?: boolean }
 ): Promise<DepartamentoDB> {
   const { data, error } = await db("departamentos")
     .update(input)
@@ -62,7 +64,7 @@ export async function atualizarDepartamento(
 
 export async function getDepartamentosComStats(): Promise<DepartamentoComStats[]> {
   const { data: depts, error } = await db("departamentos")
-    .select("id, nome, cor, icon")
+    .select("id, nome, cor, icon, leitura_aberta")
     .order("nome");
 
   if (error) throw error;

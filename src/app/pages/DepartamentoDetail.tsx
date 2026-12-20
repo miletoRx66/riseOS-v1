@@ -7,9 +7,10 @@ import { getOkrs, type OkrDB } from "../../lib/services/okrs";
 import { DocumentosDepartamento } from "../components/documentos/DocumentosDepartamento";
 import { paraData } from "../../lib/format";
 import { estaAtrasada } from "../../lib/indicadoresTarefas";
-import { ArrowLeft, Users, CheckSquare, FileText, Target, Calendar, User, Lock } from "lucide-react";
+import { ArrowLeft, Users, CheckSquare, FileText, Target, Calendar, User, Lock, Eye } from "lucide-react";
 import { TaskCard } from "../components/common/TaskCard";
 import { ParceirosB2B } from "../components/common/ParceirosB2B";
+import { ReleasesDepartamento } from "../components/departamentos/ReleasesDepartamento";
 import DepartamentoFinanceiro from "./DepartamentoFinanceiro";
 import DepartamentoComercial from "./DepartamentoComercial";
 import { useAuth } from "../context/AuthContext";
@@ -52,7 +53,7 @@ export default function DepartamentoDetail() {
 
   // Guard: só bloqueia quando o auth já resolveu — evita "Acesso Restrito"
   // durante transições de sessão (buildUsuario ainda em andamento)
-  if (!authLoading && departamento && !usuario?.isAdmin && !podeEditar(departamento.id)) {
+  if (!authLoading && departamento && !usuario?.isAdmin && !podeEditar(departamento.id) && !departamento.leitura_aberta) {
     return (
       <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex flex-col items-center justify-center gap-4">
         <div className="w-16 h-16 rounded-[16px] bg-neg/10 flex items-center justify-center">
@@ -155,6 +156,18 @@ export default function DepartamentoDetail() {
             </div>
           </div>
         </div>
+
+        {!usuario?.isAdmin && !podeEditar(departamento.id) && (
+          <div className="mb-6 flex items-center gap-2 rounded-[10px] border border-rise-line-2 bg-rise-surface px-4 py-3 text-rise-fg-2 text-[13px]">
+            <Eye size={15} className="flex-shrink-0" />
+            Você está vendo este departamento em modo leitura. Só a equipe de {departamento.nome} faz alterações.
+          </div>
+        )}
+
+        {/* Releases — Produto */}
+        {departamento.id === "produto" && (
+          <ReleasesDepartamento departamentoId={departamento.id} podeEditar={!!usuario?.isAdmin || podeEditar(departamento.id)} />
+        )}
 
         {/* KPIs */}
         <div className="mb-8">

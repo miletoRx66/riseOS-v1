@@ -29,6 +29,7 @@ export default function Departamentos() {
     icon: "briefcase",
     membros: 0,
     descricao: "",
+    leitura_aberta: false,
   });
 
   const availableIcons = [
@@ -56,7 +57,7 @@ export default function Departamentos() {
 
   const handleAbrirEdicao = (dept: DepartamentoComStats) => {
     setEditandoId(dept.id);
-    setFormData({ nome: dept.nome, cor: dept.cor, icon: dept.icon, membros: dept.membros, descricao: "" });
+    setFormData({ nome: dept.nome, cor: dept.cor, icon: dept.icon, membros: dept.membros, descricao: "", leitura_aberta: !!dept.leitura_aberta });
     setErroForm(null);
     setIsModalOpen(true);
   };
@@ -67,7 +68,7 @@ export default function Departamentos() {
     setErroForm(null);
     try {
       if (editandoId) {
-        const atualizado = await atualizarDepartamento(editandoId, { nome: formData.nome, cor: formData.cor, icon: formData.icon });
+        const atualizado = await atualizarDepartamento(editandoId, { nome: formData.nome, cor: formData.cor, icon: formData.icon, leitura_aberta: formData.leitura_aberta });
         setDepartamentos((prev) => prev.map((d) => d.id === editandoId ? { ...d, ...atualizado } : d));
       } else {
         const novo = await criarDepartamento({ nome: formData.nome, cor: formData.cor, icon: formData.icon });
@@ -75,7 +76,7 @@ export default function Departamentos() {
       }
       setIsModalOpen(false);
       setEditandoId(null);
-      setFormData({ nome: "", cor: "#4ACEAD", icon: "briefcase", membros: 0, descricao: "" });
+      setFormData({ nome: "", cor: "#4ACEAD", icon: "briefcase", membros: 0, descricao: "", leitura_aberta: false });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Erro desconhecido";
       setErroForm(`Falha ao ${editandoId ? "atualizar" : "criar"} departamento: ${msg}`);
@@ -117,7 +118,7 @@ export default function Departamentos() {
               <EmptyState icon={<Users size={20} />} title="Nenhum departamento encontrado" />
             </div>
           ) : departamentos.map((dept) => {
-            const temAcesso = usuario?.isAdmin || podeEditar(dept.id);
+            const temAcesso = usuario?.isAdmin || podeEditar(dept.id) || !!dept.leitura_aberta;
             const isOwn = dept.id === usuario?.departamento;
             return (
               <div key={dept.id} className="relative group/card">
@@ -230,6 +231,24 @@ export default function Departamentos() {
                     })}
                   </div>
                 </div>
+
+                {/* Leitura aberta (só na edição) */}
+                {editandoId && (
+                  <label className="flex items-start gap-3 rounded-[10px] border border-rise-line-3 p-4 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.leitura_aberta}
+                      onChange={(e) => setFormData({ ...formData, leitura_aberta: e.target.checked })}
+                      className="mt-0.5 size-4 accent-[var(--rise-brand)]"
+                    />
+                    <span>
+                      <span className="block font-medium text-rise-fg text-[14px]">Aberto para toda a empresa (leitura)</span>
+                      <span className="block text-rise-fg-3 text-[12px] mt-0.5">
+                        Qualquer pessoa vê a página do departamento: tarefas da área, OKRs e documentos. Só a equipe e os admins editam. Tarefas pessoais continuam privadas.
+                      </span>
+                    </span>
+                  </label>
+                )}
 
                 {/* Número de Membros */}
                 <div>
