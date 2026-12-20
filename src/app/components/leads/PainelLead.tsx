@@ -4,24 +4,28 @@ import { ExternalLink, Mail, MessageCircle, Phone, Send, UserCheck } from "lucid
 import { Modal } from "../common/Modal";
 import { Badge } from "../common/Badge";
 import { Button } from "../common/Button";
-import { Select, TextArea } from "../common/FormFields";
+import { Input, Select, TextArea } from "../common/FormFields";
 import { AvatarIniciais } from "../common/AvatarIniciais";
 import { useToast } from "../../context/ToastContext";
 import {
   anotar, atualizarLead, converterLead, obterLead, listarEventos, listarNotas, mensagemErroLead,
   type EventoLead, type LeadDB, type NotaLead,
 } from "../../../lib/services/leads";
-import { etapaInfo, etapasPermitidas, linkWhatsApp, type EtapaLead } from "../../../lib/leads";
+import {
+  DESTINOS, etapaInfo, etapasPermitidas, linkWhatsApp,
+  type ClassificacaoPipeline, type DestinoLead, type EtapaLead,
+} from "../../../lib/leads";
 
 const dataHora = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export function PainelLead({
-  lead, origem, podeTrabalhar, responsaveis, eu, onMudou, onFechar,
+  lead, origem, podeTrabalhar, isAdmin, responsaveis, eu, onMudou, onFechar,
 }: {
   lead: LeadDB;
   origem: string;
   podeTrabalhar: boolean;
+  isAdmin: boolean;
   responsaveis: { id: string; nome: string }[];
   eu: string;
   onMudou: (l: LeadDB) => void;
@@ -34,6 +38,10 @@ export function PainelLead({
   const [salvando, setSalvando] = useState(false);
   const [recusando, setRecusando] = useState(false);
   const [motivo, setMotivo] = useState("");
+  const [convertendo, setConvertendo] = useState(false);
+  const [destino, setDestino] = useState<DestinoLead | "">("");
+  const [produto, setProduto] = useState(origem);
+  const [classificacao, setClassificacao] = useState<ClassificacaoPipeline>("originador");
 
   const recarregar = () =>
     Promise.all([listarNotas(lead.id), listarEventos(lead.id)])
@@ -60,8 +68,10 @@ export function PainelLead({
   const descreverEvento = (ev: EventoLead) => {
     switch (ev.tipo) {
       case "entrou": return `entrou pela origem ${origem}`;
-      case "etapa": return `mudou para ${etapaInfo(ev.para as EtapaLead).rotulo}`;
-      case "convertido": return "converteu em cliente do CRM";
+      case "etapa": return ev.de === "convertido"
+        ? `desfez a conversão e moveu para ${etapaInfo(ev.para as EtapaLead).rotulo}`
+        : `mudou para ${etapaInfo(ev.para as EtapaLead).rotulo}`;
+      case "convertido": return "converteu para o Comercial";
       case "responsavel": return ev.para ? `atribuiu a ${nomePessoa(ev.para)}` : "removeu o responsável";
     }
   };
@@ -151,35 +161,38 @@ export function PainelLead({
             {lead.etapa === "recusado" && lead.motivo_recusa && <p className="text-rise-fg-2 text-[13px]">Motivo: {lead.motivo_recusa}</p>}
           </div>
 
-          {podeTrabalhar && lead.etapa !== "convertido" && (
+          {lead.etapa === "convertido" && (
+            <div className="rounded-[10px] border border-ok-bd bg-ok-bg p-3 text-[13px] text-ok-tx">
+              Convertido em {lead.convertido_em ? dataHora(lead.convertido_em) : "—"}
+              {lead.destino && <> para <strong>{DESTINOS[lead.destino].rotulo}</strong></>}.
+              <Link to={lead.destino ? DESTINOS[lead.destino].link : "/departamentos/comercial"} className="mt-1 flex items-center gap-1 font-semibold hover:underline">
+                <ExternalLink size={13} /> Ver no Comercial
+              </Link>
+            </div>
+          )}
+
+          {podeTrabalhar && (lead.etapa !== "convertido" || isAdmin) && !convertendo && (
             <>
               {!recusando ? (
                 <div className="flex flex-col gap-2">
                   <Select
-                    label="Mover para"
+                    label={lead.etapa === "convertido" ? "Reabrir lead (admin)" : "Mover para"}
                     value=""
                     disabled={salvando}
                     onChange={(e) => {
                       const v = e.target.value as EtapaLead;
                       if (!v) return;
+                      if (lead.etapa === "convertido" && !window.confirm(
+                        "Desfazer a conversão deste lead? O que foi criado no Comercial continua lá — remova por lá, se precisar.",
+                      )) return;
                       if (v === "recusado") { setRecusando(true); return; }
                       aplicar({ etapa: v, motivo_recusa: null }, `Etapa: ${etapaInfo(v).rotulo}`);
                     }}
-                    options={[{ value: "", label: "Escolha a etapa" }, ...etapasPermitidas(lead.etapa).map((e) => ({ value: e, label: etapaInfo(e).rotulo }))]}
+                    options={[{ value: "", label: "Escolha a etapa" }, ...etapasPermitidas(lead.etapa, isAdmin).map((e) => ({ value: e, label: etapaInfo(e).rotulo }))]}
                   />
-                  {lead.etapa !== "recusado" && (
-                    <Button loading={salvando} onClick={async () => {
-                      if (!window.confirm("Converter em cliente? Um cliente (pessoa física, B2C) será criado em Comercial › Clientes.")) return;
-                      setSalvando(true);
-                      try {
-                        await converterLead(lead.id);
-                        onMudou(await obterLead(lead.id));
-                        await recarregar();
-                        toast.success("Lead convertido em cliente");
-                      } catch (e) { toast.error(mensagemErroLead(e)); }
-                      finally { setSalvando(false); }
-                    }}>
-                      <UserCheck size={15} /> Converter em cliente
+                  {lead.etapa !== "recusado" && lead.etapa !== "convertido" && (
+                    <Button disabled={salvando} onClick={() => { setDestino(""); setProduto(origem); setConvertendo(true); }}>
+                      <UserCheck size={15} /> Converter
                     </Button>
                   )}
                 </div>
@@ -196,22 +209,69 @@ export function PainelLead({
                 </div>
               )}
 
-              <Select
-                label="Responsável"
-                value={lead.responsavel_id ?? ""}
-                disabled={salvando}
-                onChange={(e) => aplicar({ responsavel_id: e.target.value || null }, e.target.value ? "Responsável definido" : "Responsável removido")}
-                options={[{ value: "", label: "Ninguém" }, ...responsaveis.map((r) => ({ value: r.id, label: r.id === eu ? `${r.nome} (você)` : r.nome }))]}
-              />
+              {lead.etapa !== "convertido" && (
+                <Select
+                  label="Responsável"
+                  value={lead.responsavel_id ?? ""}
+                  disabled={salvando}
+                  onChange={(e) => aplicar({ responsavel_id: e.target.value || null }, e.target.value ? "Responsável definido" : "Responsável removido")}
+                  options={[{ value: "", label: "Ninguém" }, ...responsaveis.map((r) => ({ value: r.id, label: r.id === eu ? `${r.nome} (você)` : r.nome }))]}
+                />
+              )}
             </>
           )}
 
-          {lead.etapa === "convertido" && (
-            <div className="rounded-[10px] border border-ok-bd bg-ok-bg p-3 text-[13px] text-ok-tx">
-              Convertido em {lead.convertido_em ? dataHora(lead.convertido_em) : "—"}.
-              <Link to="/departamentos/comercial" className="mt-1 flex items-center gap-1 font-semibold hover:underline">
-                <ExternalLink size={13} /> Ver em Comercial › Clientes
-              </Link>
+          {convertendo && (
+            <div className="flex flex-col gap-3 rounded-[10px] border border-rise-line-3 p-3">
+              <Select
+                label="Para onde vai no Comercial?"
+                required
+                value={destino}
+                disabled={salvando}
+                onChange={(e) => {
+                  const d = e.target.value as DestinoLead | "";
+                  setDestino(d);
+                  if (d && DESTINOS[d].classificacao) setClassificacao(DESTINOS[d].classificacao!);
+                }}
+                helperText={destino ? DESTINOS[destino].descricao : undefined}
+                options={[
+                  { value: "", label: "Escolha o pipeline" },
+                  ...(Object.keys(DESTINOS) as DestinoLead[]).map((d) => ({ value: d, label: DESTINOS[d].rotulo })),
+                ]}
+              />
+              {destino && DESTINOS[destino].pipeline && (
+                <>
+                  <Input label="Produto" maxLength={200} value={produto} onChange={(e) => setProduto(e.target.value)} placeholder="Ex.: FIDC" />
+                  <Select
+                    label="Classificação"
+                    value={classificacao}
+                    disabled={salvando}
+                    onChange={(e) => setClassificacao(e.target.value as ClassificacaoPipeline)}
+                    options={[
+                      { value: "originador", label: "Originador" },
+                      { value: "distribuidor", label: "Distribuidor" },
+                      { value: "infra_outros", label: "Infra / Outros" },
+                    ]}
+                  />
+                </>
+              )}
+              <div className="flex gap-2">
+                <Button size="sm" variant="secondary" disabled={salvando} onClick={() => setConvertendo(false)}>Cancelar</Button>
+                <Button size="sm" disabled={!destino} loading={salvando} onClick={async () => {
+                  if (!destino) return;
+                  setSalvando(true);
+                  try {
+                    await converterLead(lead.id, destino, DESTINOS[destino].pipeline ? { produto, classificacao } : undefined);
+                    onMudou(await obterLead(lead.id));
+                    await recarregar();
+                    setConvertendo(false);
+                    toast.success(`Lead convertido: ${DESTINOS[destino].rotulo}`);
+                  } catch (e) { toast.error(mensagemErroLead(e)); }
+                  finally { setSalvando(false); }
+                }}>
+                  <UserCheck size={14} /> Converter
+                </Button>
+              </div>
             </div>
           )}
           {!podeTrabalhar && (

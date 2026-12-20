@@ -15,6 +15,7 @@ import { FeedInteracoes } from "../components/comercial/FeedInteracoes";
 import { formatBRL } from "../../lib/format";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
+import { useSearchParams } from "react-router";
 import {
   Users, TrendingUp, Plus, X,
   Loader2, Phone, Mail, Landmark, Coins, Network,
@@ -99,9 +100,16 @@ function DistributionProgress({
 
 export default function DepartamentoComercial() {
   const { usuario } = useAuth();
-  const [tab, setTab] = useState<Trilha>("infraestrutura");
+  // ?trilha=fidc_like&visao=distribuicao (links vindos da conversão de leads)
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState<Trilha>(() => {
+    const t = params.get("trilha");
+    return t === "assessores" || t === "fidc_like" || t === "infraestrutura" ? t : "infraestrutura";
+  });
   // Aba Assessores: carteira de assessores (CRM) ou pipeline de distribuição
-  const [visaoAssessores, setVisaoAssessores] = useState<"carteira" | "distribuicao">("carteira");
+  const [visaoAssessores, setVisaoAssessores] = useState<"carteira" | "distribuicao">(
+    () => (params.get("visao") === "distribuicao" ? "distribuicao" : "carteira"),
+  );
 
   const [clientes, setClientes]     = useState<CRMCliente[]>([]);
   const [operacoes, setOperacoes]   = useState<CRMOperacao[]>([]);

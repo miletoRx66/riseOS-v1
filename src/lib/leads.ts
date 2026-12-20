@@ -27,11 +27,39 @@ export interface LeadBase {
   convertido_em: string | null;
 }
 
-/** Para onde dá para mover um lead manualmente (conversão é só pelo botão). */
-export function etapasPermitidas(atual: EtapaLead): EtapaLead[] {
-  if (atual === "convertido") return [];
+/**
+ * Para onde dá para mover um lead manualmente (conversão é só pelo botão).
+ * Admin move livremente, inclusive tirando um lead de "Convertido".
+ */
+export function etapasPermitidas(atual: EtapaLead, admin = false): EtapaLead[] {
+  if (atual === "convertido" && !admin) return [];
   return (["aguardando", "contactado", "avaliacao", "recusado"] as EtapaLead[]).filter((e) => e !== atual);
 }
+
+/** Para onde o lead vai no Comercial ao ser convertido (migration 024). */
+export type DestinoLead = "carteira_assessores" | "assessores" | "infraestrutura" | "fidc_like";
+export type ClassificacaoPipeline = "originador" | "distribuidor" | "infra_outros";
+
+export const DESTINOS: Record<DestinoLead, {
+  rotulo: string; descricao: string; pipeline: boolean; classificacao: ClassificacaoPipeline | null; link: string;
+}> = {
+  fidc_like: {
+    rotulo: "FIDC Like", descricao: "Entra no pipeline FIDC Like como \"Em Conversa\".",
+    pipeline: true, classificacao: "infra_outros", link: "/departamentos/comercial?trilha=fidc_like",
+  },
+  infraestrutura: {
+    rotulo: "Infraestrutura", descricao: "Entra no pipeline de Infraestrutura como \"Em Conversa\".",
+    pipeline: true, classificacao: "originador", link: "/departamentos/comercial?trilha=infraestrutura",
+  },
+  assessores: {
+    rotulo: "Assessores › Pipeline de distribuição", descricao: "Entra no pipeline de distribuição como \"Em Conversa\".",
+    pipeline: true, classificacao: "distribuidor", link: "/departamentos/comercial?trilha=assessores&visao=distribuicao",
+  },
+  carteira_assessores: {
+    rotulo: "Assessores › Carteira de assessores", descricao: "Vira um assessor na carteira (pessoa física, qualificado).",
+    pipeline: false, classificacao: null, link: "/departamentos/comercial?trilha=assessores&visao=carteira",
+  },
+};
 
 const mesDe = (iso: string) => iso.slice(0, 7);
 

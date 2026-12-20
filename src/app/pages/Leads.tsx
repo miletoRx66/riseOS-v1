@@ -288,6 +288,7 @@ export default function Leads() {
           lead={aberto}
           origem={nomeOrigem(aberto.origem_id)}
           podeTrabalhar={podeTrabalhar}
+          isAdmin={!!usuario?.isAdmin}
           responsaveis={responsaveis}
           eu={eu}
           onMudou={mudou}

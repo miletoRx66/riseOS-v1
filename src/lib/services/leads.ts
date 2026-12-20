@@ -1,5 +1,5 @@
 import { supabase } from "../supabase";
-import type { EtapaLead, TipoOrigem } from "../leads";
+import type { ClassificacaoPipeline, DestinoLead, EtapaLead, TipoOrigem } from "../leads";
 
 // Tabelas novas (migration 023) ainda fora dos tipos gerados
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -32,6 +32,8 @@ export interface LeadDB {
   responsavel_id: string | null;
   motivo_recusa: string | null;
   cliente_id: string | null;
+  parceiro_id: string | null;
+  destino: DestinoLead | null;
   criado_em: string;
   atualizado_em: string;
   convertido_em: string | null;
@@ -110,8 +112,17 @@ export async function atualizarLead(
   return data;
 }
 
-export async function converterLead(id: string): Promise<string> {
-  const { data, error } = await rpc("converter_lead", { p_lead: id });
+export async function converterLead(
+  id: string,
+  destino: DestinoLead,
+  extra?: { produto?: string; classificacao?: ClassificacaoPipeline },
+): Promise<string> {
+  const { data, error } = await rpc("converter_lead", {
+    p_lead: id,
+    p_destino: destino,
+    p_produto: extra?.produto?.trim() || null,
+    p_classificacao: extra?.classificacao ?? null,
+  });
   if (error) throw error;
   return data as string;
 }

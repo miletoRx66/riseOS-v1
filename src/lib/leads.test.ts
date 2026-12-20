@@ -14,6 +14,10 @@ describe("etapas", () => {
     expect(etapasPermitidas("aguardando")).toEqual(["contactado", "avaliacao", "recusado"]);
     expect(etapasPermitidas("recusado")).not.toContain("convertido");
   });
+  it("admin tira o lead de convertido, mas nunca converte sem o botão", () => {
+    expect(etapasPermitidas("convertido", true)).toEqual(["aguardando", "contactado", "avaliacao", "recusado"]);
+    expect(etapasPermitidas("aguardando", true)).not.toContain("convertido");
+  });
 });
 
 describe("indicadores", () => {
