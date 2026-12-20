@@ -8,7 +8,8 @@
 // Padrão do export do Track: Projeto; Versão; Release; Status; Início;
 // Entrega (ET) = entrega prevista; Entrega (backlog) = entrega real, usada
 // só quando o status é "Concluída"; Descrição (texto ou JSON do editor);
-// ID da release. As demais colunas (Atrasada, Features, Status da ET) são
+// ID da release. Também aceita o export enxuto (Projeto; Versão; Release;
+// Status; Entrega; Descrição), em que "Entrega" é a única data. As demais colunas (Atrasada, Features, Status da ET) são
 // ignoradas: o atraso é calculado pelas datas.
 
 import type { StatusRelease } from "./releases";
@@ -107,6 +108,10 @@ export function separarVersao(texto: string): { versao: string | null; nome: str
   return m ? { versao: m[1], nome: m[2].trim() } : { versao: null, nome: texto.trim() };
 }
 
+/** Só uma data de entrega no arquivo (ex.: export do Track com a coluna "Entrega"). */
+export const arquivoComEntregaUnica = (mapa: Partial<Record<Campo, string>>) =>
+  !!mapa.entrega_prevista && !mapa.entrega_real;
+
 export interface LinhaRelease {
   linha: number;
   projeto: string;
@@ -120,6 +125,12 @@ export interface LinhaRelease {
   p0: boolean;
   descricao: string | null;
   id_externo: string | null;
+  /**
+   * Arquivo com uma só coluna "Entrega" (sem prevista × real): nas concluídas a
+   * data vira a entrega real e a prevista é só uma cópia — não sobrescreve a
+   * prevista de uma release que já existe.
+   */
+  previstaInferida: boolean;
   /** Nome criado a partir do número ("Release 1.5"): não sobrescreve o nome já cadastrado. */
   nomeGerado: boolean;
   avisos: string[];
@@ -173,6 +184,12 @@ export function lerLinhas(
     // Com status informado, a data real só vale para "entregue" (o Track preenche
     // "Entrega (backlog)" em todas as linhas, inclusive nas planejadas).
     if (statusExplicito && status !== "entregue") real = null;
+    const entregaUnica = arquivoComEntregaUnica(mapa);
+    let previstaInferida = false;
+    if (entregaUnica && status === "entregue" && prevista && !real) {
+      real = prevista;
+      previstaInferida = true;
+    }
     if (status === "entregue" && !real) {
       if (!prevista) return erros.push({ linha: n, motivo: "Entregue sem nenhuma data de entrega" });
       real = prevista;
@@ -192,6 +209,7 @@ export function lerLinhas(
       p0: lerBool(v("p0")),
       descricao: textoDescricao(v("descricao")).slice(0, 4000) || null,
       id_externo: v("id_externo").slice(0, 120) || null,
+      previstaInferida,
       nomeGerado,
       avisos,
     });
@@ -222,7 +240,8 @@ export function camposParaAtualizar(l: LinhaRelease, presentes: Partial<Record<C
   return CAMPOS_COMPARADOS.filter((c) => {
     if (c === "nome") return !l.nomeGerado;
     // status e datas de entrega são sempre recalculados juntos (andam em par no banco)
-    if (c === "status" || c === "entrega_prevista" || c === "entrega_real") return true;
+    if (c === "entrega_prevista") return !l.previstaInferida;
+    if (c === "status" || c === "entrega_real") return true;
     if (c === "id_externo") return !!presentes.id_externo && !!l.id_externo;
     return !!presentes[c];
   });

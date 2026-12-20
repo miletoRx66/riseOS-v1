@@ -64,7 +64,7 @@ describe("plano", () => {
   };
   const linha = (p: Partial<Parameters<typeof planejarImportacao>[0][number]>) => ({
     linha: 2, projeto: "apex", versao: "1.5", nome: "Distribuição parte 2", modulo: null, status: "planejada" as const,
-    inicio: null, entrega_prevista: "2026-12-23", entrega_real: null, p0: false, descricao: null, id_externo: null, nomeGerado: false, avisos: [], ...p,
+    inicio: null, entrega_prevista: "2026-12-23", entrega_real: null, p0: false, descricao: null, id_externo: null, previstaInferida: false, nomeGerado: false, avisos: [], ...p,
   });
   it("igual não mexe, mudou atualiza, nova insere, projeto novo é criado, repetida no arquivo é ignorada", () => {
     const plano = planejarImportacao([
@@ -97,7 +97,7 @@ describe("colunas ausentes não apagam nada", () => {
     };
     const plano = planejarImportacao([{
       linha: 2, projeto: "Apex", versao: "1.5", nome: "Release 1.5", nomeGerado: true, modulo: null, status: "planejada",
-      inicio: null, entrega_prevista: "2026-12-23", entrega_real: null, p0: false, descricao: null, id_externo: null, avisos: [],
+      inicio: null, entrega_prevista: "2026-12-23", entrega_real: null, p0: false, descricao: null, id_externo: null, previstaInferida: false, avisos: [],
     }], [{ id: "p1", nome: "Apex" }], [existente], { projeto: "projeto", versao: "versao", entrega_prevista: "due" });
     expect(plano.iguais).toBe(1);
     expect(plano.atualizar).toHaveLength(0);
@@ -158,5 +158,40 @@ describe("export do Hous3 Track", () => {
     const plano = planejarImportacao([por("2.0.0")], [{ id: "p1", nome: "Rise Private" }], [existente], mapa);
     expect(plano.inserir).toHaveLength(0);
     expect(plano.atualizar[0].id).toBe("r1");
+  });
+});
+
+describe("export enxuto do Track (uma só data de entrega)", () => {
+  const csv = [
+    "Projeto;Versão;Release;Status;Entrega;Descrição",
+    "Rise Private;2.1.0;RELEASE 2.1 — Emergencial;Concluída;01/05/2026;",
+    "Rise Private;2.6.1;Limite;Concluída;12/06/2026;\"{\"\"type\"\":\"\"doc\"\",\"\"content\"\":[{\"\"type\"\":\"\"paragraph\"\",\"\"content\"\":[{\"\"type\"\":\"\"text\"\",\"\"text\"\":\"\"Ver limites.\"\"}]}]}\"",
+    "Rise Private;2.72.0;Release 2.72 — Classes;Cancelada;30/10/2026;Texto",
+    "Rise Private;3.21.0;Release 3.21 — Correções;Pronta para QA;11/12/2026;",
+    "Rise Private;3.4.0;Webhooks;Concluída;;Sem data",
+    "Rise Private;3.8.0;Release 3.8 — News;Cancelada;;Sem data",
+  ].join("\n");
+  const r = Papa.parse<Record<string, unknown>>(csv, { header: true, skipEmptyLines: "greedy" });
+  const mapa = mapearColunas(r.meta.fields ?? []);
+  const { validas, erros } = lerLinhas(r.data, mapa);
+  const por = (v: string) => validas.find((x) => x.versao === v)!;
+
+  it("lê as colunas e não gera aviso por linha", () => {
+    expect(mapa).toEqual({ projeto: "Projeto", versao: "Versão", nome: "Release", status: "Status", entrega_prevista: "Entrega", descricao: "Descrição" });
+    expect(validas.flatMap((v) => v.avisos)).toEqual([]);
+    expect(por("2.1.0")).toMatchObject({ nome: "Emergencial", status: "entregue", entrega_prevista: "2026-05-01", entrega_real: "2026-05-01", previstaInferida: true });
+    expect(por("2.6.1").descricao).toBe("Ver limites.");
+    expect(por("2.72.0")).toMatchObject({ status: "cancelada", entrega_real: null, previstaInferida: false });
+    expect(por("3.21.0")).toMatchObject({ status: "em_desenvolvimento", entrega_prevista: "2026-12-11", entrega_real: null });
+    expect(erros.map((e) => e.linha)).toEqual([6, 7]);
+  });
+  it("não sobrescreve prevista nem início vindos do export completo", () => {
+    const existente: ReleaseExistente = {
+      id: "r1", projeto_id: "p1", versao: "2.1.0", nome: "Emergencial", modulo: null, status: "entregue",
+      inicio: "2026-04-20", entrega_prevista: "2026-04-28", entrega_real: "2026-05-01", p0: false, descricao: null, id_externo: "release_x",
+    };
+    const plano = planejarImportacao([por("2.1.0")], [{ id: "p1", nome: "Rise Private" }], [existente], mapa);
+    expect(plano.iguais).toBe(1);
+    expect(plano.atualizar).toHaveLength(0);
   });
 });

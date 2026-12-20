@@ -6,7 +6,7 @@ import { Button } from "../common/Button";
 import { Alert } from "../common/Alert";
 import { useToast } from "../../context/ToastContext";
 import {
-  COLUNAS_MODELO, camposParaAtualizar, lerLinhas, mapearColunas, planejarImportacao, releasesParaCsv,
+  COLUNAS_MODELO, arquivoComEntregaUnica, camposParaAtualizar, lerLinhas, mapearColunas, planejarImportacao, releasesParaCsv,
   type Campo, type LinhaRelease,
 } from "../../../lib/importarReleases";
 import {
@@ -169,6 +169,16 @@ export function ImportarReleases({ departamentoId, projetos, releases, onImporto
               Colunas usadas: {(Object.keys(mapa) as Campo[]).map((c) => `${ROTULOS[c]} ← "${mapa[c]}"`).join(" · ")}.
               {" "}Colunas ausentes não apagam o que já está cadastrado.
             </p>
+
+            {(arquivoComEntregaUnica(mapa) || !mapa.inicio) && (
+              <Alert tone="warning" title="Arquivo sem algumas datas">
+                {[
+                  arquivoComEntregaUnica(mapa) && "Tem só uma data de entrega: nas concluídas ela vira a entrega real, e o \"% no prazo\" não tem como comparar com o planejado. Releases que já existem mantêm a entrega prevista que tinham.",
+                  !mapa.inicio && "Não tem a coluna de início: releases novas ficam fora da velocidade média; as que já existem mantêm o início que tinham.",
+                ].filter(Boolean).join(" ")}
+                {" "}Para os números completos, exporte do Track com Início, Entrega (ET), Entrega (backlog) e ID da release.
+              </Alert>
+            )}
 
             {plano.projetosNovos.length > 0 && (
               <Alert tone="info" title={`${plano.projetosNovos.length} projeto${plano.projetosNovos.length === 1 ? "" : "s"} novo${plano.projetosNovos.length === 1 ? "" : "s"} será criado${plano.projetosNovos.length === 1 ? "" : "s"}`}>
