@@ -17,6 +17,7 @@ const SECOES: Record<string, string> = {
   hub: "Hub de links",
   bi: "BI integrado",
   tickets: "Tickets",
+  solicitacoes: "Solicitações",
   usuarios: "Usuários",
 };
 

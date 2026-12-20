@@ -14,6 +14,7 @@ import {
   Globe,
   Activity,
   Ticket,
+  Inbox,
   UserCog,
   Menu,
   X,
@@ -116,6 +117,7 @@ function Shell() {
       titulo: "Comunicação",
       itens: [
         { path: "/mensagens",  label: "Mural de comunicação", icon: MessageSquare },
+        { path: "/solicitacoes", label: "Solicitações",       icon: Inbox },
         { path: "/tickets",    label: "Tickets",              icon: Ticket },
         { path: "/documentos", label: "Documentos",           icon: FileText },
         { path: "/hub",        label: "Hub de links",         icon: Globe },

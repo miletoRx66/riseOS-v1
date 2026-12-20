@@ -31,6 +31,13 @@ describe("montarMigalhas", () => {
     ]);
   });
 
+  it("solicitações usa o número e título informados", () => {
+    expect(montarMigalhas("/solicitacoes/abc", "#12 · Acesso ao ERP")).toEqual([
+      { label: "Solicitações", to: "/solicitacoes" },
+      { label: "#12 · Acesso ao ERP" },
+    ]);
+  });
+
   it("seções com outra raiz e rota desconhecida", () => {
     expect(montarMigalhas("/workspace/x", "Marketing")[0]).toEqual({ label: "Departamentos", to: "/departamentos" });
     expect(montarMigalhas("/relatorio/x")[0]).toEqual({ label: "Relatórios", to: "/relatorios" });

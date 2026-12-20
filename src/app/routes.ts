@@ -90,6 +90,8 @@ export const router = createBrowserRouter([
       { path: "hub", lazy: pagina(() => import("./pages/Hub")) },
       { path: "bi", lazy: pagina(() => import("./pages/BI")) },
       { path: "tickets", lazy: pagina(() => import("./pages/Tickets")) },
+      { path: "solicitacoes", lazy: pagina(() => import("./pages/Solicitacoes")) },
+      { path: "solicitacoes/:id", lazy: pagina(() => import("./pages/SolicitacaoDetail")) },
       { path: "usuarios", lazy: pagina(() => import("./pages/Usuarios")) },
       { path: "*", lazy: pagina(() => import("./pages/NotFound")) },
     ],
