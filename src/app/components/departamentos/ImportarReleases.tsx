@@ -18,6 +18,7 @@ const CORES = ["#D97706", "#0D9488", "#7C3AED", "#2563EB", "#16A34A", "#DB2777",
 const ROTULOS: Record<Campo, string> = {
   projeto: "Projeto", versao: "Número/versão", nome: "Nome", modulo: "Módulo", status: "Andamento", inicio: "Início",
   entrega_prevista: "Entrega prevista", entrega_real: "Entrega real", p0: "P0", descricao: "Descrição",
+  id_externo: "ID do Track",
 };
 
 export function baixarCsv(nome: string, conteudo: string) {
@@ -96,6 +97,7 @@ export function ImportarReleases({ departamentoId, projetos, releases, onImporto
         projeto_id: idProjeto.get(norm(l.projeto))!,
         versao: l.versao, nome: l.nome, modulo: l.modulo, descricao: l.descricao, p0: l.p0, okr_id: null,
         inicio: l.inicio, entrega_prevista: l.entrega_prevista, entrega_real: l.entrega_real, status: l.status,
+        id_externo: l.id_externo,
       })));
 
       // 3. alteradas (só os campos que vieram no arquivo)
@@ -141,7 +143,7 @@ export function ImportarReleases({ departamentoId, projetos, releases, onImporto
           <FileSpreadsheet size={22} className="text-rise-fg-3" />
           <span className="text-rise-fg text-[14px] font-medium">{nomeArquivo ?? "Escolher arquivo CSV"}</span>
           <span className="text-rise-fg-3 text-[12px]">
-            Colunas reconhecidas: {COLUNAS_MODELO.join(", ")} (também em inglês, ex.: project, version, due date, delivered at)
+            Aceita o export do Track (Projeto, Versão, Release, Status, Início, Entrega (ET), Entrega (backlog), Descrição, ID da release) e o modelo: {COLUNAS_MODELO.join(", ")}
           </span>
         </button>
 

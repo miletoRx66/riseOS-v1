@@ -29,6 +29,8 @@ export interface ReleaseDB {
   entrega_prevista: string;
   entrega_real: string | null;
   status: StatusRelease;
+  /** ID da release no Hous3 Track (importação). Migration 026. */
+  id_externo: string | null;
   criado_em: string;
   atualizado_em: string;
   okr?: { id: string; titulo: string } | null;
@@ -88,6 +90,8 @@ export function mensagemErroRelease(e: unknown): string {
   const m = e && typeof e === "object" && "message" in e ? String((e as { message: unknown }).message) : "";
   if (/row-level security|permission denied/i.test(m)) return "Só a equipe do departamento pode fazer essa alteração.";
   if (/releases_versao_uk/.test(m)) return "Já existe uma release com esse número neste projeto.";
+  if (/releases_id_externo_uk/.test(m)) return "Essa release do Track já foi importada.";
+  if (/releases_status_check/.test(m)) return "Rode a migration 026 para aceitar releases canceladas.";
   if (/projetos_nome_uk/.test(m)) return "Já existe um projeto com esse nome.";
   if (/datas_check/.test(m)) return "O início precisa ser antes da entrega prevista.";
   if (/real_check/.test(m)) return "A entrega real não pode ser antes do início.";
@@ -108,7 +112,7 @@ export async function criarProjetos(departamento: string, novos: { nome: string;
 }
 
 /** Insere releases em lotes de 200. */
-export async function criarReleasesEmLote(departamento: string, linhas: ReleaseInput[]): Promise<void> {
+export async function criarReleasesEmLote(departamento: string, linhas: (ReleaseInput & { id_externo?: string | null })[]): Promise<void> {
   for (let i = 0; i < linhas.length; i += 200) {
     const { error } = await db("departamento_releases")
       .insert(linhas.slice(i, i + 200).map((r) => ({ ...r, departamento_id: departamento })));
@@ -117,7 +121,7 @@ export async function criarReleasesEmLote(departamento: string, linhas: ReleaseI
 }
 
 /** Atualiza só os campos vindos da importação (mantém OKR e o resto). */
-export async function atualizarReleaseImportada(id: string, r: Omit<ReleaseInput, "projeto_id" | "versao" | "okr_id">): Promise<void> {
+export async function atualizarReleaseImportada(id: string, r: Partial<ReleaseInput> & { id_externo?: string | null }): Promise<void> {
   const { error } = await db("departamento_releases").update(r).eq("id", id);
   if (error) throw error;
 }

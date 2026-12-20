@@ -13,7 +13,7 @@ import { filtroCls } from "../common/estilos";
 import { useToast } from "../../context/ToastContext";
 import { getOkrs, type OkrDB } from "../../../lib/services/okrs";
 import {
-  STATUS_RELEASE, dataNoCalendario, diasDaSemana, diasEntre, estaAtrasada, gradeDoMes, indicadoresPorProjeto,
+  STATUS_RELEASE, ativa, dataNoCalendario, diasDaSemana, diasEntre, estaAtrasada, gradeDoMes, indicadoresPorProjeto,
   indicadoresReleases, isoLocal, porDia, rotuloRelease, textoDuracao, type StatusRelease,
 } from "../../../lib/releases";
 import {
@@ -86,14 +86,14 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
   const visiveis = filtro === "todos" ? releases : releases.filter((r) => r.projeto_id === filtro);
   const k = useMemo(() => indicadoresReleases(visiveis, hoje), [visiveis, hoje]);
   const porProjeto = useMemo(() => indicadoresPorProjeto(releases, projetos, hoje), [releases, projetos, hoje]);
-  const mapa = useMemo(() => porDia(visiveis), [visiveis]);
+  const mapa = useMemo(() => porDia(visiveis.filter(ativa)), [visiveis]);
   const semana = diasDaSemana(hoje);
   const grade = gradeDoMes(mes.ano, mes.mes);
   const prefixoMes = `${mes.ano}-${String(mes.mes).padStart(2, "0")}`;
   const doMes = visiveis
     .filter((r) => dataNoCalendario(r).startsWith(prefixoMes))
     .sort((a, b) => dataNoCalendario(a).localeCompare(dataNoCalendario(b)));
-  const daSemana = visiveis.filter((r) => semana.includes(dataNoCalendario(r)));
+  const daSemana = visiveis.filter((r) => ativa(r) && semana.includes(dataNoCalendario(r)));
   const rotulo = (r: ReleaseDB) => rotuloRelease(mapaProjetos.get(r.projeto_id)?.nome, r.versao);
 
   const mudarMes = (delta: number) =>
@@ -191,7 +191,9 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
       {erro && <Alert tone="error" title="Não foi possível carregar as releases.">{erro}</Alert>}
 
       <Kpis colunas={5}>
-        <Kpi rotulo="Releases" valor={k.total} apoio={`${k.entreguesNoAno} entregues em ${hoje.slice(0, 4)}`} carregando={carregando} />
+        <Kpi rotulo="Releases" valor={k.total}
+          apoio={`${k.entreguesNoAno} entregues em ${hoje.slice(0, 4)}${k.canceladas ? ` · ${k.canceladas} cancelada${k.canceladas === 1 ? "" : "s"}` : ""}`}
+          carregando={carregando} />
         <Kpi rotulo="Velocidade média" valor={k.velocidadeMediaDias === null ? "—" : `${k.velocidadeMediaDias} dias`}
           apoio={k.velocidadeMediaDias === null ? "Do início à entrega real" : `≈ ${semanasTxt(k.velocidadeMediaDias)} do início à entrega`}
           carregando={carregando} />
@@ -310,7 +312,7 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
                 </span>
               ))}
               <span className="inline-flex items-center gap-3 sm:ml-auto">
-                {(Object.keys(STATUS_RELEASE) as StatusRelease[]).map((s) => (
+                {(Object.keys(STATUS_RELEASE) as StatusRelease[]).filter((s) => s !== "cancelada").map((s) => (
                   <span key={s} className="inline-flex items-center gap-1.5">
                     <span className="size-2 rounded-full" style={{ backgroundColor: STATUS_RELEASE[s].cor }} />{STATUS_RELEASE[s].rotulo}
                   </span>

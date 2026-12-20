@@ -1,7 +1,7 @@
 // Regras puras das releases do departamento (migration 025).
 // Datas sempre como "AAAA-MM-DD" (sem fuso).
 
-export type StatusRelease = "planejada" | "em_desenvolvimento" | "entregue" | "adiada";
+export type StatusRelease = "planejada" | "em_desenvolvimento" | "entregue" | "adiada" | "cancelada";
 export type Tom = "default" | "success" | "warning" | "error" | "info" | "brand";
 
 export const STATUS_RELEASE: Record<StatusRelease, { rotulo: string; tom: Tom; cor: string }> = {
@@ -9,7 +9,11 @@ export const STATUS_RELEASE: Record<StatusRelease, { rotulo: string; tom: Tom; c
   em_desenvolvimento: { rotulo: "Em desenvolvimento", tom: "info", cor: "var(--rise-info)" },
   entregue: { rotulo: "Entregue", tom: "success", cor: "var(--rise-pos)" },
   adiada: { rotulo: "Adiada", tom: "warning", cor: "var(--rise-warn)" },
+  cancelada: { rotulo: "Cancelada", tom: "default", cor: "var(--rise-fg-4)" },
 };
+
+/** Canceladas ficam fora do calendário e dos números. */
+export const ativa = (r: { status: StatusRelease }) => r.status !== "cancelada";
 
 export interface ReleaseBase {
   nome: string;
@@ -69,7 +73,8 @@ export function porDia<T extends ReleaseBase>(releases: T[]): Map<string, T[]> {
   return m;
 }
 
-export function indicadoresReleases(releases: ReleaseBase[], hoje: string) {
+export function indicadoresReleases(todas: ReleaseBase[], hoje: string) {
+  const releases = todas.filter(ativa);
   const entregues = releases.filter((r) => r.status === "entregue" && r.entrega_real);
   const comCiclo = entregues.filter((r) => r.inicio);
   const ciclos = comCiclo.map((r) => diasEntre(r.inicio!, r.entrega_real!));
@@ -77,10 +82,11 @@ export function indicadoresReleases(releases: ReleaseBase[], hoje: string) {
   const noPrazo = entregues.filter((r) => r.entrega_real! <= r.entrega_prevista).length;
   const ano = hoje.slice(0, 4);
   const proxima = releases
-    .filter((r) => r.status !== "entregue" && r.entrega_prevista >= hoje)
+    .filter((r) => r.status !== "entregue" && r.status !== "adiada" && r.entrega_prevista >= hoje)
     .sort((a, b) => a.entrega_prevista.localeCompare(b.entrega_prevista))[0] ?? null;
   return {
     total: releases.length,
+    canceladas: todas.length - releases.length,
     entregues: entregues.length,
     entreguesNoAno: entregues.filter((r) => r.entrega_real!.startsWith(ano)).length,
     emDesenvolvimento: releases.filter((r) => r.status === "em_desenvolvimento").length,
@@ -110,5 +116,5 @@ export function indicadoresPorProjeto<P extends { id: string }>(
 ) {
   return projetos
     .map((p) => ({ projeto: p, ...indicadoresReleases(releases.filter((r) => r.projeto_id === p.id), hoje) }))
-    .filter((x) => x.total > 0);
+    .filter((x) => x.total + x.canceladas > 0);
 }
