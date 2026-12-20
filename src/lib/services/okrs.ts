@@ -33,7 +33,7 @@ export interface KeyResultDB {
 
 export async function getOkrs(departamento_id?: string): Promise<OkrDB[]> {
   let query = db("okrs")
-    .select(`*, responsavel:profiles(id, nome, avatar_url), key_results(*)`)
+    .select(`*, responsavel:profiles!okrs_responsavel_id_fkey(id, nome, avatar_url), key_results(*)`)
     .order("criado_em", { ascending: false });
 
   if (departamento_id) query = query.eq("departamento_id", departamento_id);

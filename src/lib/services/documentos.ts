@@ -22,7 +22,7 @@ export interface DocumentoDB {
 
 export async function getDocumentos(departamento_id?: string): Promise<DocumentoDB[]> {
   let query = db("documentos")
-    .select("*, autor:profiles(id, nome), departamento:departamentos(id, nome, cor)")
+    .select("*, autor:profiles!documentos_autor_id_fkey(id, nome), departamento:departamentos(id, nome, cor)")
     .eq("deletado", false)
     .order("criado_em", { ascending: false });
 
@@ -61,7 +61,7 @@ export async function uploadDocumento(
       url_publica: urlData?.publicUrl ?? null,
       tamanho_bytes: file.size,
     })
-    .select("*, autor:profiles(id, nome), departamento:departamentos(id, nome, cor)")
+    .select("*, autor:profiles!documentos_autor_id_fkey(id, nome), departamento:departamentos(id, nome, cor)")
     .single();
 
   if (error) throw error;
@@ -77,7 +77,7 @@ export async function criarDocumentoLink(input: {
 }): Promise<DocumentoDB> {
   const { data, error } = await db("documentos")
     .insert(input)
-    .select("*, autor:profiles(id, nome), departamento:departamentos(id, nome, cor)")
+    .select("*, autor:profiles!documentos_autor_id_fkey(id, nome), departamento:departamentos(id, nome, cor)")
     .single();
 
   if (error) throw error;

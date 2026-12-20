@@ -24,6 +24,7 @@ export default function DepartamentoDetail() {
   const [tarefas, setTarefas] = useState<TarefaDB[]>([]);
   const [okrs, setOkrs] = useState<OkrDB[]>([]);
   const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -37,7 +38,7 @@ export default function DepartamentoDetail() {
         setTarefas(t);
         setOkrs(o);
       })
-      .catch(console.error)
+      .catch((e) => { console.error(e); setErro(e?.message ?? "Erro desconhecido"); })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -78,8 +79,9 @@ export default function DepartamentoDetail() {
 
   if (!departamento) {
     return (
-      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
-        <p className="text-rise-fg-2 text-[18px]">Departamento não encontrado</p>
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex flex-col items-center justify-center gap-2">
+        <p className="text-rise-fg-2 text-[18px]">{erro ? "Não foi possível carregar o departamento" : "Departamento não encontrado"}</p>
+        {erro && <p className="text-rise-fg-3 text-[13px] max-w-[480px] text-center">{erro}</p>}
       </div>
     );
   }
