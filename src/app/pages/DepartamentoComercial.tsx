@@ -30,7 +30,7 @@ const CLIENTE_STATUS = {
   prospecto:   { label: "Prospecto",   color: "var(--rise-warn)" },
   qualificado: { label: "Qualificado", color: "var(--rise-brand)" },
   ativo:       { label: "Ativo",       color: "var(--rise-pos)" },
-  inativo:     { label: "Inativo",     color: "#555"    },
+  inativo:     { label: "Inativo",     color: "var(--rise-fg-3)"    },
 };
 
 const PRIORIDADE_COLOR = { baixa: "var(--rise-info)", media: "var(--rise-warn)", alta: "var(--rise-neg)" };
@@ -64,11 +64,11 @@ function DistributionProgress({
     return (
       <div className="bg-rise-surface rounded-xl p-4 mb-4">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-rise-fg-4 text-[12px]">Distribuição</span>
-          <span className="text-[13px] font-bold" style={{ color }}>{pct}%</span>
+          <span className="text-rise-fg-3 text-[12px]">Distribuição</span>
+          <span className="text-[13px] font-semibold" style={{ color }}>{pct}%</span>
         </div>
         <div className="w-full h-2 bg-rise-raised rounded-full overflow-hidden mb-2">
-          <div className="h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, backgroundColor: color }} />
+          <div className="h-full rounded-full transition-colors duration-500" style={{ width: `${pct}%`, backgroundColor: color }} />
         </div>
         <div className="flex justify-between text-[11px]">
           <span style={{ color }}>{formatBRL(distribuido)}</span>
@@ -82,10 +82,10 @@ function DistributionProgress({
     <div className="mb-2">
       <div className="flex justify-between items-center mb-1">
         <span className="text-[10px] text-rise-fg-4">Distribuição</span>
-        <span className="text-[10px] font-bold" style={{ color }}>{pct}%</span>
+        <span className="text-[10px] font-semibold" style={{ color }}>{pct}%</span>
       </div>
       <div className="w-full h-1.5 bg-rise-raised rounded-full overflow-hidden">
-        <div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, backgroundColor: color }} />
+        <div className="h-full rounded-full transition-colors" style={{ width: `${pct}%`, backgroundColor: color }} />
       </div>
       <div className="flex justify-between mt-0.5">
         <span className="text-[9px] text-rise-fg-4">{fmtValor(distribuido)}</span>
@@ -361,8 +361,8 @@ export default function DepartamentoComercial() {
   const formOpInvalid = !formOp.titulo.trim() || !formOp.data_inicio || !formOp.proximo_followup;
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-4 sm:p-6 lg:p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
 
         {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
@@ -372,15 +372,15 @@ export default function DepartamentoComercial() {
                 <TrendingUp size={20} className="text-pos" />
               </div>
               <div>
-                <h1 className="font-bold text-rise-fg text-[28px] leading-tight">CRM Comercial</h1>
-                <p className="text-rise-fg-4 text-[13px]">Departamento Comercial</p>
+                <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] leading-tight">CRM Comercial</h1>
+                <p className="text-rise-fg-3 text-[13px]">Departamento Comercial</p>
               </div>
             </div>
           </div>
           {tab === "assessores" && visaoAssessores === "carteira" && (
             <button
               onClick={() => setModalCliente(true)}
-              className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors mt-1"
+              className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors mt-1"
             >
               <Plus size={18} />
               Novo Assessor
@@ -396,7 +396,7 @@ export default function DepartamentoComercial() {
             ["fidc_like",      <Coins size={14} />,    null],
           ] as const).map(([t, icon, count]) => (
             <button key={t} onClick={() => { setTab(t); setFiltroStatus("todos"); setCategoriaAtiva("todos"); }}
-              className={`flex items-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold transition-all border-b-2 -mb-px ${
+              className={`flex items-center gap-1.5 px-5 py-2.5 text-[13px] font-semibold transition-colors border-b-2 -mb-px ${
                 tab === t
                   ? "border-brand text-brand"
                   : "border-transparent text-rise-fg-4 hover:text-rise-fg-2"
@@ -404,7 +404,7 @@ export default function DepartamentoComercial() {
               {icon}
               {TRILHA_CONFIG[t].label}
               {count !== null && (
-                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-0.5 ${
+                <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ml-0.5 ${
                   tab === t ? "bg-brand/20 text-brand" : "bg-rise-raised text-rise-fg-4"
                 }`}>{count}</span>
               )}
@@ -415,7 +415,7 @@ export default function DepartamentoComercial() {
         {/* Aba Assessores: visão + categorias */}
         {tab === "assessores" && (
           <div className="flex items-center gap-3 mb-4 flex-wrap">
-            <div className="flex gap-1 bg-rise-surface border border-rise-line rounded-lg p-1">
+            <div className="flex gap-1 bg-rise-surface border border-rise-line-2 rounded-[14px] p-1">
               {([
                 ["carteira",     "Carteira de assessores", <Users size={13} />],
                 ["distribuicao", "Pipeline de distribuição", <Network size={13} />],
@@ -442,7 +442,7 @@ export default function DepartamentoComercial() {
                       key={cat}
                       onClick={() => { setCategoriaAtiva(cat); setFiltroStatus("todos"); }}
                       title={cfg?.descricao}
-                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all border ${
+                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors border ${
                         isActive ? "border-current" : "border-transparent text-rise-fg-4 hover:text-rise-fg-2 hover:bg-rise-raised"
                       }`}
                       style={isActive ? {
@@ -452,7 +452,7 @@ export default function DepartamentoComercial() {
                       } : undefined}
                     >
                       {cat === "todos" ? "Todos" : cat === "sem" ? "A classificar" : cfg!.label}
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
                         style={{
                           backgroundColor: isActive ? (cfg ? `${tint(cfg.color, 0x25)}` : "var(--rise-line)") : "var(--rise-raised)",
                           color: isActive ? (cfg ? cfg.color : "var(--rise-fg)") : "var(--rise-fg-4)",
@@ -482,7 +482,7 @@ export default function DepartamentoComercial() {
               return (
                 <div
                   key={statusKey}
-                  className="flex-shrink-0 transition-all"
+                  className="flex-shrink-0 transition-colors"
                   style={{ width: "260px" }}
                   onDragOver={(e) => handleClienteDragOver(e, statusKey)}
                   onDragLeave={() => setDragOverClienteStatus(null)}
@@ -490,7 +490,7 @@ export default function DepartamentoComercial() {
                 >
                   {/* Column header */}
                   <div
-                    className="rounded-xl p-3 mb-3 border transition-all"
+                    className="rounded-xl p-3 mb-3 border transition-colors"
                     style={{
                       borderColor: isOver ? stCfg.color : `${tint(stCfg.color, 0x30)}`,
                       backgroundColor: isOver ? `${tint(stCfg.color, 0x18)}` : `${tint(stCfg.color, 0x08)}`,
@@ -498,7 +498,7 @@ export default function DepartamentoComercial() {
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-[13px]" style={{ color: stCfg.color }}>{stCfg.label}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
                         style={{ backgroundColor: `${tint(stCfg.color, 0x20)}`, color: stCfg.color }}>
                         {colClientes.length}
                       </span>
@@ -509,14 +509,14 @@ export default function DepartamentoComercial() {
                   <div className="space-y-2.5 min-h-[60px]">
                     {colClientes.length === 0 ? (
                       <div
-                        className="border border-dashed rounded-xl p-5 text-center transition-all"
+                        className="border border-dashed rounded-xl p-5 text-center transition-colors"
                         style={{ borderColor: isOver ? stCfg.color : "var(--rise-line-2)", backgroundColor: isOver ? `${tint(stCfg.color, 0x08)}` : "transparent" }}
                       >
-                        <p className="text-rise-fg-4 text-[12px]">{isOver ? "Soltar aqui" : "Sem assessores"}</p>
+                        <p className="text-rise-fg-3 text-[12px]">{isOver ? "Soltar aqui" : "Sem assessores"}</p>
                       </div>
                     ) : colClientes.map((cliente: CRMCliente) => {
                       const isDragging = draggingClienteId === cliente.id;
-                      const pr = PRIORIDADE_COLOR[cliente.prioridade as keyof typeof PRIORIDADE_COLOR] ?? "#555";
+                      const pr = PRIORIDADE_COLOR[cliente.prioridade as keyof typeof PRIORIDADE_COLOR] ?? "var(--rise-fg-3)";
                       const catCfg = cliente.categoria_assessor ? CATEGORIA_ASSESSOR[cliente.categoria_assessor] : null;
                       return (
                         <div
@@ -525,15 +525,15 @@ export default function DepartamentoComercial() {
                           onDragStart={(e) => handleClienteDragStart(e, cliente.id)}
                           onDragEnd={handleClienteDragEnd}
                           onClick={() => setDetalheCliente(cliente)}
-                          className="bg-rise-surface border border-rise-line-2 rounded-xl p-4 cursor-pointer hover:border-rise-line-3 transition-all"
+                          className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4 cursor-pointer hover:border-rise-line-3 transition-colors"
                           style={{ opacity: isDragging ? 0.4 : 1 }}
                         >
                           <div className="flex items-start justify-between mb-2">
                             <div className="flex-1 min-w-0 pr-1.5">
                               <h4 className="text-rise-fg font-semibold text-[13px] truncate leading-snug">{cliente.nome}</h4>
-                              {cliente.empresa && <p className="text-rise-fg-4 text-[11px] mt-0.5 truncate">{cliente.empresa}</p>}
+                              {cliente.empresa && <p className="text-rise-fg-3 text-[11px] mt-0.5 truncate">{cliente.empresa}</p>}
                             </div>
-                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded flex-shrink-0"
+                            <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded flex-shrink-0"
                               style={catCfg
                                 ? { backgroundColor: `${tint(catCfg.color, 0x18)}`, color: catCfg.color }
                                 : { backgroundColor: "var(--rise-raised)", color: "var(--rise-fg-4)" }}>
@@ -563,7 +563,7 @@ export default function DepartamentoComercial() {
                             </div>
                             {cliente.responsavel && (
                               <span className="flex items-center gap-1 text-[11px] text-rise-fg-4">
-                                <span className="w-4 h-4 rounded-full bg-brand/15 flex items-center justify-center text-brand text-[9px] font-bold">
+                                <span className="w-4 h-4 rounded-full bg-brand/15 flex items-center justify-center text-brand text-[9px] font-semibold">
                                   {cliente.responsavel.nome.charAt(0)}
                                 </span>
                                 {cliente.responsavel.nome.split(" ")[0]}
@@ -607,15 +607,15 @@ export default function DepartamentoComercial() {
                   {(Object.entries(CATEGORIA_ASSESSOR) as [CategoriaAssessor, { label: string; color: string; descricao: string }][]).map(([v, cfg]) => (
                     <button key={v} type="button" title={cfg.descricao}
                       onClick={() => setFormCliente((f) => ({ ...f, categoria_assessor: f.categoria_assessor === v ? "" : v }))}
-                      className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-all ${
-                        formCliente.categoria_assessor === v ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
+                      className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-colors ${
+                        formCliente.categoria_assessor === v ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-line-3"
                       }`}
                       style={formCliente.categoria_assessor === v ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
                       {cfg.label}
                     </button>
                   ))}
                 </div>
-                <p className="text-rise-fg-4 text-[11px] mt-1.5">
+                <p className="text-rise-fg-3 text-[11px] mt-1.5">
                   {formCliente.categoria_assessor ? CATEGORIA_ASSESSOR[formCliente.categoria_assessor].descricao : "Opcional: pode ser definida depois."}
                 </p>
               </div>
@@ -627,8 +627,8 @@ export default function DepartamentoComercial() {
                   {([["pj", "B2B — Pessoa Jurídica"], ["pf", "PF — Pessoa Física"]] as const).map(([v, label]) => (
                     <button key={v} type="button"
                       onClick={() => setFormCliente((f) => ({ ...f, tipo: v }))}
-                      className={`flex-1 py-2 rounded-lg text-[13px] font-semibold border transition-all ${
-                        formCliente.tipo === v ? "bg-brand/15 border-brand/50 text-brand" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
+                      className={`flex-1 py-2 rounded-lg text-[13px] font-semibold border transition-colors ${
+                        formCliente.tipo === v ? "bg-brand/15 border-brand/50 text-brand" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-line-3"
                       }`}>
                       {label}
                     </button>
@@ -641,34 +641,34 @@ export default function DepartamentoComercial() {
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Nome *</label>
                   <input value={formCliente.nome} onChange={(e) => setFormCliente((f) => ({ ...f, nome: e.target.value }))}
                     placeholder="Nome completo ou razão social"
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Empresa</label>
                   <input value={formCliente.empresa} onChange={(e) => setFormCliente((f) => ({ ...f, empresa: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Status</label>
                   <select value={formCliente.status} onChange={(e) => setFormCliente((f) => ({ ...f, status: e.target.value as CRMCliente["status"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     {Object.entries(CLIENTE_STATUS).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Email</label>
                   <input type="email" value={formCliente.email} onChange={(e) => setFormCliente((f) => ({ ...f, email: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Telefone</label>
                   <input value={formCliente.telefone} onChange={(e) => setFormCliente((f) => ({ ...f, telefone: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Responsável</label>
                   <select value={formCliente.responsavel_id} onChange={(e) => setFormCliente((f) => ({ ...f, responsavel_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -676,7 +676,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Originador</label>
                   <select value={formCliente.originador_id} onChange={(e) => setFormCliente((f) => ({ ...f, originador_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -689,8 +689,8 @@ export default function DepartamentoComercial() {
                       return (
                         <button key={p} type="button"
                           onClick={() => setFormCliente((f) => ({ ...f, persona: ativo ? f.persona.filter((x) => x !== p) : [...f.persona, p] }))}
-                          className={`px-4 py-2 rounded-lg text-[13px] font-medium transition-all border ${
-                            ativo ? "bg-brand/15 border-brand/50 text-brand" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4 hover:text-rise-fg-2"
+                          className={`px-4 py-2 rounded-lg text-[13px] font-medium transition-colors border ${
+                            ativo ? "bg-brand/15 border-brand/50 text-brand" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-line-3 hover:text-rise-fg-2"
                           }`}>
                           {ativo && <span className="mr-1.5">✓</span>}{p}
                         </button>
@@ -701,7 +701,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prioridade</label>
                   <select value={formCliente.prioridade} onChange={(e) => setFormCliente((f) => ({ ...f, prioridade: e.target.value as CRMCliente["prioridade"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="baixa">Baixa</option>
                     <option value="media">Média</option>
                     <option value="alta">Alta</option>
@@ -710,13 +710,13 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prazo</label>
                   <input type="date" value={formCliente.prazo} onChange={(e) => setFormCliente((f) => ({ ...f, prazo: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div className="col-span-2">
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Notas</label>
                   <textarea value={formCliente.notas} onChange={(e) => setFormCliente((f) => ({ ...f, notas: e.target.value }))}
                     rows={2} placeholder="Observações sobre o assessor..."
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
               </div>
             </div>
@@ -750,7 +750,7 @@ export default function DepartamentoComercial() {
                 <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Título *</label>
                 <input value={formOp.titulo} onChange={(e) => setFormOp((f) => ({ ...f, titulo: e.target.value }))}
                   placeholder="Ex: Fundo Imobiliário XYZ — Série 2"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
               </div>
 
               {/* Status */}
@@ -760,7 +760,7 @@ export default function DepartamentoComercial() {
                   {(Object.entries(OP_STATUS_CONFIG) as [CRMOpStatus, { label: string; color: string }][]).map(([v, cfg]) => (
                     <button key={v} type="button"
                       onClick={() => setFormOp((f) => ({ ...f, status: v }))}
-                      className={`py-2 rounded-lg text-[11px] font-semibold border transition-all ${
+                      className={`py-2 rounded-lg text-[11px] font-semibold border transition-colors ${
                         formOp.status === v ? "border-current" : "bg-rise-raised border-rise-line-2 text-rise-fg-4 hover:border-rise-line-3"
                       }`}
                       style={formOp.status === v ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
@@ -776,13 +776,13 @@ export default function DepartamentoComercial() {
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Valor Meta (R$) *</label>
                   <input type="number" value={formOp.valor_estruturado} onChange={(e) => setFormOp((f) => ({ ...f, valor_estruturado: e.target.value }))}
                     placeholder="10000000"
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Distribuído (R$)</label>
                   <input type="number" value={formOp.valor_distribuido} onChange={(e) => setFormOp((f) => ({ ...f, valor_distribuido: e.target.value }))}
                     placeholder="0"
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
 
                 {/* Datas obrigatórias */}
@@ -809,7 +809,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Cliente</label>
                   <select value={formOp.cliente_id} onChange={(e) => setFormOp((f) => ({ ...f, cliente_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {clientes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
                   </select>
@@ -817,7 +817,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prioridade</label>
                   <select value={formOp.prioridade} onChange={(e) => setFormOp((f) => ({ ...f, prioridade: e.target.value as CRMOperacao["prioridade"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="baixa">Baixa</option>
                     <option value="media">Média</option>
                     <option value="alta">Alta</option>
@@ -826,7 +826,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Responsável</label>
                   <select value={formOp.responsavel_id} onChange={(e) => setFormOp((f) => ({ ...f, responsavel_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -834,7 +834,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Originador</label>
                   <select value={formOp.originador_id} onChange={(e) => setFormOp((f) => ({ ...f, originador_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -844,12 +844,12 @@ export default function DepartamentoComercial() {
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Tipo / Produto</label>
                   <input value={formOp.tipo} onChange={(e) => setFormOp((f) => ({ ...f, tipo: e.target.value }))}
                     placeholder="Ex: FII, CRI, Ações..."
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
                 <div className="col-span-2">
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Descrição</label>
                   <textarea value={formOp.descricao} onChange={(e) => setFormOp((f) => ({ ...f, descricao: e.target.value }))}
-                    rows={2} className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none" />
+                    rows={2} className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
                 </div>
               </div>
 
@@ -891,7 +891,7 @@ export default function DepartamentoComercial() {
                 <div>
                   <h2 className="text-rise-fg text-[18px] font-semibold leading-snug">{detalheOp.titulo}</h2>
                   {detalheOp.tipo && (
-                    <p className="text-rise-fg-4 text-[12px] mt-0.5 flex items-center gap-1.5">
+                    <p className="text-rise-fg-3 text-[12px] mt-0.5 flex items-center gap-1.5">
                       <Tag size={11} />{detalheOp.tipo}
                     </p>
                   )}
@@ -910,10 +910,10 @@ export default function DepartamentoComercial() {
                 const isCurrent = sk === detalheOp.status;
                 return (
                   <div key={sk} className="flex items-center gap-1 flex-shrink-0">
-                    <div className="px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all"
+                    <div className="px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors"
                       style={{
                         backgroundColor: isCurrent ? sc.color : isPast ? `${tint(sc.color, 0x30)}` : "var(--rise-raised)",
-                        color: isCurrent ? "#000" : isPast ? sc.color : "var(--rise-fg-4)",
+                        color: isCurrent ? "var(--rise-on-inverse)" : isPast ? sc.color : "var(--rise-fg-4)",
                         border: `1px solid ${isCurrent ? sc.color : isPast ? `${tint(sc.color, 0x40)}` : "var(--rise-line-2)"}`,
                       }}>
                       {sc.label}
@@ -927,13 +927,13 @@ export default function DepartamentoComercial() {
             {/* Info grid */}
             <div className="grid grid-cols-2 gap-3 mb-4">
               {[
-                { label: "Cliente",     value: detalheOp.cliente?.nome ?? "—",             color: "#eee" },
-                { label: "Prioridade",  value: detalheOp.prioridade.charAt(0).toUpperCase() + detalheOp.prioridade.slice(1), color: PRIORIDADE_COLOR[detalheOp.prioridade as keyof typeof PRIORIDADE_COLOR] ?? "#eee" },
-                { label: "Responsável", value: detalheOp.responsavel?.nome ?? "—",         color: "#eee" },
+                { label: "Cliente",     value: detalheOp.cliente?.nome ?? "—",             color: "var(--rise-fg)" },
+                { label: "Prioridade",  value: detalheOp.prioridade.charAt(0).toUpperCase() + detalheOp.prioridade.slice(1), color: PRIORIDADE_COLOR[detalheOp.prioridade as keyof typeof PRIORIDADE_COLOR] ?? "var(--rise-fg)" },
+                { label: "Responsável", value: detalheOp.responsavel?.nome ?? "—",         color: "var(--rise-fg)" },
                 { label: "Originador",  value: detalheOp.originador?.nome ?? "—",          color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
-                  <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
+                  <p className="text-rise-fg-3 text-[11px] mb-1">{row.label}</p>
                   <p className="font-semibold text-[13px]" style={{ color: row.color }}>{row.value}</p>
                 </div>
               ))}
@@ -946,7 +946,7 @@ export default function DepartamentoComercial() {
             <div className="grid grid-cols-2 gap-3 mb-4">
               {detalheOp.data_inicio && (
                 <div className="bg-rise-surface rounded-xl p-3">
-                  <p className="text-rise-fg-4 text-[11px] mb-1 flex items-center gap-1"><Calendar size={10} />Início</p>
+                  <p className="text-rise-fg-3 text-[11px] mb-1 flex items-center gap-1"><Calendar size={10} />Início</p>
                   <p className="text-rise-fg font-semibold text-[13px]">
                     {new Date(detalheOp.data_inicio).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                   </p>
@@ -971,7 +971,7 @@ export default function DepartamentoComercial() {
             {/* Prazo */}
             {detalheOp.prazo && (
               <div className="bg-rise-surface rounded-xl p-3 mb-4 flex items-center justify-between">
-                <span className="text-rise-fg-4 text-[12px] flex items-center gap-1"><Calendar size={11} />Prazo Final</span>
+                <span className="text-rise-fg-3 text-[12px] flex items-center gap-1"><Calendar size={11} />Prazo Final</span>
                 <span className="text-rise-fg font-semibold text-[13px]">
                   {paraData(detalheOp.prazo).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                 </span>
@@ -981,12 +981,12 @@ export default function DepartamentoComercial() {
             {/* Descrição */}
             {detalheOp.descricao && (
               <div className="bg-rise-surface rounded-xl p-4 mb-4">
-                <p className="text-rise-fg-4 text-[11px] mb-1.5">Descrição</p>
+                <p className="text-rise-fg-3 text-[11px] mb-1.5">Descrição</p>
                 <p className="text-rise-fg-2 text-[13px] leading-relaxed">{detalheOp.descricao}</p>
               </div>
             )}
 
-            <p className="text-rise-fg-4 text-[11px] mb-5">
+            <p className="text-rise-fg-3 text-[11px] mb-5">
               Criada em {new Date(detalheOp.criado_em).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
             </p>
 
@@ -1028,23 +1028,23 @@ export default function DepartamentoComercial() {
                 <MessageCircle size={15} className="text-rise-fg-4" />
                 <span className="text-rise-fg-2 text-[13px] font-semibold">Comentários</span>
                 {comentarios.length > 0 && (
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rise-raised text-rise-fg-4">{comentarios.length}</span>
+                  <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-rise-raised text-rise-fg-4">{comentarios.length}</span>
                 )}
               </div>
 
               {comentarios.length === 0 ? (
-                <p className="text-rise-fg-4 text-[12px] mb-4">Nenhum comentário ainda.</p>
+                <p className="text-rise-fg-3 text-[12px] mb-4">Nenhum comentário ainda.</p>
               ) : (
                 <div className="space-y-3 mb-4 max-h-[220px] overflow-y-auto pr-1">
                   {comentarios.map((c: CRMComentario) => (
                     <div key={c.id} className="flex gap-3">
-                      <span className="w-7 h-7 rounded-full bg-info/15 flex items-center justify-center text-info text-[11px] font-bold flex-shrink-0 mt-0.5">
+                      <span className="w-7 h-7 rounded-full bg-info/15 flex items-center justify-center text-info text-[11px] font-semibold flex-shrink-0 mt-0.5">
                         {c.usuario?.nome?.charAt(0)?.toUpperCase() ?? "?"}
                       </span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-baseline gap-2 mb-0.5">
                           <span className="text-rise-fg text-[12px] font-semibold">{c.usuario?.nome ?? "Usuário"}</span>
-                          <span className="text-rise-fg-4 text-[10px]">
+                          <span className="text-rise-fg-3 text-[10px]">
                             {new Date(c.criado_em).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                           </span>
                         </div>
@@ -1062,7 +1062,7 @@ export default function DepartamentoComercial() {
                   onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleEnviarComentario(); }}
                   placeholder="Adicionar comentário... (Ctrl+Enter para enviar)"
                   rows={2}
-                  className="flex-1 bg-rise-surface border border-rise-line-2 rounded-xl px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-info focus:outline-none placeholder-rise-fg-4"
+                  className="flex-1 bg-rise-surface border border-rise-line-2 rounded-[14px] px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-info focus:outline-none placeholder-rise-fg-4"
                 />
                 <button
                   onClick={handleEnviarComentario}
@@ -1084,7 +1084,7 @@ export default function DepartamentoComercial() {
             <div className="flex items-start justify-between mb-5">
               <div>
                 <h2 className="text-rise-fg text-[18px] font-semibold">{detalheCliente.nome}</h2>
-                {detalheCliente.empresa && <p className="text-rise-fg-4 text-[13px] mt-0.5">{detalheCliente.empresa}</p>}
+                {detalheCliente.empresa && <p className="text-rise-fg-3 text-[13px] mt-0.5">{detalheCliente.empresa}</p>}
               </div>
               <button onClick={() => setDetalheCliente(null)} className="text-rise-fg-4 hover:text-rise-fg"><X size={20} /></button>
             </div>
@@ -1092,11 +1092,11 @@ export default function DepartamentoComercial() {
             <div className="grid grid-cols-2 gap-3 mb-5">
               {[
                 { label: "Status",       value: CLIENTE_STATUS[detalheCliente.status]?.label, color: CLIENTE_STATUS[detalheCliente.status]?.color },
-                { label: "Responsável",  value: detalheCliente.responsavel?.nome ?? "—",      color: "#eee" },
+                { label: "Responsável",  value: detalheCliente.responsavel?.nome ?? "—",      color: "var(--rise-fg)" },
                 { label: "Originador",   value: detalheCliente.originador?.nome ?? "—",       color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
-                  <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
+                  <p className="text-rise-fg-3 text-[11px] mb-1">{row.label}</p>
                   <p className="font-semibold text-[13px]" style={{ color: row.color }}>{row.value}</p>
                 </div>
               ))}
@@ -1104,15 +1104,15 @@ export default function DepartamentoComercial() {
 
             {/* Categoria do assessor */}
             <div className="mb-5">
-              <p className="text-rise-fg-4 text-[11px] mb-2">Categoria do assessor</p>
+              <p className="text-rise-fg-3 text-[11px] mb-2">Categoria do assessor</p>
               <div className="flex gap-2">
                 {(Object.entries(CATEGORIA_ASSESSOR) as [CategoriaAssessor, { label: string; color: string; descricao: string }][]).map(([v, cfg]) => {
                   const ativo = detalheCliente.categoria_assessor === v;
                   return (
                     <button key={v} type="button" title={cfg.descricao}
                       onClick={() => handleCategoria(detalheCliente, ativo ? null : v)}
-                      className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-all ${
-                        ativo ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
+                      className={`flex-1 py-2 rounded-lg text-[12px] font-semibold border transition-colors ${
+                        ativo ? "border-current" : "bg-rise-raised border-rise-line text-rise-fg-3 hover:border-rise-line-3"
                       }`}
                       style={ativo ? { backgroundColor: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
                       {cfg.label}
@@ -1120,14 +1120,14 @@ export default function DepartamentoComercial() {
                   );
                 })}
               </div>
-              <p className="text-rise-fg-4 text-[11px] mt-1.5">
+              <p className="text-rise-fg-3 text-[11px] mt-1.5">
                 {detalheCliente.categoria_assessor ? CATEGORIA_ASSESSOR[detalheCliente.categoria_assessor].descricao : "Ainda não classificado."}
               </p>
             </div>
 
             {detalheCliente.notas && (
               <div className="bg-rise-surface rounded-xl p-4 mb-4">
-                <p className="text-rise-fg-4 text-[11px] mb-1">Notas</p>
+                <p className="text-rise-fg-3 text-[11px] mb-1">Notas</p>
                 <p className="text-rise-fg-2 text-[13px] leading-relaxed">{detalheCliente.notas}</p>
               </div>
             )}
@@ -1149,14 +1149,14 @@ export default function DepartamentoComercial() {
                   <div className="flex items-center gap-2 mb-3">
                     <TrendingUp size={14} className="text-rise-fg-4" />
                     <span className="text-rise-fg-2 text-[13px] font-semibold">Operações vinculadas</span>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rise-raised text-rise-fg-4">{opsCliente.length}</span>
+                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-rise-raised text-rise-fg-4">{opsCliente.length}</span>
                   </div>
                   <div className="space-y-2">
                     {opsCliente.map((op: CRMOperacao) => {
-                      const stCfg = OP_STATUS_CONFIG[op.status] ?? { color: "#555", label: op.status };
+                      const stCfg = OP_STATUS_CONFIG[op.status] ?? { color: "var(--rise-fg-3)", label: op.status };
                       return (
                         <button key={op.id} onClick={() => { setDetalheCliente(null); setDetalheOp(op); }}
-                          className="w-full bg-rise-surface border border-rise-line-2 rounded-xl px-4 py-3 flex items-center justify-between hover:border-rise-line-3 transition-all text-left">
+                          className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] px-4 py-3 flex items-center justify-between hover:border-rise-line-3 transition-colors text-left">
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: stCfg.color }} />
                             <span className="text-rise-fg text-[13px] font-medium truncate">{op.titulo}</span>

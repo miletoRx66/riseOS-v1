@@ -81,7 +81,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
     <div className="space-y-8">
       {/* Welcome Section */}
       <div className="bg-gradient-to-br from-brand/10 to-transparent border border-brand/20 rounded-lg p-6">
-        <h2 className="font-bold text-rise-fg text-[24px] mb-2">
+        <h2 className="font-semibold text-rise-fg text-[24px] mb-2">
           Bem-vindo ao Workspace {departamento.nome}!
         </h2>
         <p className="font-normal text-rise-fg-2 text-[15px] leading-relaxed">
@@ -102,7 +102,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
             return (
               <div
                 key={stat.label}
-                className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
+                className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-rise-line-3 transition-colors"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div
@@ -115,7 +115,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
                 <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
                   {stat.label}
                 </p>
-                <p className="font-bold text-rise-fg text-[32px] mb-1">
+                <p className="font-semibold text-rise-fg text-[32px] mb-1">
                   {stat.valor}
                 </p>
                 <p className="font-normal text-rise-fg-3 text-[13px]">
@@ -133,7 +133,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
           Funcionalidades do Workspace
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <FileText size={24} className="text-brand" />
               <h4 className="font-semibold text-rise-fg text-[16px]">
@@ -146,7 +146,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <FileText size={24} className="text-pos" />
               <h4 className="font-semibold text-rise-fg text-[16px]">
@@ -159,7 +159,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <Zap size={24} className="text-warn" />
               <h4 className="font-semibold text-rise-fg text-[16px]">
@@ -172,7 +172,7 @@ export function WorkspaceOverview({ departamento, temPermissao }: WorkspaceOverv
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <Target size={24} className="text-info" />
               <h4 className="font-semibold text-rise-fg text-[16px]">

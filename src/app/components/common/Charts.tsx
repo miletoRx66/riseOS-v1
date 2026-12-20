@@ -23,7 +23,7 @@ export function SimpleBarChart({ data, height = 200 }: SimpleChartProps) {
             </div>
             <div className="w-full bg-rise-raised rounded-full h-2">
               <div
-                className="h-2 rounded-full transition-all duration-500"
+                className="h-2 rounded-full transition-colors duration-500"
                 style={{
                   width: `${percentage}%`,
                   backgroundColor: item.color,
@@ -71,7 +71,7 @@ export function SimpleLineChart({ data, color = "var(--rise-brand)", height = 20
             y1={y}
             x2="100"
             y2={y}
-            stroke="#333"
+            stroke="var(--rise-line)"
             strokeWidth="0.5"
             strokeDasharray="2,2"
           />

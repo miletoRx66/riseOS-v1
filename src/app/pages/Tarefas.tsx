@@ -698,7 +698,7 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
                         <p className="font-normal text-rise-fg-2 text-[14px] mb-3">
                           ou clique para selecionar
                         </p>
-                        <p className="font-normal text-rise-fg-4 text-[12px]">
+                        <p className="font-normal text-rise-fg-3 text-[12px]">
                           Apenas arquivos .csv
                         </p>
                       </>

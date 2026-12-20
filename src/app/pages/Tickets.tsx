@@ -241,11 +241,11 @@ export default function Tickets() {
                         </h4>
 
                         <div className="flex items-center justify-between pt-2 border-t border-rise-raised">
-                          <span className="text-rise-fg-4 text-[10px]">
+                          <span className="text-rise-fg-3 text-[10px]">
                             {ticket.responsavel?.nome?.split(" ")[0]
                               ?? (ticket.origem === "publico" && ticket.solicitante_nome ? `de ${ticket.solicitante_nome.split(" ")[0]}` : "Sem responsável")}
                           </span>
-                          <span className="text-rise-fg-4 text-[10px]">{fmtData(ticket.criado_em)}</span>
+                          <span className="text-rise-fg-3 text-[10px]">{fmtData(ticket.criado_em)}</span>
                         </div>
                       </div>
                     );
@@ -400,7 +400,7 @@ export default function Tickets() {
                 { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
-                  <p className="text-rise-fg-4 text-[11px] mb-1">{row.label}</p>
+                  <p className="text-rise-fg-3 text-[11px] mb-1">{row.label}</p>
                   <p className="font-semibold" style={{ color: row.color }}>{row.value}</p>
                 </div>
               ))}

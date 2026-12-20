@@ -75,7 +75,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
+          <h2 className="font-semibold text-rise-fg text-[24px] mb-2">
             Objetivos e Metas
           </h2>
           <p className="font-normal text-rise-fg-2 text-[15px]">
@@ -83,7 +83,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
+          <button className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Novo Objetivo
           </button>
@@ -101,10 +101,10 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
           <button
             key={f.id}
             onClick={() => setFiltro(f.id as any)}
-            className={`px-4 py-2 rounded-lg font-semibold text-[13px] transition-all ${
+            className={`px-4 py-2 rounded-lg font-semibold text-[13px] transition-colors ${
               filtro === f.id
                 ? "bg-inverse text-on-inverse"
-                : "bg-rise-surface border border-rise-line text-rise-fg-2 hover:border-rise-fg-4"
+                : "bg-rise-surface border border-rise-line text-rise-fg-2 hover:border-rise-line-3"
             }`}
           >
             {f.label}
@@ -119,10 +119,10 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
           return (
             <div
               key={obj.id}
-              className={`bg-rise-surface border rounded-lg p-6 transition-all ${
+              className={`bg-rise-surface border rounded-lg p-6 transition-colors ${
                 obj.status === "concluido"
                   ? "border-pos/40 bg-pos/5"
-                  : "border-rise-line hover:border-rise-fg-4"
+                  : "border-rise-line hover:border-rise-line-3"
               }`}
             >
               <div className="flex items-start justify-between mb-4">
@@ -158,7 +158,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
                           Progresso
                         </span>
                         <span
-                          className="font-bold text-[18px]"
+                          className="font-semibold text-[18px]"
                           style={{ color: corProgresso }}
                         >
                           {obj.progresso}%
@@ -166,7 +166,7 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
                       </div>
                       <div className="w-full bg-rise-raised rounded-full h-2 overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-500"
+                          className="h-full rounded-full transition-colors duration-500"
                           style={{ width: `${obj.progresso}%`, backgroundColor: corProgresso }}
                         />
                       </div>
@@ -210,36 +210,36 @@ export function WorkspaceObjetivos({ departamento, temPermissao }: WorkspaceObje
 
       {/* Stats resumo */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
           <div className="flex items-center gap-3 mb-2">
             <TrendingUp size={20} className="text-pos" />
             <p className="font-medium text-rise-fg-2 text-[14px]">
               Em Andamento
             </p>
           </div>
-          <p className="font-bold text-rise-fg text-[24px]">
+          <p className="font-semibold text-rise-fg text-[24px]">
             {objetivos.filter((o) => o.status === "em-andamento").length}
           </p>
         </div>
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
           <div className="flex items-center gap-3 mb-2">
             <Target size={20} className="text-brand" />
             <p className="font-medium text-rise-fg-2 text-[14px]">
               Concluídos
             </p>
           </div>
-          <p className="font-bold text-rise-fg text-[24px]">
+          <p className="font-semibold text-rise-fg text-[24px]">
             {objetivos.filter((o) => o.status === "concluido").length}
           </p>
         </div>
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
           <div className="flex items-center gap-3 mb-2">
             <Calendar size={20} className="text-warn" />
             <p className="font-medium text-rise-fg-2 text-[14px]">
               Taxa de Sucesso
             </p>
           </div>
-          <p className="font-bold text-rise-fg text-[24px]">
+          <p className="font-semibold text-rise-fg text-[24px]">
             {Math.round((objetivos.filter((o) => o.status === "concluido").length / objetivos.length) * 100)}%
           </p>
         </div>

@@ -30,7 +30,7 @@ export function AnexosTicket({ ticketId }: { ticketId: string }) {
 
   return (
     <div className="mb-5">
-      <p className="text-rise-fg-4 text-[11px] mb-1.5">Anexos</p>
+      <p className="text-rise-fg-3 text-[11px] mb-1.5">Anexos</p>
       <div className="flex flex-wrap gap-2">
         {anexos.map((a) => (
           <button key={a.id} onClick={() => abrir(a)}

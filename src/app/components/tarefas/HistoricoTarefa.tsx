@@ -33,7 +33,7 @@ export function HistoricoTarefa({ tarefaId, versao = 0 }: { tarefaId: string; ve
   const visiveis = expandido ? itens : itens.slice(0, 6);
 
   return (
-    <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+    <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
       <h2 className="text-rise-fg text-[18px] font-semibold mb-4 flex items-center gap-2">
         <History size={18} className="text-rise-fg-3" />
         Histórico
@@ -57,7 +57,7 @@ export function HistoricoTarefa({ tarefaId, versao = 0 }: { tarefaId: string; ve
                   <span className="text-rise-fg font-semibold">{a.usuario?.nome ?? "Sistema"}</span>{" "}
                   {descreverAtividade(a)}
                 </p>
-                <p className="text-rise-fg-4 text-[11px] mt-0.5">{quando(a.criado_em)}</p>
+                <p className="text-rise-fg-3 text-[11px] mt-0.5">{quando(a.criado_em)}</p>
               </li>
             ))}
           </ol>

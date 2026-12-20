@@ -191,7 +191,7 @@ export default function OKRDetail() {
   const cor = dept?.cor ?? "var(--rise-brand)";
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-6">
@@ -255,7 +255,7 @@ export default function OKRDetail() {
                 >
                   {getStatusLabel(okr.progresso)}
                 </span>
-                <span className="text-rise-fg text-[28px] font-bold">
+                <span className="text-rise-fg text-[28px] font-semibold">
                   {okr.progresso}%
                 </span>
               </div>
@@ -285,14 +285,14 @@ export default function OKRDetail() {
                       {kr.descricao}
                     </p>
                     <span
-                      className="text-[18px] font-bold whitespace-nowrap"
+                      className="text-[18px] font-semibold whitespace-nowrap"
                       style={{ color: statusColor }}
                     >
                       {kr.progresso}%
                     </span>
                   </div>
                   {kr.metrica && (
-                    <p className="text-rise-fg-4 text-[12px] mb-2 font-normal">
+                    <p className="text-rise-fg-3 text-[12px] mb-2 font-normal">
                       {kr.metrica}
                     </p>
                   )}
@@ -397,7 +397,7 @@ export default function OKRDetail() {
               );
             })}
             {(okr.key_results ?? []).length === 0 && (
-              <p className="text-rise-fg-4 text-[14px] font-normal">
+              <p className="text-rise-fg-3 text-[14px] font-normal">
                 Nenhum Key Result cadastrado.
               </p>
             )}
@@ -413,7 +413,7 @@ export default function OKRDetail() {
 
           <div className="space-y-4 mb-5">
             {comentarios.length === 0 && (
-              <p className="text-rise-fg-4 text-[13px]">
+              <p className="text-rise-fg-3 text-[13px]">
                 Nenhum comentário ainda. Use @ para chamar uma pessoa ou um departamento.
               </p>
             )}

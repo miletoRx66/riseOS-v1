@@ -56,7 +56,7 @@ export default function RelatorioDepartamento() {
     return (
       <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="font-bold text-rise-fg text-[24px] mb-4">
+          <h1 className="font-semibold text-rise-fg text-[24px] mb-4">
             Departamento não encontrado
           </h1>
           <Link
@@ -83,8 +83,8 @@ export default function RelatorioDepartamento() {
   const maxTrend = Math.max(1, ...monthlyTrend.map((p) => p.valor));
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="mb-8">
           <Link
@@ -100,15 +100,15 @@ export default function RelatorioDepartamento() {
                 className="w-16 h-16 rounded-lg flex items-center justify-center"
                 style={{ backgroundColor: `${tint(dept.cor, 0x20)}`, color: dept.cor }}
               >
-                <span className="font-bold text-[24px]">
+                <span className="font-semibold text-[24px]">
                   {dept.nome[0]}
                 </span>
               </div>
               <div>
-                <h1 className="font-bold text-rise-fg text-[32px]">
+                <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em]">
                   Relatório - {dept.nome}
                 </h1>
-                <p className="font-normal text-rise-fg-2 text-[16px]">
+                <p className="text-rise-fg-2 text-[14px]">
                   Análise detalhada de performance e métricas
                 </p>
               </div>
@@ -125,7 +125,7 @@ export default function RelatorioDepartamento() {
               <button
                 onClick={handleExportar}
                 disabled={exportando}
-                className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download size={18} />
                 {exportando ? "Gerando PDF..." : "Exportar Relatório"}
@@ -136,7 +136,7 @@ export default function RelatorioDepartamento() {
 
         {/* Métricas Principais */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -148,12 +148,12 @@ export default function RelatorioDepartamento() {
                 Membros
               </p>
             </div>
-            <p className="font-bold text-rise-fg text-[28px]">
+            <p className="font-semibold text-rise-fg text-[28px]">
               {dept.membros}
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -165,7 +165,7 @@ export default function RelatorioDepartamento() {
                 Taxa de Conclusão
               </p>
             </div>
-            <p className="font-bold text-rise-fg text-[28px] mb-1">
+            <p className="font-semibold text-rise-fg text-[28px] mb-1">
               {completionRate}%
             </p>
             <div className="flex items-center gap-1 text-pos">
@@ -176,7 +176,7 @@ export default function RelatorioDepartamento() {
             </div>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -188,12 +188,12 @@ export default function RelatorioDepartamento() {
                 Tarefas Ativas
               </p>
             </div>
-            <p className="font-bold text-rise-fg text-[28px]">
+            <p className="font-semibold text-rise-fg text-[28px]">
               {tarefas.length - completedTasks}
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center gap-3 mb-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center"
@@ -205,7 +205,7 @@ export default function RelatorioDepartamento() {
                 Documentos
               </p>
             </div>
-            <p className="font-bold text-rise-fg text-[28px]">
+            <p className="font-semibold text-rise-fg text-[28px]">
               {dept.documentos}
             </p>
           </div>
@@ -214,7 +214,7 @@ export default function RelatorioDepartamento() {
         {/* OKR Principal e Status */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* OKR Principal */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 flex items-center gap-2">
               <Target size={20} style={{ color: dept.cor }} />
               OKR Principal
@@ -231,14 +231,14 @@ export default function RelatorioDepartamento() {
                   <div className="flex items-center gap-3">
                     <div className="flex-1 bg-rise-raised rounded-full h-3">
                       <div
-                        className="h-3 rounded-full transition-all"
+                        className="h-3 rounded-full transition-colors"
                         style={{
                           width: `${principalOkr.progresso}%`,
                           backgroundColor: dept.cor,
                         }}
                       />
                     </div>
-                    <span className="font-bold text-rise-fg text-[18px]">
+                    <span className="font-semibold text-rise-fg text-[18px]">
                       {principalOkr.progresso}%
                     </span>
                   </div>
@@ -283,7 +283,7 @@ export default function RelatorioDepartamento() {
           </div>
 
           {/* Distribuição de Status */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
               Status das Tarefas
             </h2>
@@ -352,7 +352,7 @@ export default function RelatorioDepartamento() {
         </div>
 
         {/* Tendência Mensal */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-8">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-8">
           <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Tarefas concluídas por mês (6 meses)
           </h2>
@@ -361,7 +361,7 @@ export default function RelatorioDepartamento() {
               <div key={item.chave} className="flex-1 flex flex-col items-center h-full">
                 <div className="flex-1 flex items-end w-full">
                   <div
-                    className="w-full rounded-t transition-all hover:opacity-80"
+                    className="w-full rounded-t transition-colors hover:opacity-80"
                     style={{
                       height: `${(item.valor / maxTrend) * 100}%`,
                       minHeight: item.valor > 0 ? 4 : 0,
@@ -381,7 +381,7 @@ export default function RelatorioDepartamento() {
         </div>
 
         {/* Tarefas Recentes */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
           <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Tarefas Recentes
           </h2>
@@ -391,7 +391,7 @@ export default function RelatorioDepartamento() {
                 <Link
                   key={tarefa.id}
                   to={`/tarefas/${tarefa.id}`}
-                  className="flex items-center justify-between p-4 border border-rise-line rounded-lg hover:border-rise-fg-4 hover:bg-rise-raised transition-all group"
+                  className="flex items-center justify-between p-4 border border-rise-line rounded-lg hover:border-rise-line-3 hover:bg-rise-raised transition-colors group"
                 >
                   <div className="flex items-center gap-4 flex-1">
                     <div
@@ -417,7 +417,7 @@ export default function RelatorioDepartamento() {
                   </div>
                   <div className="flex items-center gap-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-[11px] font-medium ${
+                      className={`inline-flex items-center h-[22px] px-2 rounded-[6px] text-[11px] font-semibold ${
                         tarefa.prioridade === "alta"
                           ? "bg-neg/20 text-neg"
                           : tarefa.prioridade === "media"

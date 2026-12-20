@@ -101,7 +101,7 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
       <div className="bg-rise-surface border border-rise-line-3 max-w-[560px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-between p-6 border-b border-rise-line">
           <div className="flex items-center gap-3">
-            <h2 className="text-rise-fg text-[20px] font-bold">Lançar AUM</h2>
+            <h2 className="text-rise-fg text-[20px] font-semibold">Lançar AUM</h2>
             {isEdicao && !carregandoSnap && (
               <span className="bg-warn/15 text-warn text-[11px] font-semibold px-2 py-0.5 rounded-full border border-warn/30">
                 Editando existente
@@ -117,7 +117,7 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
           <div>
             <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Produto</label>
             <select value={produtoId} onChange={e => setProdutoId(e.target.value)}
-              className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
+              className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
               {produtos.map(p => <option key={p.id} value={p.id}>{p.nome}</option>)}
             </select>
           </div>
@@ -140,16 +140,16 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
             <input
               type={frequencia === "mensal" ? "month" : "week"}
               value={comp} onChange={e => setComp(e.target.value)}
-              className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none"
+              className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none"
             />
             {frequencia === "semanal" && comp && (
-              <p className="text-rise-fg-4 text-[11px] mt-1">Competência semanal: {comp}</p>
+              <p className="text-rise-fg-3 text-[11px] mt-1">Competência semanal: {comp}</p>
             )}
           </div>
 
           {/* Inputs AUM */}
           {carregandoSnap ? (
-            <div className="flex items-center justify-center py-6 text-rise-fg-4 text-[13px] gap-2">
+            <div className="flex items-center justify-center py-6 text-rise-fg-3 text-[13px] gap-2">
               <div className="w-4 h-4 border-2 border-warn border-t-transparent rounded-full animate-spin" />
               Verificando lançamento anterior...
             </div>
@@ -163,7 +163,7 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
                 <div key={label}>
                   <label className="block text-[12px] font-semibold mb-1.5" style={{ color: cor }}>{label}</label>
                   <input value={val} onChange={e => set(e.target.value)} placeholder="0.00" type="number" step="0.01"
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:outline-none transition-colors"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:outline-none transition-colors"
                     style={{ borderColor: val ? cor : undefined }} />
                 </div>
               ))}
@@ -179,7 +179,7 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
             ].map(({ label, val, cor }) => (
               <div key={label} className="text-center">
                 <p className="text-[11px] mb-1" style={{ color: cor }}>{label}</p>
-                <p className="text-rise-fg text-[13px] font-bold">{fmt(val)}</p>
+                <p className="text-rise-fg text-[13px] font-semibold">{fmt(val)}</p>
               </div>
             ))}
           </div>
@@ -187,7 +187,7 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
           <div>
             <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Notas (opcional)</label>
             <textarea value={notas} onChange={e => setNotas(e.target.value)} rows={2}
-              className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none resize-none" />
+              className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none resize-none" />
           </div>
 
           {erro && <p className="text-neg text-[13px]">{erro}</p>}
@@ -249,7 +249,7 @@ function ModalTransacao({ userId, onSalvo, onFechar }: ModalTransacaoProps) {
     <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
       <div className="bg-rise-surface border border-rise-line-3 max-w-[480px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-between p-6 border-b border-rise-line">
-          <h2 className="text-rise-fg text-[20px] font-bold">Nova Transação</h2>
+          <h2 className="text-rise-fg text-[20px] font-semibold">Nova Transação</h2>
           <button onClick={onFechar} className="text-rise-fg-4 hover:text-rise-fg"><X size={20} /></button>
         </div>
         <div className="p-6 space-y-4">
@@ -268,25 +268,25 @@ function ModalTransacao({ userId, onSalvo, onFechar }: ModalTransacaoProps) {
           <div>
             <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Categoria</label>
             <select value={categoria} onChange={e => setCategoria(e.target.value)}
-              className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
+              className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
               {categorias.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
             </select>
           </div>
           <div>
             <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Descrição</label>
             <input value={descricao} onChange={e => setDescricao(e.target.value)} placeholder="Descrição da transação"
-              className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
+              className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Valor (R$)</label>
               <input type="number" step="0.01" value={valor} onChange={e => setValor(e.target.value)} placeholder="0.00"
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
             </div>
             <div>
               <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Status</label>
               <select value={status} onChange={e => setStatus(e.target.value as any)}
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none">
                 <option value="pendente">Pendente</option>
                 <option value="confirmado">Confirmado</option>
                 <option value="pago">Pago</option>
@@ -297,12 +297,12 @@ function ModalTransacao({ userId, onSalvo, onFechar }: ModalTransacaoProps) {
             <div>
               <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Data</label>
               <input type="date" value={data} onChange={e => setData(e.target.value)}
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
             </div>
             <div>
               <label className="block text-rise-fg-2 text-[12px] font-semibold mb-1.5">Competência</label>
               <input type="month" value={competencia} onChange={e => setComp(e.target.value)}
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
             </div>
           </div>
           {erro && <p className="text-neg text-[13px]">{erro}</p>}
@@ -619,24 +619,24 @@ export default function DepartamentoFinanceiro() {
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
           <div>
-            <h1 className="font-bold text-rise-fg text-[32px] mb-1">Financeiro</h1>
-            <p className="text-rise-fg-2 text-[15px]">
+            <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">Financeiro</h1>
+            <p className="text-rise-fg-2 text-[14px]">
               {formatarCompetencia(competencia)} · {vista === "operacional" ? "Vista Operacional" : "Vista Executiva"}
             </p>
           </div>
           <div className="flex items-center gap-3 flex-wrap">
             {/* Competência */}
             <input type="month" value={competencia} onChange={e => setCompetencia(e.target.value)}
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[14px] focus:border-warn focus:outline-none" />
 
             {/* Vista toggle */}
-            <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1">
+            <div className="flex items-center gap-1 bg-rise-surface border border-rise-line-2 rounded-[14px] p-1">
               {(["operacional", "executiva"] as const).map(v => (
                 <button key={v} onClick={() => setVista(v)}
                   className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors ${
@@ -684,8 +684,8 @@ export default function DepartamentoFinanceiro() {
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-4">
                 <Layers size={18} className="text-warn" />
-                <h2 className="text-rise-fg text-[18px] font-bold">Assets Under Management</h2>
-                <span className="text-rise-fg-4 text-[13px]">· {formatarCompetencia(competencia)}</span>
+                <h2 className="text-rise-fg text-[18px] font-semibold">Assets Under Management</h2>
+                <span className="text-rise-fg-3 text-[13px]">· {formatarCompetencia(competencia)}</span>
               </div>
 
               {/* KPIs AUM */}
@@ -696,15 +696,15 @@ export default function DepartamentoFinanceiro() {
                   { label: "Fees Gerados", val: fees_gerados, cor: "var(--rise-warn)", icon: TrendingUp, desc: "AUM − Total Investido" },
                   { label: "Volume Transacionado", val: volume_transacionado, cor: "var(--rise-fg-3)", icon: LayoutGrid, desc: "Aportes + Resgates" },
                 ].map(({ label, val, cor, icon: Icon, desc }) => (
-                  <div key={label} className="bg-rise-surface border border-rise-line rounded-xl p-5 hover:border-rise-line-3 transition-colors">
+                  <div key={label} className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-rise-line-3 transition-colors">
                     <div className="flex items-center justify-between mb-3">
                       <p className="text-rise-fg-2 text-[13px]">{label}</p>
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(cor, 0x20)}` }}>
                         <Icon size={17} style={{ color: cor }} />
                       </div>
                     </div>
-                    <p className="text-rise-fg text-[22px] font-bold mb-1">{fmt(val)}</p>
-                    <p className="text-rise-fg-4 text-[11px]">{desc}</p>
+                    <p className="text-rise-fg text-[22px] font-semibold mb-1">{fmt(val)}</p>
+                    <p className="text-rise-fg-3 text-[11px]">{desc}</p>
                   </div>
                 ))}
               </div>
@@ -713,8 +713,8 @@ export default function DepartamentoFinanceiro() {
               {snapshots.length === 0 ? (
                 <div className="bg-rise-surface border border-rise-line-2 border-dashed rounded-xl p-10 text-center">
                   <Layers size={32} className="text-rise-fg-4 mx-auto mb-3" />
-                  <p className="text-rise-fg-4 text-[14px]">Nenhum snapshot para {formatarCompetencia(competencia)}.</p>
-                  {podeEditar && <p className="text-rise-fg-4 text-[13px] mt-1">Clique em "Lançar AUM" para adicionar.</p>}
+                  <p className="text-rise-fg-3 text-[14px]">Nenhum snapshot para {formatarCompetencia(competencia)}.</p>
+                  {podeEditar && <p className="text-rise-fg-3 text-[13px] mt-1">Clique em "Lançar AUM" para adicionar.</p>}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -722,14 +722,14 @@ export default function DepartamentoFinanceiro() {
                     const produto = produtos.find(p => p.id === snap.produto_id);
                     const m = computarMetricas(snap);
                     return (
-                      <div key={snap.id} className="bg-rise-surface border border-rise-line rounded-xl p-5 hover:border-rise-line-3 transition-colors">
+                      <div key={snap.id} className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-rise-line-3 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
                           <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(produto?.cor ?? "var(--rise-warn)", 0x20)}` }}>
                             <Package size={18} style={{ color: produto?.cor ?? "var(--rise-warn)" }} />
                           </div>
                           <div>
-                            <p className="text-rise-fg text-[15px] font-bold">{produto?.nome ?? snap.produto_id}</p>
-                            <p className="text-rise-fg-4 text-[12px]">{snap.classe} · {formatarCompetencia(snap.competencia)}</p>
+                            <p className="text-rise-fg text-[15px] font-semibold">{produto?.nome ?? snap.produto_id}</p>
+                            <p className="text-rise-fg-3 text-[12px]">{snap.classe} · {formatarCompetencia(snap.competencia)}</p>
                           </div>
                           <span className="ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-warn/10 text-warn">AUM</span>
                         </div>
@@ -762,35 +762,35 @@ export default function DepartamentoFinanceiro() {
               <div className="mb-8">
                 <div className="flex items-center gap-2 mb-5">
                   <TrendingUp size={18} className="text-warn" />
-                  <h2 className="text-rise-fg text-[18px] font-bold">Insights-Chave</h2>
-                  <span className="text-rise-fg-4 text-[13px]">· {formatarCompetencia(competencia)}</span>
+                  <h2 className="text-rise-fg text-[18px] font-semibold">Insights-Chave</h2>
+                  <span className="text-rise-fg-3 text-[13px]">· {formatarCompetencia(competencia)}</span>
                 </div>
 
                 {/* KPI Cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                   <div className="bg-rise-surface border border-brand/30 rounded-xl p-5">
-                    <p className="text-rise-fg-4 text-[11px] uppercase tracking-wider mb-2">Maior AUM</p>
+                    <p className="text-rise-fg-3 text-[11px] uppercase tracking-wider mb-2">Maior AUM</p>
                     <p className="text-rise-fg-2 text-[13px] font-semibold truncate mb-1">{insightsAUM.maiorAUM.shortNome}</p>
-                    <p className="text-brand text-[20px] font-bold leading-tight">{fmt(insightsAUM.maiorAUM.aum_total)}</p>
-                    <p className="text-rise-fg-4 text-[11px] mt-1">{insightsAUM.maiorAUM.concentracaoPct.toFixed(1)}% do AUM total</p>
+                    <p className="text-brand text-[20px] font-semibold leading-tight">{fmt(insightsAUM.maiorAUM.aum_total)}</p>
+                    <p className="text-rise-fg-3 text-[11px] mt-1">{insightsAUM.maiorAUM.concentracaoPct.toFixed(1)}% do AUM total</p>
                   </div>
                   <div className="bg-rise-surface border border-warn/30 rounded-xl p-5">
-                    <p className="text-rise-fg-4 text-[11px] uppercase tracking-wider mb-2">Maior Rendimento</p>
+                    <p className="text-rise-fg-3 text-[11px] uppercase tracking-wider mb-2">Maior Rendimento</p>
                     <p className="text-rise-fg-2 text-[13px] font-semibold truncate mb-1">{insightsAUM.maiorFeeRatio.shortNome}</p>
-                    <p className="text-warn text-[20px] font-bold leading-tight">{insightsAUM.maiorFeeRatio.feeRatioPct.toFixed(2)}%</p>
-                    <p className="text-rise-fg-4 text-[11px] mt-1">fees / AUM · {fmt(insightsAUM.maiorFeeRatio.fees_gerados)}</p>
+                    <p className="text-warn text-[20px] font-semibold leading-tight">{insightsAUM.maiorFeeRatio.feeRatioPct.toFixed(2)}%</p>
+                    <p className="text-rise-fg-3 text-[11px] mt-1">fees / AUM · {fmt(insightsAUM.maiorFeeRatio.fees_gerados)}</p>
                   </div>
                   <div className="bg-rise-surface border border-info/30 rounded-xl p-5">
-                    <p className="text-rise-fg-4 text-[11px] uppercase tracking-wider mb-2">Maior Atividade</p>
+                    <p className="text-rise-fg-3 text-[11px] uppercase tracking-wider mb-2">Maior Atividade</p>
                     <p className="text-rise-fg-2 text-[13px] font-semibold truncate mb-1">{insightsAUM.maiorVolume.shortNome}</p>
-                    <p className="text-info text-[20px] font-bold leading-tight">{fmt(insightsAUM.maiorVolume.volume_transacionado)}</p>
-                    <p className="text-rise-fg-4 text-[11px] mt-1">volume transacionado</p>
+                    <p className="text-info text-[20px] font-semibold leading-tight">{fmt(insightsAUM.maiorVolume.volume_transacionado)}</p>
+                    <p className="text-rise-fg-3 text-[11px] mt-1">volume transacionado</p>
                   </div>
                   <div className="bg-rise-surface border border-pos/30 rounded-xl p-5">
-                    <p className="text-rise-fg-4 text-[11px] uppercase tracking-wider mb-2">Fee Ratio Consolidado</p>
+                    <p className="text-rise-fg-3 text-[11px] uppercase tracking-wider mb-2">Fee Ratio Consolidado</p>
                     <p className="text-rise-fg-2 text-[13px] font-semibold mb-1">{snapshots.length} produto{snapshots.length !== 1 ? "s" : ""}</p>
-                    <p className="text-pos text-[20px] font-bold leading-tight">{insightsAUM.feeRatioTotal.toFixed(2)}%</p>
-                    <p className="text-rise-fg-4 text-[11px] mt-1">fees / AUM total · {fmt(fees_gerados)}</p>
+                    <p className="text-pos text-[20px] font-semibold leading-tight">{insightsAUM.feeRatioTotal.toFixed(2)}%</p>
+                    <p className="text-rise-fg-3 text-[11px] mt-1">fees / AUM total · {fmt(fees_gerados)}</p>
                   </div>
                 </div>
 
@@ -798,12 +798,12 @@ export default function DepartamentoFinanceiro() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
 
                   {/* AUM por Produto — barras horizontais */}
-                  <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+                  <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
                     <p className="text-rise-fg text-[14px] font-semibold mb-4">AUM por Produto</p>
                     <ResponsiveContainer width="100%" height={220}>
                       <BarChart data={insightsAUM.aumChartData} layout="vertical"
                         margin={{ top: 0, right: 60, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" horizontal={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--rise-line)" horizontal={false} />
                         <XAxis type="number" hide />
                         <YAxis type="category" dataKey="name" width={72}
                           tick={{ fill: "var(--rise-fg-3)", fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -818,19 +818,19 @@ export default function DepartamentoFinanceiro() {
                           ))}
                           <LabelList dataKey="aum" position="right"
                             formatter={(v: number) => `${totalAUM > 0 ? ((v / totalAUM) * 100).toFixed(0) : 0}%`}
-                            style={{ fill: "#666", fontSize: 11 }} />
+                            style={{ fill: "var(--rise-fg-3)", fontSize: 11 }} />
                         </Bar>
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
 
                   {/* Aportes vs Resgates — barras agrupadas */}
-                  <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+                  <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
                     <p className="text-rise-fg text-[14px] font-semibold mb-4">Aportes vs Resgates</p>
                     <ResponsiveContainer width="100%" height={220}>
                       <BarChart data={insightsAUM.movChartData}
                         margin={{ top: 0, right: 10, left: 0, bottom: 0 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--rise-line)" vertical={false} />
                         <XAxis dataKey="name" tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }}
                           axisLine={false} tickLine={false} />
                         <YAxis hide />
@@ -848,7 +848,7 @@ export default function DepartamentoFinanceiro() {
                 </div>
 
                 {/* Tabela de análise cruzada */}
-                <div className="bg-rise-surface border border-rise-line rounded-xl overflow-hidden mb-4">
+                <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] overflow-hidden mb-4">
                   <div className="px-5 py-3.5 border-b border-rise-line-2">
                     <p className="text-rise-fg text-[14px] font-semibold">Análise Cruzada por Produto</p>
                   </div>
@@ -878,7 +878,7 @@ export default function DepartamentoFinanceiro() {
                                   <div className="w-16 bg-rise-raised rounded-full h-1.5">
                                     <div className="h-1.5 rounded-full" style={{ width: `${s.concentracaoPct}%`, backgroundColor: s.cor }} />
                                   </div>
-                                  <span className="text-rise-fg-4 text-[11px]">{s.concentracaoPct.toFixed(0)}%</span>
+                                  <span className="text-rise-fg-3 text-[11px]">{s.concentracaoPct.toFixed(0)}%</span>
                                 </div>
                               </td>
                               <td className="px-4 py-3 text-pos text-[13px]">{fmt(s.total_aportes)}</td>
@@ -890,7 +890,7 @@ export default function DepartamentoFinanceiro() {
                                 </span>
                               </td>
                               <td className="px-4 py-3">
-                                <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                                <span className={`inline-flex items-center h-[22px] px-2 rounded-[6px] text-[11px] font-semibold ${
                                   feeOk ? "bg-warn/15 text-warn" : "bg-neg/15 text-neg"
                                 }`}>
                                   {s.feeRatioPct.toFixed(2)}%
@@ -927,8 +927,8 @@ export default function DepartamentoFinanceiro() {
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-4">
                 <DollarSign size={18} className="text-pos" />
-                <h2 className="text-rise-fg text-[18px] font-bold">Financeiro Operacional</h2>
-                <span className="text-rise-fg-4 text-[13px]">· {formatarCompetencia(competencia)}</span>
+                <h2 className="text-rise-fg text-[18px] font-semibold">Financeiro Operacional</h2>
+                <span className="text-rise-fg-3 text-[13px]">· {formatarCompetencia(competencia)}</span>
               </div>
 
               {/* KPIs operacionais */}
@@ -939,14 +939,14 @@ export default function DepartamentoFinanceiro() {
                   { label: "Lucro Líquido", val: lucroLiquido, cor: "var(--rise-brand)", arrow: lucroLiquido >= 0 ? "up" : "down", diff: null },
                   { label: "Margem", val: null, pctVal: margem, cor: "var(--rise-warn)", arrow: "up", diff: null },
                 ].map(({ label, val, pctVal, cor, arrow }) => (
-                  <div key={label} className="bg-rise-surface border border-rise-line rounded-xl p-5">
+                  <div key={label} className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
                     <div className="flex items-center justify-between mb-3">
                       <p className="text-rise-fg-2 text-[13px]">{label}</p>
                       <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ backgroundColor: `${tint(cor, 0x20)}` }}>
                         {arrow === "up" ? <TrendingUp size={17} style={{ color: cor }} /> : <TrendingDown size={17} style={{ color: cor }} />}
                       </div>
                     </div>
-                    <p className="text-rise-fg text-[22px] font-bold">
+                    <p className="text-rise-fg text-[22px] font-semibold">
                       {pctVal !== undefined ? `${pctVal.toFixed(1)}%` : fmt(val ?? 0)}
                     </p>
                   </div>
@@ -955,18 +955,18 @@ export default function DepartamentoFinanceiro() {
             </div>
 
             {/* Gráfico fluxo de caixa — visível nas duas vistas */}
-            <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-6">
-              <h2 className="text-rise-fg text-[18px] font-bold mb-6">Fluxo de Caixa — Últimos 6 meses</h2>
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-6">
+              <h2 className="text-rise-fg text-[18px] font-semibold mb-6">Fluxo de Caixa — Últimos 6 meses</h2>
               {fluxo.every(f => f.receitas === 0 && f.despesas === 0) ? (
-                <div className="flex items-center justify-center h-[200px] text-rise-fg-4 text-[14px]">
+                <div className="flex items-center justify-center h-[200px] text-rise-fg-3 text-[14px]">
                   Sem transações no período. Lance os dados para ver o gráfico.
                 </div>
               ) : (
                 <ResponsiveContainer width="100%" height={300}>
                   <LineChart data={fluxo}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#222" />
-                    <XAxis dataKey="mesNome" stroke="#555" style={{ fontSize: 12 }} />
-                    <YAxis stroke="#555" style={{ fontSize: 12 }} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="var(--rise-line)" />
+                    <XAxis dataKey="mesNome" stroke="var(--rise-fg-3)" style={{ fontSize: 12 }} />
+                    <YAxis stroke="var(--rise-fg-3)" style={{ fontSize: 12 }} tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`} />
                     <Tooltip contentStyle={{ backgroundColor: "var(--rise-raised)", border: "1px solid var(--rise-line)", borderRadius: 8 }}
                       formatter={(v: any) => fmt(v)} />
                     <Legend wrapperStyle={{ fontSize: 13 }} />
@@ -988,8 +988,8 @@ export default function DepartamentoFinanceiro() {
                   ].map(({ titulo, cats }) => {
                     const max = Math.max(...cats.map(c => c.total), 1);
                     return (
-                      <div key={titulo} className="bg-rise-surface border border-rise-line rounded-xl p-6">
-                        <h3 className="text-rise-fg text-[16px] font-bold mb-4">{titulo}</h3>
+                      <div key={titulo} className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
+                        <h3 className="text-rise-fg text-[16px] font-semibold mb-4">{titulo}</h3>
                         <div className="space-y-3">
                           {cats.map(cat => (
                             <div key={cat.id}>
@@ -998,7 +998,7 @@ export default function DepartamentoFinanceiro() {
                                 <span className="text-rise-fg text-[13px] font-semibold">{fmt(cat.total)}</span>
                               </div>
                               <div className="w-full bg-rise-raised rounded-full h-1.5">
-                                <div className="h-1.5 rounded-full transition-all" style={{ width: `${(cat.total / max) * 100}%`, backgroundColor: cat.cor }} />
+                                <div className="h-1.5 rounded-full transition-colors" style={{ width: `${(cat.total / max) * 100}%`, backgroundColor: cat.cor }} />
                               </div>
                             </div>
                           ))}
@@ -1009,11 +1009,11 @@ export default function DepartamentoFinanceiro() {
                 </div>
 
                 {/* Tabela de transações */}
-                <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+                <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
                   <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
-                    <h2 className="text-rise-fg text-[18px] font-bold">Transações</h2>
+                    <h2 className="text-rise-fg text-[18px] font-semibold">Transações</h2>
                     <select value={filtroTipo} onChange={e => { setFiltroTipo(e.target.value as any); }}
-                      className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:border-warn focus:outline-none">
+                      className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[13px] focus:border-warn focus:outline-none">
                       <option value="todos">Todos os Tipos</option>
                       <option value="receita">Receitas</option>
                       <option value="despesa">Despesas</option>
@@ -1022,8 +1022,8 @@ export default function DepartamentoFinanceiro() {
 
                   {transacoes.length === 0 ? (
                     <div className="text-center py-10">
-                      <p className="text-rise-fg-4 text-[14px]">Nenhuma transação em {formatarCompetencia(competencia)}.</p>
-                      {podeEditar && <p className="text-rise-fg-4 text-[13px] mt-1">Use "+ Transação" ou "Importar CSV" para adicionar.</p>}
+                      <p className="text-rise-fg-3 text-[14px]">Nenhuma transação em {formatarCompetencia(competencia)}.</p>
+                      {podeEditar && <p className="text-rise-fg-3 text-[13px] mt-1">Use "+ Transação" ou "Importar CSV" para adicionar.</p>}
                     </div>
                   ) : (
                     <div className="overflow-x-auto">
@@ -1082,7 +1082,7 @@ export default function DepartamentoFinanceiro() {
         <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
           <div className="bg-rise-surface border border-rise-line-3 max-w-[800px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
-              <h2 className="text-rise-fg text-[22px] font-bold">Importar Transações CSV</h2>
+              <h2 className="text-rise-fg text-[22px] font-semibold">Importar Transações CSV</h2>
               <button onClick={() => { setIsImportModalOpen(false); setImportStep("upload"); setCsvFile(null); setParsedData([]); setImportErrors([]); }}
                 className="text-rise-fg-4 hover:text-rise-fg"><X size={20} /></button>
             </div>
@@ -1097,12 +1097,12 @@ export default function DepartamentoFinanceiro() {
                   </button>
                 </div>
                 <div onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}
-                  className={`border-2 border-dashed rounded-xl p-10 text-center transition-all ${isDragging ? "border-warn bg-warn/5" : "border-rise-line hover:border-rise-fg-4"}`}>
+                  className={`border-2 border-dashed rounded-xl p-10 text-center transition-colors ${isDragging ? "border-warn bg-warn/5" : "border-rise-line hover:border-rise-line-3"}`}>
                   <input type="file" accept=".csv" onChange={handleFileSelect} className="hidden" id="fin-csv" />
                   <label htmlFor="fin-csv" className="cursor-pointer">
                     <FileSpreadsheet size={40} className="text-warn mx-auto mb-3" />
                     {csvFile ? <p className="text-rise-fg text-[15px]">{csvFile.name}</p> : (
-                      <><p className="text-rise-fg text-[16px] mb-1">Arraste ou clique para selecionar</p><p className="text-rise-fg-4 text-[13px]">Apenas .csv</p></>
+                      <><p className="text-rise-fg text-[16px] mb-1">Arraste ou clique para selecionar</p><p className="text-rise-fg-3 text-[13px]">Apenas .csv</p></>
                     )}
                   </label>
                 </div>
@@ -1142,7 +1142,7 @@ export default function DepartamentoFinanceiro() {
             {importStep === "success" && (
               <div className="p-10 text-center">
                 <CheckCircle size={48} className="text-pos mx-auto mb-4" />
-                <p className="text-rise-fg text-[20px] font-bold">{parsedData.length} transações importadas!</p>
+                <p className="text-rise-fg text-[20px] font-semibold">{parsedData.length} transações importadas!</p>
               </div>
             )}
 

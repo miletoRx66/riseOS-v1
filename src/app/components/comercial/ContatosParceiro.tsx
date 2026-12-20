@@ -70,7 +70,7 @@ export function ContatosParceiro({ parceiroId }: { parceiroId: string }) {
                 </span>
               )}
             </div>
-            {c.papel && <p className="text-rise-fg-4 text-[12px] mt-0.5">{c.papel}</p>}
+            {c.papel && <p className="text-rise-fg-3 text-[12px] mt-0.5">{c.papel}</p>}
             <div className="flex gap-4 mt-1.5 flex-wrap">
               {c.telefone && <span className="text-rise-fg-3 text-[12px] flex items-center gap-1"><Phone size={11} />{c.telefone}</span>}
               {c.email && <span className="text-rise-fg-3 text-[12px] flex items-center gap-1"><Mail size={11} />{c.email}</span>}
@@ -83,16 +83,16 @@ export function ContatosParceiro({ parceiroId }: { parceiroId: string }) {
       ))}
 
       {adicionando ? (
-        <div className="bg-rise-bg border border-rise-line-2 rounded-xl p-4 space-y-3">
+        <div className="bg-rise-bg border border-rise-line-2 rounded-[14px] p-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <input value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} placeholder="Nome *"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
             <input value={form.papel} onChange={(e) => setForm({ ...form, papel: e.target.value })} placeholder="Papel (ex.: sócio, família fundadora)"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
             <input value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} placeholder="Telefone"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
             <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="E-mail"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
           </div>
           <label className="flex items-center gap-2 text-rise-fg-2 text-[13px]">
             <input type="checkbox" checked={form.decisor} onChange={(e) => setForm({ ...form, decisor: e.target.checked })} className="accent-brand" />

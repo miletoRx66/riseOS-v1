@@ -176,8 +176,8 @@ export default function TarefaDetail() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
-        <div className="max-w-[1200px] mx-auto">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+        <div className="max-w-[1760px] mx-auto">
           <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
               Tarefa não encontrada
@@ -392,8 +392,8 @@ export default function TarefaDetail() {
   const comentariosRaiz = comentarios.filter((c) => !c.parent_id);
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="mb-6">
 
@@ -730,7 +730,7 @@ export default function TarefaDetail() {
                                   {formatarDataHora(comentario.criado_em)}
                                 </span>
                                 {comentario.editado && (
-                                  <span className="text-rise-fg-4 text-[11px] font-normal">
+                                  <span className="text-rise-fg-3 text-[11px] font-normal">
                                     (editado)
                                   </span>
                                 )}
@@ -800,7 +800,7 @@ export default function TarefaDetail() {
                                         <span className="font-semibold text-rise-fg text-[13px]">
                                           {nomeResposta}
                                         </span>
-                                        <span className="text-rise-fg-4 text-[11px] font-normal">
+                                        <span className="text-rise-fg-3 text-[11px] font-normal">
                                           {formatarDataHora(resposta.criado_em)}
                                         </span>
                                       </div>

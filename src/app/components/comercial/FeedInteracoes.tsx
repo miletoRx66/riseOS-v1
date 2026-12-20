@@ -52,7 +52,7 @@ export function FeedInteracoes({
         const t = TIPO_INTERACAO[c.tipo] ?? TIPO_INTERACAO.nota;
         return (
           <div key={c.id} className="flex gap-3">
-            <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-bold text-rise-fg-3 flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-semibold text-rise-fg-3 flex-shrink-0">
               {c.usuario?.nome ? c.usuario.nome[0].toUpperCase() : "?"}
             </div>
             <div className="flex-1 min-w-0">
@@ -64,7 +64,7 @@ export function FeedInteracoes({
                     {t.label}
                   </span>
                 )}
-                <span className="text-rise-fg-4 text-[11px]">
+                <span className="text-rise-fg-3 text-[11px]">
                   {new Date(c.criado_em).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
                 </span>
               </div>
@@ -90,7 +90,7 @@ export function FeedInteracoes({
           ))}
         </div>
         <div className="flex gap-3">
-          <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-bold text-rise-fg-3 flex-shrink-0">
+          <div className="w-8 h-8 rounded-full bg-rise-raised flex items-center justify-center text-[12px] font-semibold text-rise-fg-3 flex-shrink-0">
             {usuarioNome ? usuarioNome[0].toUpperCase() : "?"}
           </div>
           <div className="flex-1 flex gap-2">

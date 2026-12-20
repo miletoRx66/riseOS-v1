@@ -27,9 +27,9 @@ function Logo() {
   return (
     <div className="flex items-center gap-3 mb-6">
       <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded-xl flex items-center justify-center">
-        <span className="font-bold text-on-inverse text-[20px]">R</span>
+        <span className="font-semibold text-on-inverse text-[20px]">R</span>
       </div>
-      <span className="font-bold text-rise-fg text-[20px]">Rise Finance · Suporte</span>
+      <span className="font-semibold text-rise-fg text-[20px]">Rise Finance · Suporte</span>
     </div>
   );
 }
@@ -109,14 +109,14 @@ export default function SolicitacaoPublica() {
     setEstado("form");
   }
 
-  const campo = "w-full bg-rise-bg border rounded-lg px-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none";
+  const campo = "w-full bg-rise-bg border rounded-lg px-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
   const borda = (k: string) => (erros[k] ? "border-neg" : "border-rise-line");
   const Erro = ({ k }: { k: string }) => (erros[k] ? <p className="text-neg text-[12px] mt-1">{erros[k]}</p> : null);
 
   return (
     <div className="min-h-screen bg-rise-bg flex justify-center p-4 sm:py-12">
       <div className="w-full max-w-[620px]">
-        <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 sm:p-8">
+        <div className="bg-rise-surface border border-rise-line rounded-[16px] p-6 sm:p-8">
           <Logo />
 
           {estado === "carregando" && (
@@ -128,7 +128,7 @@ export default function SolicitacaoPublica() {
           {estado === "invalido" && (
             <div className="text-center py-8">
               <AlertCircle size={40} className="text-neg mx-auto mb-3" />
-              <h1 className="text-rise-fg text-[20px] font-bold mb-2">Link inválido ou desativado</h1>
+              <h1 className="text-rise-fg text-[20px] font-semibold mb-2">Link inválido ou desativado</h1>
               <p className="text-rise-fg-2 text-[14px]">Peça um novo link à equipe da Rise Finance.</p>
             </div>
           )}
@@ -136,11 +136,11 @@ export default function SolicitacaoPublica() {
           {estado === "enviado" && (
             <div className="text-center py-6">
               <CheckCircle2 size={44} className="text-pos mx-auto mb-3" />
-              <h1 className="text-rise-fg text-[22px] font-bold mb-2">Solicitação recebida</h1>
+              <h1 className="text-rise-fg text-[22px] font-semibold mb-2">Solicitação recebida</h1>
               <p className="text-rise-fg-2 text-[14px] mb-5">
                 A equipe foi avisada e vai analisar. Guarde o protocolo para acompanhar:
               </p>
-              <p className="inline-block font-mono text-[22px] font-bold tracking-wider text-brand bg-brand/10 rounded-lg px-5 py-2 mb-6">
+              <p className="inline-block font-mono text-[22px] font-semibold tracking-wider text-brand bg-brand/10 rounded-lg px-5 py-2 mb-6">
                 {protocolo}
               </p>
               <div>
@@ -154,7 +154,7 @@ export default function SolicitacaoPublica() {
 
           {estado === "form" && link && (
             <form onSubmit={enviar} noValidate>
-              <h1 className="text-rise-fg text-[22px] font-bold mb-1">Reportar um erro ou fazer um pedido</h1>
+              <h1 className="text-rise-fg text-[22px] font-semibold mb-1">Reportar um erro ou fazer um pedido</h1>
               <p className="text-rise-fg-2 text-[14px] mb-6">
                 Canal: <span className="text-rise-fg font-semibold">{link.nome}</span>. Não é preciso ter conta no RiseOS.
               </p>
@@ -180,7 +180,7 @@ export default function SolicitacaoPublica() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {(Object.entries(TIPOS_SOLICITACAO) as [TipoSolicitacao, { label: string; ajuda: string }][]).map(([v, c]) => (
                       <label key={v} className={`flex items-start gap-2.5 p-3 rounded-lg border cursor-pointer transition-colors ${
-                        form.tipo === v ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-fg-4"}`}>
+                        form.tipo === v ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-line-3"}`}>
                         <input type="radio" name="tipo" checked={form.tipo === v}
                           onChange={() => setForm({ ...form, tipo: v })} className="mt-1 accent-brand" />
                         <span>
@@ -213,7 +213,7 @@ export default function SolicitacaoPublica() {
                   <div className="flex flex-wrap gap-2">
                     {(Object.entries(URGENCIAS) as [Urgencia, { label: string }][]).map(([v, c]) => (
                       <label key={v} className={`px-3.5 py-2 rounded-lg border text-[13px] cursor-pointer transition-colors ${
-                        form.urgencia === v ? "border-brand bg-brand/5 text-rise-fg font-semibold" : "border-rise-line text-rise-fg-2 hover:border-rise-fg-4"}`}>
+                        form.urgencia === v ? "border-brand bg-brand/5 text-rise-fg font-semibold" : "border-rise-line text-rise-fg-2 hover:border-rise-line-3"}`}>
                         <input type="radio" name="urgencia" className="sr-only" checked={form.urgencia === v}
                           onChange={() => setForm({ ...form, urgencia: v })} />
                         {c.label}
@@ -227,7 +227,7 @@ export default function SolicitacaoPublica() {
                   {arquivos.length > 0 && (
                     <ul className="space-y-1.5 mb-2">
                       {arquivos.map((a, i) => (
-                        <li key={`${a.name}-${i}`} className="flex items-center justify-between gap-2 bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-[13px]">
+                        <li key={`${a.name}-${i}`} className="flex items-center justify-between gap-2 bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-[13px]">
                           <span className="flex items-center gap-2 min-w-0 text-rise-fg-2">
                             {a.type === "application/pdf" ? <FileText size={14} /> : <ImageIcon size={14} />}
                             <span className="truncate">{a.name}</span>
@@ -259,7 +259,7 @@ export default function SolicitacaoPublica() {
                 </div>
 
                 {erroEnvio && (
-                  <div className="bg-neg/10 border border-neg/40 rounded-lg p-3 flex items-start gap-2">
+                  <div className="bg-err-bg border border-err-bd rounded-lg p-3 flex items-start gap-2">
                     <AlertCircle size={16} className="text-neg flex-shrink-0 mt-0.5" />
                     <p className="text-neg text-[13px]">{erroEnvio}</p>
                   </div>
@@ -273,7 +273,7 @@ export default function SolicitacaoPublica() {
             </form>
           )}
         </div>
-        <p className="text-center text-rise-fg-4 text-[12px] mt-4">Rise Finance · RiseOS</p>
+        <p className="text-center text-rise-fg-3 text-[12px] mt-4">Rise Finance · RiseOS</p>
       </div>
     </div>
   );

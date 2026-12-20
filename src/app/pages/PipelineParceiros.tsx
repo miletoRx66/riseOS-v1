@@ -56,7 +56,7 @@ function CamposModulos({
   if (form.trilha !== "infraestrutura") return null;
   return (
     <div>
-      <label className="text-rise-fg-4 text-[12px] mb-2 block">
+      <label className="text-rise-fg-3 text-[12px] mb-2 block">
         Módulos contratados <span className="text-rise-fg-4">(múltipla escolha)</span>
       </label>
       <div className="grid grid-cols-2 gap-2">
@@ -68,8 +68,8 @@ function CamposModulos({
                 ...form,
                 modulos_infra: ativo ? form.modulos_infra.filter((m) => m !== v) : [...form.modulos_infra, v],
               })}
-              className={`px-3 py-2 rounded-lg text-[12px] font-semibold border text-left transition-all ${
-                ativo ? "" : "bg-rise-bg border-rise-line text-rise-fg-3 hover:border-rise-fg-4"
+              className={`px-3 py-2 rounded-lg text-[12px] font-semibold border text-left transition-colors ${
+                ativo ? "" : "bg-rise-bg border-rise-line text-rise-fg-3 hover:border-rise-line-3"
               }`}
               style={ativo ? { background: `${tint(cfg.color, 0x15)}`, borderColor: `${tint(cfg.color, 0x50)}`, color: cfg.color } : undefined}>
               {ativo && <span className="mr-1">✓</span>}{cfg.label}
@@ -90,8 +90,8 @@ function CamposConformidade({
   setForm: (f: typeof FORM_INICIAL) => void;
 }) {
   return (
-    <div className="bg-rise-bg border border-rise-line-2 rounded-xl p-4 space-y-2.5">
-      <p className="text-rise-fg-4 text-[11px] font-semibold uppercase tracking-wide">Conformidade</p>
+    <div className="bg-rise-bg border border-rise-line-2 rounded-[14px] p-4 space-y-2.5">
+      <p className="text-rise-fg-3 text-[11px] font-semibold uppercase tracking-wide">Conformidade</p>
       {form.trilha === "infraestrutura" && (
         <>
           <label className="flex items-center gap-2 text-rise-fg-2 text-[13px]">
@@ -104,7 +104,7 @@ function CamposConformidade({
             <input type="checkbox" checked={form.usa_software_rise} disabled={form.administradora_apex} className="accent-brand"
               onChange={(e) => setForm({ ...form, usa_software_rise: e.target.checked })} />
             Uso do software RiseOS
-            {form.administradora_apex && <span className="text-rise-fg-4 text-[11px]">(obrigatório com Apex)</span>}
+            {form.administradora_apex && <span className="text-rise-fg-3 text-[11px]">(obrigatório com Apex)</span>}
           </label>
         </>
       )}
@@ -119,7 +119,7 @@ function CamposConformidade({
         Contrato de licença/parceria assinado
       </label>
       {!form.contrato_assinado && (
-        <p className="text-rise-fg-4 text-[12px] pt-1">
+        <p className="text-rise-fg-3 text-[12px] pt-1">
           Sem contrato assinado: o card exibirá a etiqueta "Sem contrato".
         </p>
       )}
@@ -161,15 +161,15 @@ function ColumnSummary({
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <span className="text-[11px] text-rise-fg-4">Número de deals</span>
-          <span className="text-[11px] font-bold text-rise-fg">{numDeals}</span>
+          <span className="text-[11px] font-semibold text-rise-fg">{numDeals}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[11px] text-rise-fg-4">{aumLabel}</span>
-          <span className="text-[11px] font-bold text-pos">{aumValor > 0 ? formatBRLCompact(aumValor) : "—"}</span>
+          <span className="text-[11px] font-semibold text-pos">{aumValor > 0 ? formatBRLCompact(aumValor) : "—"}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-[11px] text-rise-fg-4">{fcastLabel}</span>
-          <span className="text-[11px] font-bold text-rise-fg-2">{forecast > 0 ? formatBRLCompact(forecast) : "—"}</span>
+          <span className="text-[11px] font-semibold text-rise-fg-2">{forecast > 0 ? formatBRLCompact(forecast) : "—"}</span>
         </div>
       </div>
     </div>
@@ -200,15 +200,15 @@ function KanbanCard({
       onDragStart={(e) => onDragStart(e, p.id)}
       onDragEnd={onDragEnd}
       onClick={onClick}
-      className={`bg-rise-surface border rounded-xl p-4 cursor-pointer transition-all select-none ${
+      className={`bg-rise-surface border rounded-xl p-4 cursor-pointer transition-colors select-none ${
         dragging ? "opacity-40 scale-95" : "hover:border-rise-line-3 hover:bg-rise-surface"
       }`}
-      style={{ borderColor: "#2a2a2a" }}
+      style={{ borderColor: "var(--rise-line-3)" }}
     >
       {/* Topo: parceiro + classificação */}
       <div className="flex items-start justify-between gap-2 mb-2">
         <div>
-          <p className="font-bold text-rise-fg text-[14px] leading-tight">{p.parceiro}</p>
+          <p className="font-semibold text-rise-fg text-[14px] leading-tight">{p.parceiro}</p>
           <span
             className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full mt-0.5 inline-block"
             style={{
@@ -220,7 +220,7 @@ function KanbanCard({
           </span>
         </div>
         <span
-          className="text-[10px] font-bold flex-shrink-0 ml-1"
+          className="text-[10px] font-semibold flex-shrink-0 ml-1"
           style={{ color: IMPACTO_COLOR[p.impacto] }}
           title={`Impacto ${p.impacto}`}
         >
@@ -247,11 +247,11 @@ function KanbanCard({
       <div className="flex items-center justify-between text-[11px] mb-3">
         <div>
           <p className="text-rise-fg-4">AuM</p>
-          <p className="font-bold text-brand">{fmtAum(p.aum)}</p>
+          <p className="font-semibold text-brand">{fmtAum(p.aum)}</p>
         </div>
         <div className="text-right">
           <p className="text-rise-fg-4">Forecast anual</p>
-          <p className="font-bold text-pos">{fmtForecast(p.forecast_anual)}</p>
+          <p className="font-semibold text-pos">{fmtForecast(p.forecast_anual)}</p>
         </div>
       </div>
 
@@ -266,7 +266,7 @@ function KanbanCard({
       <div className="flex items-center justify-between border-t border-rise-line-2 pt-3 mt-1">
         <div className="flex items-center gap-1.5">
           <div
-            className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0"
+            className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-semibold flex-shrink-0"
             style={{ background: "var(--rise-raised)", color: "var(--rise-fg-3)" }}
           >
             {avatarInicial(p.responsavel_nome ?? "?")}
@@ -280,13 +280,13 @@ function KanbanCard({
             </span>
           )}
           {!p.contrato_assinado && (
-            <span className="text-rise-fg-4 text-[10px] flex items-center gap-0.5"
+            <span className="text-rise-fg-3 text-[10px] flex items-center gap-0.5"
               title={p.api_em_uso ? "Consome a API sem contrato assinado" : "Sem contrato assinado"}>
               <Clock size={9} /> {p.api_em_uso ? "API · sem contrato" : "Sem contrato"}
             </span>
           )}
           {p.estimativa_lancamento && (
-            <span className="text-rise-fg-4 text-[10px] flex items-center gap-0.5">
+            <span className="text-rise-fg-3 text-[10px] flex items-center gap-0.5">
               <Calendar size={9} /> {fmtData(p.estimativa_lancamento)}
             </span>
           )}
@@ -417,7 +417,7 @@ function ModalDetalhe({
                 {CLASSIFICACAO_LABEL[parceiro.classificacao]}
               </span>
             </div>
-            <p className="text-rise-fg-4 text-[13px]">{parceiro.produto}</p>
+            <p className="text-rise-fg-3 text-[13px]">{parceiro.produto}</p>
           </div>
           <div className="flex items-center gap-2">
             {!editando && (
@@ -476,44 +476,44 @@ function ModalDetalhe({
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Parceiro *</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Parceiro *</label>
                   <input value={form.parceiro} onChange={(e) => setForm({ ...form, parceiro: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Responsável</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Responsável</label>
                   <input value={form.responsavel_nome} onChange={(e) => setForm({ ...form, responsavel_nome: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Produto / Descrição *</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Produto / Descrição *</label>
                 <input value={form.produto} onChange={(e) => setForm({ ...form, produto: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
               </div>
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Classificação</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Classificação</label>
                   <select value={form.classificacao} onChange={(e) => setForm({ ...form, classificacao: e.target.value as Classificacao })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     <option value="originador">Originador</option>
                     <option value="distribuidor">Distribuidor</option>
                     <option value="infra_outros">Infra / Outros</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Status</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Status</label>
                   <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as PipelineStatus })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     {Object.entries(PIPELINE_STATUS).map(([k, v]) => (
                       <option key={k} value={k}>{v.label}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Impacto</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Impacto</label>
                   <select value={form.impacto} onChange={(e) => setForm({ ...form, impacto: e.target.value as Impacto })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     <option value="alto">Alto</option>
                     <option value="medio">Médio</option>
                     <option value="baixo">Baixo</option>
@@ -522,64 +522,64 @@ function ModalDetalhe({
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">AuM (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">AuM (R$)</label>
                   <input type="number" value={form.aum} onChange={(e) => setForm({ ...form, aum: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Forecast Anual (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Forecast Anual (R$)</label>
                   <input type="number" value={form.forecast_anual} onChange={(e) => setForm({ ...form, forecast_anual: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Fee Parceiro (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Fee Parceiro (R$)</label>
                   <input type="number" value={form.fee_parceiro} onChange={(e) => setForm({ ...form, fee_parceiro: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Despesas (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Despesas (R$)</label>
                   <input type="number" value={form.despesas} onChange={(e) => setForm({ ...form, despesas: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Forecast YTD (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Forecast YTD (R$)</label>
                   <input type="number" value={form.forecast_ytd} onChange={(e) => setForm({ ...form, forecast_ytd: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Data Inicial</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Data Inicial</label>
                   <input type="date" value={form.data_inicial} onChange={(e) => setForm({ ...form, data_inicial: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Estimativa de Lançamento</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Estimativa de Lançamento</label>
                   <input type="date" value={form.estimativa_lancamento} onChange={(e) => setForm({ ...form, estimativa_lancamento: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Gargalo</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Gargalo</label>
                 <input value={form.gargalo} onChange={(e) => setForm({ ...form, gargalo: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Próximos Passos</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Próximos Passos</label>
                 <textarea rows={4} value={form.proximos_passos} onChange={(e) => setForm({ ...form, proximos_passos: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Observações / Condicional</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Observações / Condicional</label>
                 <textarea rows={2} value={form.observacoes} onChange={(e) => setForm({ ...form, observacoes: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Frente de negócio</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Frente de negócio</label>
                 <select value={form.trilha} onChange={(e) => setForm({ ...form, trilha: e.target.value as Trilha })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                   {Object.entries(TRILHA_CONFIG).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
                 </select>
               </div>
@@ -613,8 +613,8 @@ function ModalDetalhe({
                   { label: "Forecast YTD",    value: fmtForecast(parceiro.forecast_ytd),    color: "var(--rise-info)" },
                 ].map((k) => (
                   <div key={k.label} className="bg-rise-bg border border-rise-line-2 rounded-xl p-3">
-                    <p className="text-rise-fg-4 text-[11px] mb-1">{k.label}</p>
-                    <p className="font-bold text-[18px]" style={{ color: k.color }}>{k.value}</p>
+                    <p className="text-rise-fg-3 text-[11px] mb-1">{k.label}</p>
+                    <p className="font-semibold text-[18px]" style={{ color: k.color }}>{k.value}</p>
                   </div>
                 ))}
               </div>
@@ -662,7 +662,7 @@ function ModalDetalhe({
             /* Próximos passos */
             <div>
               {parceiro.proximos_passos ? (
-                <div className="bg-rise-bg border border-rise-line-2 rounded-xl p-5">
+                <div className="bg-rise-bg border border-rise-line-2 rounded-[14px] p-5">
                   <div className="flex items-center gap-2 mb-4">
                     <CheckCircle size={15} className="text-brand" />
                     <p className="text-brand text-[13px] font-semibold uppercase tracking-wide">Próximos Passos</p>
@@ -706,7 +706,7 @@ function ModalDetalhe({
 function Row({ label, value, valueColor }: { label: string; value: string | null | undefined; valueColor?: string }) {
   return (
     <div>
-      <p className="text-rise-fg-4 text-[11px] mb-0.5">{label}</p>
+      <p className="text-rise-fg-3 text-[11px] mb-0.5">{label}</p>
       <p className="text-[13px] font-medium" style={{ color: valueColor ?? "var(--rise-fg-2)" }}>{value || "—"}</p>
     </div>
   );
@@ -928,7 +928,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
             const isActive = moduloAtivo === m;
             return (
               <button key={m} onClick={() => setModuloAtivo(m)}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all border ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-colors border ${
                   isActive ? "border-current" : "border-transparent text-rise-fg-4 hover:text-rise-fg-2 hover:bg-rise-raised"
                 }`}
                 style={isActive ? {
@@ -937,7 +937,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                   borderColor: cfg ? `${tint(cfg.color, 0x40)}` : "var(--rise-line)",
                 } : undefined}>
                 {m === "todos" ? "Todos os módulos" : m === "sem" ? "A classificar" : cfg!.label}
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
                   style={{
                     backgroundColor: isActive ? (cfg ? `${tint(cfg.color, 0x25)}` : "var(--rise-line)") : "var(--rise-raised)",
                     color: isActive ? (cfg ? cfg.color : "var(--rise-fg)") : "var(--rise-fg-4)",
@@ -951,52 +951,52 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
         {/* 1 — Número de deals */}
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-rise-fg-4 text-[12px]">Número de deals</p>
+            <p className="text-rise-fg-3 text-[12px]">Número de deals</p>
             <Users size={16} className="text-info" />
           </div>
-          <p className="text-[22px] font-bold text-info">{totalParceiros}</p>
+          <p className="text-[22px] font-semibold text-info">{totalParceiros}</p>
           <p className="text-[10px] text-rise-fg-4 mt-1">Soma de todas as colunas</p>
         </div>
 
         {/* 2 — AuM Potencial Total */}
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-rise-fg-4 text-[12px]">AuM potencial total</p>
+            <p className="text-rise-fg-3 text-[12px]">AuM potencial total</p>
             <DollarSign size={16} className="text-brand" />
           </div>
-          <p className="text-[22px] font-bold text-brand">{fmtAum(aumPotencialTotal)}</p>
+          <p className="text-[22px] font-semibold text-brand">{fmtAum(aumPotencialTotal)}</p>
           <p className="text-[10px] text-rise-fg-4 mt-1">Captação e infraestrutura</p>
         </div>
 
         {/* 3 — AuM Efetivamente Lançado */}
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-rise-fg-4 text-[12px]">AuM efetivamente lançado</p>
+            <p className="text-rise-fg-3 text-[12px]">AuM efetivamente lançado</p>
             <TrendingUp size={16} className="text-pos" />
           </div>
-          <p className="text-[22px] font-bold text-pos">{fmtAum(aumEfetLancado)}</p>
+          <p className="text-[22px] font-semibold text-pos">{fmtAum(aumEfetLancado)}</p>
           <p className="text-[10px] text-rise-fg-4 mt-1">{pctLancadoVsPot}% do AuM potencial</p>
         </div>
 
         {/* 4 — AuM Distribuído */}
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-rise-fg-4 text-[12px]">AuM distribuído</p>
+            <p className="text-rise-fg-3 text-[12px]">AuM distribuído</p>
             <CheckCircle size={16} className="text-pos" />
           </div>
-          <p className="text-[22px] font-bold text-pos">{fmtAum(aumDistribuido)}</p>
+          <p className="text-[22px] font-semibold text-pos">{fmtAum(aumDistribuido)}</p>
           <p className="text-[10px] text-rise-fg-4 mt-1">{pctDistVsLancado}% do AuM lançado</p>
         </div>
 
         {/* 5 — Forecast Distribuição Consolidada */}
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
           <div className="flex items-center justify-between mb-1">
-            <p className="text-rise-fg-4 text-[12px]">Forecast distribuição consolidada</p>
+            <p className="text-rise-fg-3 text-[12px]">Forecast distribuição consolidada</p>
             <Target size={16} className="text-warn" />
           </div>
-          <p className="text-[22px] font-bold text-warn">{fmtForecast(forecastDist)}</p>
+          <p className="text-[22px] font-semibold text-warn">{fmtForecast(forecastDist)}</p>
           <p className="text-[10px] text-rise-fg-4 mt-1">Baseado no volume distribuído</p>
         </div>
       </div>
@@ -1030,7 +1030,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
           <select
             value={filtroResp}
             onChange={(e) => setFiltroResp(e.target.value)}
-            className="bg-rise-surface border border-rise-line rounded-lg px-3 py-1 text-[12px] text-rise-fg-2 outline-none"
+            className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-1 text-[12px] text-rise-fg-2 outline-none"
           >
             <option value="todos">Todos responsáveis</option>
             {responsaveis.map((r) => <option key={r} value={r}>{r}</option>)}
@@ -1045,7 +1045,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
 
         <div className="flex items-center gap-2">
           {/* Toggle view */}
-          <div className="flex gap-1 bg-rise-surface border border-rise-line rounded-lg p-1">
+          <div className="flex gap-1 bg-rise-surface border border-rise-line-2 rounded-[14px] p-1">
             <button onClick={() => setView("kanban")}
               className={`p-1.5 rounded-md transition-colors ${view === "kanban" ? "bg-rise-subtle text-brand" : "text-rise-fg-4"}`}>
               <LayoutGrid size={14} />
@@ -1076,7 +1076,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
               }
               setModalNovo(true);
             }}
-            className="bg-inverse text-on-inverse px-4 py-2 rounded-lg font-semibold text-[13px] flex items-center gap-1.5 hover:bg-inverse-hover transition-colors"
+            className="bg-inverse text-on-inverse h-9 px-4 rounded-[8px] font-semibold text-[13px] flex items-center gap-1.5 hover:bg-inverse-hover transition-colors"
           >
             <Plus size={15} /> Novo Parceiro
           </button>
@@ -1113,7 +1113,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                     <span className="font-semibold text-[13px]" style={{ color: st.color }}>{st.label}</span>
                   </div>
                   <span
-                    className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
                     style={{ background: tint(st.color, 0x33), color: st.color }}
                   >
                     {cards.length}
@@ -1143,7 +1143,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                     />
                   ))}
                   {cards.length === 0 && (
-                    <div className="flex items-center justify-center h-20 text-rise-fg-4 text-[12px]">
+                    <div className="flex items-center justify-center h-20 text-rise-fg-3 text-[12px]">
                       Arraste aqui
                     </div>
                   )}
@@ -1154,7 +1154,7 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
         </div>
       ) : (
         /* ── Lista / Tabela ── */
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl overflow-hidden">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] overflow-hidden">
           <table className="w-full text-[13px]">
             <thead>
               <tr className="border-b border-rise-line-2">
@@ -1228,21 +1228,21 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
             <div className="flex items-center justify-between p-6 border-b border-rise-line-2">
               <div>
                 <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">Atualizar Distribuição</h2>
-                <p className="text-rise-fg-4 text-[12px] mt-0.5">Registra o novo valor e mantém histórico</p>
+                <p className="text-rise-fg-3 text-[12px] mt-0.5">Registra o novo valor e mantém histórico</p>
               </div>
               <button onClick={() => setModalDist(false)} className="text-rise-fg-4 hover:text-rise-fg"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-4">
               {/* Selecionar deal */}
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Deal *</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Deal *</label>
                 <select
                   value={distParceiroId}
                   onChange={(e) => {
                     setDistParceiroId(e.target.value);
                     setDistValorNovo("");
                   }}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos"
                 >
                   <option value="">Selecionar deal...</option>
                   {parceiros
@@ -1258,8 +1258,8 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
                 const p = parceiros.find((x) => x.id === distParceiroId);
                 return p ? (
                   <div>
-                    <label className="text-rise-fg-4 text-[12px] mb-1 block">Valor atual distribuído</label>
-                    <div className="bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg-3 text-[14px]">
+                    <label className="text-rise-fg-3 text-[12px] mb-1 block">Valor atual distribuído</label>
+                    <div className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg-3 text-[14px]">
                       {p.valor_distribuido != null ? fmtAum(p.valor_distribuido) : "—"}
                     </div>
                   </div>
@@ -1268,24 +1268,24 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
 
               {/* Novo valor */}
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Novo valor distribuído (R$) *</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Novo valor distribuído (R$) *</label>
                 <input
                   type="number" step="0.01" min="0"
                   value={distValorNovo}
                   onChange={(e) => setDistValorNovo(e.target.value)}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos"
                   placeholder="0.00"
                 />
               </div>
 
               {/* Observação */}
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Observação (opcional)</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Observação (opcional)</label>
                 <textarea
                   rows={2}
                   value={distObs}
                   onChange={(e) => setDistObs(e.target.value)}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos resize-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-pos resize-none"
                   placeholder="Ex: Atualização referente ao mês de Julho..."
                 />
               </div>
@@ -1318,60 +1318,60 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
             <div className="flex items-center justify-between p-6 border-b border-rise-line-2">
               <div>
                 <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">Novo Parceiro</h2>
-                <p className="text-rise-fg-4 text-[12px] mt-0.5">{TRILHA_CONFIG[trilha].label}</p>
+                <p className="text-rise-fg-3 text-[12px] mt-0.5">{TRILHA_CONFIG[trilha].label}</p>
               </div>
               <button onClick={() => setModalNovo(false)} className="text-rise-fg-4 hover:text-rise-fg"><X size={18} /></button>
             </div>
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Parceiro *</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Parceiro *</label>
                   <input value={formNovo.parceiro} onChange={(e) => setFormNovo({ ...formNovo, parceiro: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
                     placeholder="Nome do parceiro" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Responsável</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Responsável</label>
                   <input value={formNovo.responsavel_nome} onChange={(e) => setFormNovo({ ...formNovo, responsavel_nome: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
                     placeholder="Nome do responsável" />
                 </div>
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Originador</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Originador</label>
                 <input value={formNovo.originador} onChange={(e) => setFormNovo({ ...formNovo, originador: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
                   placeholder="Nome do originador (opcional)" />
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Produto / Descrição *</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Produto / Descrição *</label>
                 <input value={formNovo.produto} onChange={(e) => setFormNovo({ ...formNovo, produto: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand"
                   placeholder="Descrição do produto ou operação" />
               </div>
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Classificação</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Classificação</label>
                   <select value={formNovo.classificacao} onChange={(e) => setFormNovo({ ...formNovo, classificacao: e.target.value as Classificacao })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     <option value="originador">Originador</option>
                     <option value="distribuidor">Distribuidor</option>
                     <option value="infra_outros">Infra / Outros</option>
                   </select>
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Status Inicial</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Status Inicial</label>
                   <select value={formNovo.status} onChange={(e) => setFormNovo({ ...formNovo, status: e.target.value as PipelineStatus })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     {Object.entries(PIPELINE_STATUS).map(([k, v]) => (
                       <option key={k} value={k}>{v.label}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Impacto</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Impacto</label>
                   <select value={formNovo.impacto} onChange={(e) => setFormNovo({ ...formNovo, impacto: e.target.value as Impacto })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand">
                     <option value="alto">Alto</option>
                     <option value="medio">Médio</option>
                     <option value="baixo">Baixo</option>
@@ -1380,25 +1380,25 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">AuM (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">AuM (R$)</label>
                   <input type="number" value={formNovo.aum} onChange={(e) => setFormNovo({ ...formNovo, aum: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
                 <div>
-                  <label className="text-rise-fg-4 text-[12px] mb-1 block">Forecast Anual (R$)</label>
+                  <label className="text-rise-fg-3 text-[12px] mb-1 block">Forecast Anual (R$)</label>
                   <input type="number" value={formNovo.forecast_anual} onChange={(e) => setFormNovo({ ...formNovo, forecast_anual: e.target.value })}
-                    className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
                 </div>
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Estimativa de Lançamento</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Estimativa de Lançamento</label>
                 <input type="date" value={formNovo.estimativa_lancamento} onChange={(e) => setFormNovo({ ...formNovo, estimativa_lancamento: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand" />
               </div>
               <div>
-                <label className="text-rise-fg-4 text-[12px] mb-1 block">Próximos Passos</label>
+                <label className="text-rise-fg-3 text-[12px] mb-1 block">Próximos Passos</label>
                 <textarea rows={3} value={formNovo.proximos_passos} onChange={(e) => setFormNovo({ ...formNovo, proximos_passos: e.target.value })}
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[14px] outline-none focus:border-brand resize-none" />
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" id="nda_novo" checked={formNovo.nda_assinado} onChange={(e) => setFormNovo({ ...formNovo, nda_assinado: e.target.checked })}

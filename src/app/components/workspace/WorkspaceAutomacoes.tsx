@@ -46,7 +46,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
+          <h2 className="font-semibold text-rise-fg text-[24px] mb-2">
             Automações
           </h2>
           <p className="font-normal text-rise-fg-2 text-[15px]">
@@ -54,7 +54,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
+          <button className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Nova Automação
           </button>
@@ -66,7 +66,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
         {automacoes.map((auto) => (
           <div
             key={auto.id}
-            className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
+            className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-rise-line-3 transition-colors"
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-start gap-4 flex-1">
@@ -161,7 +161,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
       </div>
 
       {/* Triggers Disponíveis */}
-      <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
+      <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
         <h3 className="font-semibold text-rise-fg text-[18px] mb-4">
           Triggers Disponíveis
         </h3>
@@ -176,7 +176,7 @@ export function WorkspaceAutomacoes({ departamento, temPermissao }: WorkspaceAut
           ].map((trigger) => (
             <div
               key={trigger}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-2 font-normal text-rise-fg-2 text-[13px]"
+              className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2 font-normal text-rise-fg-2 text-[13px]"
             >
               {trigger}
             </div>

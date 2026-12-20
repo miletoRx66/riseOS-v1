@@ -43,7 +43,7 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
   };
 
   return (
-    <div className="bg-rise-surface border border-rise-line rounded-lg p-5 mb-8">
+    <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 mb-8">
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <button onClick={() => mudarMes(-1)} className="w-8 h-8 rounded-lg border border-rise-line flex items-center justify-center text-rise-fg-2 hover:text-brand" aria-label="Mês anterior">
@@ -83,7 +83,7 @@ export function CalendarioTarefas({ tarefas }: { tarefas: TarefaDB[] }) {
                 d.iso === hojeIso ? "border-brand" : atrasadoNoDia ? "border-neg/40" : "border-rise-line"
               } ${d.doMes ? "bg-rise-raised" : "bg-rise-bg opacity-50"}`}
             >
-              <div className={`text-right text-[11px] mb-1 ${d.iso === hojeIso ? "text-brand font-bold" : "text-rise-fg-3"}`}>{d.dia}</div>
+              <div className={`text-right text-[11px] mb-1 ${d.iso === hojeIso ? "text-brand font-semibold" : "text-rise-fg-3"}`}>{d.dia}</div>
               <div className="space-y-0.5">
                 {visiveis.map((t) => {
                   const cor = COR_STATUS[t.status] ?? "var(--rise-info)";

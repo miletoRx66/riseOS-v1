@@ -152,11 +152,11 @@ export function NotificacoesBell({ userId }: Props) {
           {/* Lista */}
           <div className="max-h-[440px] overflow-y-auto">
             {carregando ? (
-              <div className="p-6 text-center text-rise-fg-4 text-[13px]">Carregando...</div>
+              <div className="p-6 text-center text-rise-fg-3 text-[13px]">Carregando...</div>
             ) : notifs.length === 0 ? (
               <div className="p-10 text-center">
                 <Bell size={32} className="text-rise-fg-4 mx-auto mb-3" />
-                <p className="text-rise-fg-4 text-[13px]">Nenhuma notificação ainda</p>
+                <p className="text-rise-fg-3 text-[13px]">Nenhuma notificação ainda</p>
               </div>
             ) : (
               notifs.map((notif) => {
@@ -194,11 +194,11 @@ export function NotificacoesBell({ userId }: Props) {
                         {notif.titulo}
                       </p>
                       {notif.corpo && (
-                        <p className="text-rise-fg-4 text-[12px] truncate mt-0.5">
+                        <p className="text-rise-fg-3 text-[12px] truncate mt-0.5">
                           {notif.corpo}
                         </p>
                       )}
-                      <p className="text-rise-fg-4 text-[11px] mt-1">
+                      <p className="text-rise-fg-3 text-[11px] mt-1">
                         {tempoRelativo(notif.criada_em)}
                       </p>
                     </div>

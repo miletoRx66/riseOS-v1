@@ -60,7 +60,7 @@ export function DocumentosDepartamento({
             placeholder="Pesquisar documentos..."
             value={termo}
             onChange={(e) => setTermo(e.target.value)}
-            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+            className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
           />
         </div>
       )}
@@ -70,7 +70,7 @@ export function DocumentosDepartamento({
           <Loader2 size={20} className="text-brand animate-spin" />
         </div>
       ) : visiveis.length === 0 ? (
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8 text-center">
           <FileText size={36} className="text-rise-fg-3 mx-auto mb-3" />
           <p className="text-rise-fg-2 text-[14px]">
             {termo ? "Nenhum documento encontrado" : "Nenhum documento neste departamento"}
@@ -82,7 +82,7 @@ export function DocumentosDepartamento({
           return (
             <div
               key={doc.id}
-              className="bg-rise-surface border border-rise-line rounded-lg p-4 hover:border-rise-fg-4 transition-all flex items-center justify-between gap-4"
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4 hover:border-rise-line-3 transition-colors flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-4 min-w-0">
                 <div

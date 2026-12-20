@@ -54,11 +54,11 @@ export default function DepartamentoDetail() {
   if (!authLoading && departamento && !usuario?.isAdmin && !podeEditar(departamento.id)) {
     return (
       <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8 flex flex-col items-center justify-center gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-neg/10 flex items-center justify-center">
+        <div className="w-16 h-16 rounded-[16px] bg-neg/10 flex items-center justify-center">
           <Lock size={28} className="text-neg" />
         </div>
-        <h2 className="text-rise-fg text-[22px] font-bold">Acesso Restrito</h2>
-        <p className="text-rise-fg-4 text-[14px] text-center max-w-[320px]">
+        <h2 className="text-rise-fg text-[22px] font-semibold">Acesso Restrito</h2>
+        <p className="text-rise-fg-3 text-[14px] text-center max-w-[320px]">
           Você não tem permissão para acessar o departamento <span className="text-rise-fg-2 font-semibold">{departamento.nome}</span>.
         </p>
         <Link to="/departamentos" className="mt-2 text-brand text-[14px] hover:underline flex items-center gap-1">
@@ -115,8 +115,8 @@ export default function DepartamentoDetail() {
   ];
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-4">
@@ -127,7 +127,7 @@ export default function DepartamentoDetail() {
               {departamento.nome[0]}
             </div>
             <div>
-              <h1 className="font-bold text-rise-fg text-[32px]">
+              <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em]">
                 {departamento.nome}
               </h1>
               <div className="flex items-center gap-4 mt-2">
@@ -161,11 +161,11 @@ export default function DepartamentoDetail() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {kpiCards.map(({ label, value }) => (
-              <div key={label} className="bg-rise-surface border border-rise-line rounded-lg p-4">
+              <div key={label} className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
                 <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
                   {label}
                 </p>
-                <p className="font-bold text-rise-fg text-[24px]">
+                <p className="font-semibold text-rise-fg text-[24px]">
                   {value}
                 </p>
               </div>
@@ -191,7 +191,7 @@ export default function DepartamentoDetail() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {okrs.map((okr) => (
                 <Link key={okr.id} to="/okrs" className="block">
-                  <div className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-brand transition-all cursor-pointer">
+                  <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-brand transition-colors cursor-pointer">
                     {/* Header */}
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
@@ -212,7 +212,7 @@ export default function DepartamentoDetail() {
                         </div>
                       </div>
                       <div className="text-right ml-4">
-                        <p className="text-brand text-[28px] font-bold">
+                        <p className="text-brand text-[28px] font-semibold">
                           {okr.progresso}%
                         </p>
                         <p className="text-rise-fg-3 text-[11px] font-normal">
@@ -225,7 +225,7 @@ export default function DepartamentoDetail() {
                     <div className="mb-4">
                       <div className="w-full bg-rise-raised rounded-full h-2 overflow-hidden">
                         <div
-                          className="bg-brand h-full rounded-full transition-all duration-500"
+                          className="bg-brand h-full rounded-full transition-colors duration-500"
                           style={{ width: `${okr.progresso}%` }}
                         />
                       </div>
@@ -249,7 +249,7 @@ export default function DepartamentoDetail() {
                             </div>
                             <div className="w-full bg-rise-surface rounded-full h-1.5 overflow-hidden">
                               <div
-                                className="bg-pos h-full rounded-full transition-all duration-500"
+                                className="bg-pos h-full rounded-full transition-colors duration-500"
                                 style={{ width: `${kr.progresso}%` }}
                               />
                             </div>
@@ -311,7 +311,7 @@ export default function DepartamentoDetail() {
                 ))}
               </div>
             ) : (
-              <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
+              <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8 text-center">
                 <p className="text-rise-fg-2 font-normal">
                   Nenhuma tarefa encontrada
                 </p>

@@ -61,31 +61,29 @@ export default function Perfil() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-[640px] mx-auto">
-        <h1 className="font-bold text-rise-fg text-[32px] mb-8">
-          Meu Perfil
+        <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-8">
+          Meu perfil
         </h1>
 
         {/* Avatar + Info */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-6 flex items-center gap-5">
-          <div className="w-20 h-20 rounded-full bg-brand/20 flex items-center justify-center text-[28px] font-bold text-brand flex-shrink-0">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-6 flex items-center gap-5">
+          <div className="size-16 rounded-full bg-rise-subtle flex items-center justify-center text-[22px] font-semibold text-rise-fg tracking-[0.02em] flex-shrink-0" aria-hidden>
             {usuario?.nome ? getIniciais(usuario.nome) : "?"}
           </div>
           <div>
-            <h2 className="text-rise-fg text-[20px] font-semibold">{usuario?.nome}</h2>
+            <h2 className="text-rise-fg text-[18px] font-semibold">{usuario?.nome}</h2>
             <p className="text-rise-fg-2 text-[14px] mt-0.5">{usuario?.cargo || "Sem cargo"}</p>
-            <p className="text-rise-fg-4 text-[13px] mt-0.5">{usuario?.email}</p>
+            <p className="text-rise-fg-3 text-[13px] mt-0.5">{usuario?.email}</p>
           </div>
         </div>
 
         {/* Editar perfil */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-6">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-8 h-8 bg-brand/15 rounded-lg flex items-center justify-center">
-              <User size={16} className="text-brand" />
-            </div>
-            <h3 className="text-rise-fg text-[16px] font-semibold">Informações Pessoais</h3>
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-6">
+          <div className="flex items-center gap-2 mb-5">
+            <User size={16} className="text-rise-fg-3" aria-hidden />
+            <h3 className="text-rise-fg text-[16px] font-semibold">Informações pessoais</h3>
           </div>
 
           <form onSubmit={handleSalvarPerfil} className="space-y-4">
@@ -97,7 +95,7 @@ export default function Perfil() {
                 type="text"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
               />
             </div>
             <div>
@@ -109,7 +107,7 @@ export default function Perfil() {
                 value={cargo}
                 onChange={(e) => setCargo(e.target.value)}
                 placeholder="Ex: Gerente de Projetos"
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
               />
             </div>
             <div>
@@ -120,30 +118,28 @@ export default function Perfil() {
                 type="email"
                 value={usuario?.email ?? ""}
                 disabled
-                className="w-full bg-rise-surface border border-rise-line-2 rounded-lg px-4 py-2.5 text-rise-fg-4 text-[14px] cursor-not-allowed"
+                className="w-full bg-rise-raised border border-rise-line-2 rounded-[10px] px-4 py-2.5 text-rise-fg-3 text-[14px] cursor-not-allowed"
               />
-              <p className="text-rise-fg-4 text-[11px] mt-1">O e-mail não pode ser alterado aqui</p>
+              <p className="text-rise-fg-3 text-[12px] mt-1.5">O e-mail não pode ser alterado aqui</p>
             </div>
             <div className="flex justify-end pt-1">
               <button
                 type="submit"
                 disabled={salvandoPerfil}
-                className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50"
+                className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50"
               >
                 <Save size={16} />
-                {salvandoPerfil ? "Salvando..." : "Salvar Alterações"}
+                {salvandoPerfil ? "Salvando..." : "Salvar alterações"}
               </button>
             </div>
           </form>
         </div>
 
         {/* Alterar senha */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-8 h-8 bg-warn/15 rounded-lg flex items-center justify-center">
-              <Lock size={16} className="text-warn" />
-            </div>
-            <h3 className="text-rise-fg text-[16px] font-semibold">Alterar Senha</h3>
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
+          <div className="flex items-center gap-2 mb-5">
+            <Lock size={16} className="text-rise-fg-3" aria-hidden />
+            <h3 className="text-rise-fg text-[16px] font-semibold">Alterar senha</h3>
           </div>
 
           <form onSubmit={handleAlterarSenha} className="space-y-4">
@@ -157,12 +153,13 @@ export default function Perfil() {
                   value={novaSenha}
                   onChange={(e) => setNovaSenha(e.target.value)}
                   placeholder="Mínimo 6 caracteres"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none pr-10"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setMostrarSenhas(!mostrarSenhas)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-rise-fg-4 hover:text-rise-fg-2 transition-colors"
+                  aria-label={mostrarSenhas ? "Ocultar senhas" : "Mostrar senhas"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-rise-fg-3 hover:text-rise-fg transition-colors"
                 >
                   {mostrarSenhas ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -180,7 +177,7 @@ export default function Perfil() {
                 value={confirmarSenha}
                 onChange={(e) => setConfirmarSenha(e.target.value)}
                 placeholder="Repita a nova senha"
-                className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
               />
               {confirmarSenha.length > 0 && novaSenha !== confirmarSenha && (
                 <p className="text-neg text-[11px] mt-1">As senhas não coincidem</p>
@@ -190,10 +187,10 @@ export default function Perfil() {
               <button
                 type="submit"
                 disabled={salvandoSenha || !novaSenha || !confirmarSenha}
-                className="bg-warn text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-warn transition-colors disabled:opacity-50"
+                className="bg-rise-raised text-rise-fg border border-rise-line-3 h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-rise-hover transition-colors disabled:opacity-50"
               >
                 <Lock size={16} />
-                {salvandoSenha ? "Alterando..." : "Alterar Senha"}
+                {salvandoSenha ? "Alterando..." : "Alterar senha"}
               </button>
             </div>
           </form>

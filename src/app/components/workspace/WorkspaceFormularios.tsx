@@ -38,7 +38,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="font-bold text-rise-fg text-[24px] mb-2">
+          <h2 className="font-semibold text-rise-fg text-[24px] mb-2">
             Formulários
           </h2>
           <p className="font-normal text-rise-fg-2 text-[15px]">
@@ -46,7 +46,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
           </p>
         </div>
         {temPermissao && (
-          <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
+          <button className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors">
             <Plus size={20} />
             Novo Formulário
           </button>
@@ -58,7 +58,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
         {formularios.map((form) => (
           <div
             key={form.id}
-            className="bg-rise-surface border border-rise-line rounded-lg p-6 hover:border-rise-fg-4 transition-all"
+            className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-rise-line-3 transition-colors"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-start gap-4 flex-1">
@@ -121,7 +121,7 @@ export function WorkspaceFormularios({ departamento, temPermissao }: WorkspaceFo
 
       {/* Empty State quando não tem permissão */}
       {!temPermissao && formularios.length === 0 && (
-        <div className="bg-rise-surface border border-rise-line rounded-lg p-12 text-center">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-12 text-center">
           <FileText size={48} className="text-rise-fg-3 mx-auto mb-4" />
           <p className="font-medium text-rise-fg-2 text-[16px] mb-2">
             Nenhum formulário criado ainda

@@ -92,7 +92,7 @@ export function CampoMencao({ value, onChange, alvos, onSubmit, placeholder, row
                 </span>
               )}
               <span className="flex-1 truncate">{a.nome}</span>
-              {a.tipo === "departamento" && <span className="text-rise-fg-4 text-[11px]">departamento</span>}
+              {a.tipo === "departamento" && <span className="text-rise-fg-3 text-[11px]">departamento</span>}
             </button>
           ))}
         </div>

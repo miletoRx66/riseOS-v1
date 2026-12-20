@@ -260,7 +260,7 @@ export default function Usuarios() {
                         <div className="flex flex-col gap-1 items-start">
                           <Selo label={acesso.label} color={acesso.color} />
                           {u.acesso !== "admin" && u.departamento_acesso && (
-                            <span className="text-rise-fg-4 text-[11px]">em {nomeDept(u.departamento_acesso)}</span>
+                            <span className="text-rise-fg-3 text-[11px]">em {nomeDept(u.departamento_acesso)}</span>
                           )}
                         </div>
                       </td>

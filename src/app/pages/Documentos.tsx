@@ -158,21 +158,21 @@ export default function Documentos() {
   const isOwner = (doc: DocumentoDB) => doc.autor_id === usuario?.id || !!usuario?.isAdmin;
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-rise-fg text-[32px] mb-1">
+            <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">
               Documentos
             </h1>
-            <p className="text-rise-fg-2 text-[16px] font-normal">
+            <p className="text-rise-fg-2 text-[14px]">
               {documentos.length} documento{documentos.length !== 1 ? "s" : ""} cadastrado{documentos.length !== 1 ? "s" : ""}
             </p>
           </div>
           <button
             onClick={() => { resetForm(); setIsModalOpen(true); }}
-            className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
+            className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
           >
             <Plus size={18} />
             Novo Documento
@@ -188,7 +188,7 @@ export default function Documentos() {
               placeholder="Buscar documentos..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-rise-surface border border-rise-line rounded-lg pl-10 pr-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+              className="w-full bg-rise-surface border border-rise-line-2 rounded-[14px] pl-10 pr-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
             />
           </div>
 
@@ -197,7 +197,7 @@ export default function Documentos() {
             <select
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
-              className="bg-rise-surface border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
             >
               <option value="todos">Todos os Departamentos</option>
               {departamentos.map((d) => (
@@ -206,16 +206,16 @@ export default function Documentos() {
             </select>
           </div>
 
-          <div className="flex items-center gap-1 bg-rise-surface border border-rise-line rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-rise-surface border border-rise-line-2 rounded-[14px] p-1">
             <button
               onClick={() => setViewMode("list")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-inverse text-on-inverse" : "text-rise-fg-2 hover:text-rise-fg"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "list" ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"}`}
             >
               <List size={16} />
             </button>
             <button
               onClick={() => setViewMode("grid")}
-              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-inverse text-on-inverse" : "text-rise-fg-2 hover:text-rise-fg"}`}
+              className={`p-2 rounded-md transition-colors ${viewMode === "grid" ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"}`}
             >
               <Grid size={16} />
             </button>
@@ -225,31 +225,31 @@ export default function Documentos() {
         {/* Conteúdo */}
         {carregando ? (
           <div className="flex items-center justify-center py-20">
-            <p className="text-rise-fg-4 text-[16px]">Carregando documentos...</p>
+            <p className="text-rise-fg-3 text-[16px]">Carregando documentos...</p>
           </div>
         ) : filtrados.length === 0 ? (
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-16 text-center">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-16 text-center">
             <FileText size={48} className="text-rise-fg-4 mx-auto mb-4" />
             <p className="text-rise-fg text-[18px] font-semibold mb-2">
               {searchTerm || selectedDept !== "todos" ? "Nenhum documento encontrado" : "Nenhum documento cadastrado"}
             </p>
-            <p className="text-rise-fg-4 text-[14px] mb-6">
+            <p className="text-rise-fg-3 text-[14px] mb-6">
               {searchTerm || selectedDept !== "todos"
                 ? "Tente ajustar os filtros"
                 : "Adicione o primeiro documento clicando em Novo Documento"}
             </p>
           </div>
         ) : viewMode === "list" ? (
-          <div className="bg-rise-surface border border-rise-line rounded-lg overflow-hidden">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] overflow-hidden">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-rise-line-2">
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Documento</th>
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Tipo</th>
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Departamento</th>
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Autor</th>
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Tamanho</th>
-                  <th className="text-left px-6 py-3 text-rise-fg-4 text-[12px] uppercase tracking-wider font-medium">Data</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Documento</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Tipo</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Departamento</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Autor</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Tamanho</th>
+                  <th className="text-left px-6 py-3 text-rise-fg-3 text-[12px] uppercase tracking-wider font-medium">Data</th>
                   <th className="px-6 py-3" />
                 </tr>
               </thead>
@@ -265,7 +265,7 @@ export default function Documentos() {
                         <div>
                           <p className="text-rise-fg text-[14px] font-medium">{doc.titulo}</p>
                           {doc.gitbook_url && (
-                            <p className="text-rise-fg-4 text-[11px] truncate max-w-[200px]">{doc.gitbook_url}</p>
+                            <p className="text-rise-fg-3 text-[11px] truncate max-w-[200px]">{doc.gitbook_url}</p>
                           )}
                         </div>
                       </div>
@@ -285,7 +285,7 @@ export default function Documentos() {
                     </td>
                     <td className="px-6 py-4 text-rise-fg-2 text-[13px]">{doc.autor?.nome ?? "—"}</td>
                     <td className="px-6 py-4 text-rise-fg-2 text-[13px]">{formatarTamanho(doc.tamanho_bytes)}</td>
-                    <td className="px-6 py-4 text-rise-fg-4 text-[13px]">
+                    <td className="px-6 py-4 text-rise-fg-3 text-[13px]">
                       {new Date(doc.criado_em).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
                     </td>
                     <td className="px-6 py-4">
@@ -321,7 +321,7 @@ export default function Documentos() {
             {filtrados.map((doc) => (
               <div
                 key={doc.id}
-                className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-rise-fg-4 transition-all flex flex-col"
+                className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-rise-line-3 transition-colors flex flex-col"
               >
                 <div className="flex items-start justify-between mb-3">
                   <span className="text-3xl">{TIPO_ICONE[doc.tipo] ?? "📄"}</span>
@@ -351,9 +351,9 @@ export default function Documentos() {
                     {doc.departamento && (
                       <div className="w-2 h-2 rounded-full" style={{ backgroundColor: doc.departamento.cor }} />
                     )}
-                    <span className="text-rise-fg-4 text-[12px]">{doc.departamento?.nome ?? "—"}</span>
+                    <span className="text-rise-fg-3 text-[12px]">{doc.departamento?.nome ?? "—"}</span>
                   </div>
-                  <span className="text-rise-fg-4 text-[11px]">{formatarTamanho(doc.tamanho_bytes)}</span>
+                  <span className="text-rise-fg-3 text-[11px]">{formatarTamanho(doc.tamanho_bytes)}</span>
                 </div>
               </div>
             ))}
@@ -388,8 +388,8 @@ export default function Documentos() {
                     key={t}
                     type="button"
                     onClick={() => setUploadType(t)}
-                    className={`flex-1 py-2 rounded-md text-[13px] font-medium flex items-center justify-center gap-2 transition-all ${
-                      uploadType === t ? "bg-inverse text-on-inverse" : "text-rise-fg-2 hover:text-rise-fg"
+                    className={`flex-1 py-2 rounded-md text-[13px] font-medium flex items-center justify-center gap-2 transition-colors ${
+                      uploadType === t ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"
                     }`}
                   >
                     {t === "arquivo" ? <FileUp size={14} /> : <Link2 size={14} />}
@@ -406,7 +406,7 @@ export default function Documentos() {
                   value={form.titulo}
                   onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
                   placeholder="Nome do documento"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
               </div>
 
@@ -417,7 +417,7 @@ export default function Documentos() {
                   <select
                     value={form.departamento_id}
                     onChange={(e) => setForm((f) => ({ ...f, departamento_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     {departamentos.map((d) => (
                       <option key={d.id} value={d.id}>{d.nome}</option>
@@ -429,7 +429,7 @@ export default function Documentos() {
                   <select
                     value={form.tipo}
                     onChange={(e) => setForm((f) => ({ ...f, tipo: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   >
                     {Object.entries(TIPO_LABELS).map(([val, label]) => (
                       <option key={val} value={val}>{label}</option>
@@ -448,7 +448,7 @@ export default function Documentos() {
                     onDrop={handleDrop}
                     onClick={() => fileInputRef.current?.click()}
                     className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors ${
-                      isDragging ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-fg-4"
+                      isDragging ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-line-3"
                     }`}
                   >
                     {form.file ? (
@@ -456,7 +456,7 @@ export default function Documentos() {
                         <File size={20} className="text-brand" />
                         <div className="text-left">
                           <p className="text-rise-fg text-[13px] font-medium">{form.file.name}</p>
-                          <p className="text-rise-fg-4 text-[11px]">{formatarTamanho(form.file.size)}</p>
+                          <p className="text-rise-fg-3 text-[11px]">{formatarTamanho(form.file.size)}</p>
                         </div>
                         <button
                           type="button"
@@ -470,7 +470,7 @@ export default function Documentos() {
                       <>
                         <Upload size={24} className="text-rise-fg-4 mx-auto mb-2" />
                         <p className="text-rise-fg-2 text-[13px]">Arraste um arquivo ou <span className="text-brand">clique aqui</span></p>
-                        <p className="text-rise-fg-4 text-[11px] mt-1">PDF, Word, Excel, PowerPoint, imagens — até 50MB</p>
+                        <p className="text-rise-fg-3 text-[11px] mt-1">PDF, Word, Excel, PowerPoint, imagens — até 50MB</p>
                       </>
                     )}
                   </div>
@@ -484,7 +484,7 @@ export default function Documentos() {
                     value={form.url}
                     onChange={(e) => setForm((f) => ({ ...f, url: e.target.value }))}
                     placeholder="https://..."
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                 </div>
               )}
@@ -497,7 +497,7 @@ export default function Documentos() {
                 <button
                   type="button"
                   onClick={() => { setIsModalOpen(false); resetForm(); }}
-                  className="flex-1 py-2.5 border border-rise-line rounded-lg text-rise-fg-2 text-[14px] hover:text-rise-fg hover:border-rise-fg-4 transition-colors"
+                  className="flex-1 py-2.5 border border-rise-line rounded-lg text-rise-fg-2 text-[14px] hover:text-rise-fg hover:border-rise-line-3 transition-colors"
                 >
                   Cancelar
                 </button>

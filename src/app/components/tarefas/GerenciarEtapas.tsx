@@ -103,7 +103,7 @@ export function GerenciarEtapas({
   };
 
   const ordenadas = ordenarEtapas(etapas);
-  const campo = "bg-rise-raised border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] focus:outline-none focus:border-brand";
+  const campo = "bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2 text-rise-fg text-[13px] focus:outline-none focus:border-brand";
 
   return (
     <Modal isOpen onClose={onFechar} title="Etapas por departamento">
@@ -120,11 +120,11 @@ export function GerenciarEtapas({
         </select>
 
         {carregando ? (
-          <p className="text-rise-fg-4 text-[13px]">Carregando...</p>
+          <p className="text-rise-fg-3 text-[13px]">Carregando...</p>
         ) : (
           <>
             {!pode && (
-              <p className="text-rise-fg-4 text-[12px]">
+              <p className="text-rise-fg-3 text-[12px]">
                 Só admins e gestores deste departamento podem alterar as etapas.
               </p>
             )}
@@ -138,7 +138,7 @@ export function GerenciarEtapas({
                     <span className="text-rise-fg text-[13px] font-semibold">{base.rotulo}</span>
                   </div>
                   {doGrupo.length === 0 ? (
-                    <p className="text-rise-fg-4 text-[12px] pl-4 mb-1">Sem etapas próprias</p>
+                    <p className="text-rise-fg-3 text-[12px] pl-4 mb-1">Sem etapas próprias</p>
                   ) : (
                     <div className="space-y-1.5 pl-4">
                       {doGrupo.map((etapa, i) => (

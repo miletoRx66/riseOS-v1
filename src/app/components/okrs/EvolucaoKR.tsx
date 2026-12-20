@@ -29,7 +29,7 @@ export function EvolucaoKR({
   const ultimo = pontos[pontos.length - 1];
   if (pontos.length === 1) {
     return (
-      <p className="text-rise-fg-4 text-[11px] mb-2">
+      <p className="text-rise-fg-3 text-[11px] mb-2">
         Registrado em {dataCurta(ultimo.criado_em)}. A evolução aparece a partir da próxima atualização.
       </p>
     );
@@ -55,7 +55,7 @@ export function EvolucaoKR({
         <polyline points={linha} fill="none" stroke={cor} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
         <circle cx={x(pontos.length - 1)} cy={y(ultimo.valor)} r={3} fill={cor} />
       </svg>
-      <p className="text-rise-fg-4 text-[11px]">
+      <p className="text-rise-fg-3 text-[11px]">
         {pontos.length} atualizações desde {dataCurta(primeiro.criado_em)} ·{" "}
         <span style={{ color: variacao >= 0 ? cor : "var(--rise-neg)" }}>
           {variacao >= 0 ? "+" : ""}

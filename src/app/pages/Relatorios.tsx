@@ -89,15 +89,15 @@ export default function Relatorios() {
   const mediaMembros = (totalMembros / departamentos.length).toFixed(0);
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="font-bold text-rise-fg text-[32px] mb-2">
-              Relatórios Consolidados
+            <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-2">
+              Relatórios consolidados
             </h1>
-            <p className="font-normal text-rise-fg-2 text-[16px]">
+            <p className="text-rise-fg-2 text-[14px]">
               Análise de performance e insights estratégicos
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function Relatorios() {
             <select
               value={selectedPeriod}
               onChange={(e) => setSelectedPeriod(e.target.value)}
-              className="bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+              className="bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
             >
               <option value="semana">Última Semana</option>
               <option value="mes">Último Mês</option>
@@ -115,7 +115,7 @@ export default function Relatorios() {
             <button
               onClick={handleExportar}
               disabled={exportando}
-              className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download size={20} />
               {exportando ? "Gerando PDF..." : "Exportar Relatório"}
@@ -125,7 +125,7 @@ export default function Relatorios() {
 
         {/* Insights Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
@@ -141,12 +141,12 @@ export default function Relatorios() {
             <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Taxa de Conclusão
             </p>
-            <p className="font-bold text-rise-fg text-[32px]">
+            <p className="font-semibold text-rise-fg text-[32px]">
               {statusDist.concluido}%
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
@@ -158,7 +158,7 @@ export default function Relatorios() {
             <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Tarefas Ativas
             </p>
-            <p className="font-bold text-rise-fg text-[32px] mb-1">
+            <p className="font-semibold text-rise-fg text-[32px] mb-1">
               {tarefasAtivas}
             </p>
             <p className="font-normal text-rise-fg-2 text-[12px]">
@@ -166,7 +166,7 @@ export default function Relatorios() {
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
@@ -178,7 +178,7 @@ export default function Relatorios() {
             <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Total de Membros
             </p>
-            <p className="font-bold text-rise-fg text-[32px] mb-1">
+            <p className="font-semibold text-rise-fg text-[32px] mb-1">
               {totalMembros}
             </p>
             <p className="font-normal text-rise-fg-2 text-[12px]">
@@ -186,7 +186,7 @@ export default function Relatorios() {
             </p>
           </div>
 
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6 hover:border-brand/50 transition-colors">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 hover:border-brand/50 transition-colors">
             <div className="flex items-center justify-between mb-4">
               <div
                 className="w-12 h-12 rounded-lg flex items-center justify-center"
@@ -202,7 +202,7 @@ export default function Relatorios() {
             <p className="font-medium text-rise-fg-2 text-[13px] mb-2">
               Documentos Totais
             </p>
-            <p className="font-bold text-rise-fg text-[32px]">
+            <p className="font-semibold text-rise-fg text-[32px]">
               {totalDocumentos}
             </p>
           </div>
@@ -211,7 +211,7 @@ export default function Relatorios() {
         {/* Dashboards Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* Performance por Departamento */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-semibold text-rise-fg text-[17px] leading-snug flex items-center gap-2">
                 <BarChart3 size={20} className="text-brand" />
@@ -258,7 +258,7 @@ export default function Relatorios() {
                     </div>
                     <div className="w-full bg-rise-raised rounded-full h-2">
                       <div
-                        className="h-2 rounded-full transition-all"
+                        className="h-2 rounded-full transition-colors"
                         style={{ width: `${dept.completion}%`, backgroundColor: dept.cor }}
                       />
                     </div>
@@ -269,7 +269,7 @@ export default function Relatorios() {
           </div>
 
           {/* Distribuição de Status */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-semibold text-rise-fg text-[17px] leading-snug flex items-center gap-2">
                 <Target size={20} className="text-brand" />
@@ -291,7 +291,7 @@ export default function Relatorios() {
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-info h-3 rounded-full transition-all"
+                    className="bg-info h-3 rounded-full transition-colors"
                     style={{ width: `${statusDist.planejamento}%` }}
                   />
                 </div>
@@ -311,7 +311,7 @@ export default function Relatorios() {
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-pos h-3 rounded-full transition-all"
+                    className="bg-pos h-3 rounded-full transition-colors"
                     style={{ width: `${statusDist.emAndamento}%` }}
                   />
                 </div>
@@ -331,7 +331,7 @@ export default function Relatorios() {
                 </div>
                 <div className="w-full bg-rise-raised rounded-full h-3">
                   <div
-                    className="bg-rise-fg-3 h-3 rounded-full transition-all"
+                    className="bg-rise-fg-3 h-3 rounded-full transition-colors"
                     style={{ width: `${statusDist.concluido}%` }}
                   />
                 </div>
@@ -341,7 +341,7 @@ export default function Relatorios() {
         </div>
 
         {/* Insights Estratégicos */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-8">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 mb-8">
           <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 flex items-center gap-2">
             <TrendingUp size={20} className="text-brand" />
             Insights Estratégicos
@@ -402,7 +402,7 @@ export default function Relatorios() {
         </div>
 
         {/* Relatórios por Departamento */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
           <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Relatórios Detalhados por Departamento
           </h2>
@@ -414,7 +414,7 @@ export default function Relatorios() {
                 <Link
                   key={dept.id}
                   to={`/relatorio/${dept.id}`}
-                  className="block border border-rise-line rounded-xl p-5 hover:border-brand hover:bg-brand/5 transition-all cursor-pointer group"
+                  className="block border border-rise-line-2 rounded-[14px] p-5 hover:border-brand hover:bg-brand/5 transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div
@@ -447,7 +447,7 @@ export default function Relatorios() {
                       <p className="font-normal text-rise-fg-2 text-[11px] mb-1 uppercase tracking-wider">
                         Tarefas
                       </p>
-                      <p className="font-bold text-rise-fg text-[20px]">
+                      <p className="font-semibold text-rise-fg text-[20px]">
                         {deptTasksCount}
                       </p>
                     </div>

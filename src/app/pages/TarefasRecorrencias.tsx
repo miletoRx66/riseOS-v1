@@ -62,8 +62,8 @@ export default function TarefasRecorrencias() {
     new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         <div className="mb-6">
           <Link
             to="/tarefas"
@@ -74,15 +74,15 @@ export default function TarefasRecorrencias() {
           </Link>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="font-bold text-rise-fg text-[32px] mb-2">
-                Recorrências de Tarefas
+              <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-2">
+                Recorrências de tarefas
               </h1>
-              <p className="font-normal text-rise-fg-2 text-[16px]">
+              <p className="text-rise-fg-2 text-[14px]">
                 Regras que geram tarefas automaticamente
               </p>
             </div>
             <Link to="/tarefas/nova">
-              <button className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
+              <button className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center flex items-center gap-2 hover:bg-inverse-hover transition-colors">
                 <Plus size={20} />
                 Nova Recorrência
               </button>
@@ -91,11 +91,11 @@ export default function TarefasRecorrencias() {
         </div>
 
         {loading ? (
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
-            <p className="text-rise-fg-4 text-[14px]">Carregando...</p>
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8 text-center">
+            <p className="text-rise-fg-3 text-[14px]">Carregando...</p>
           </div>
         ) : recorrencias.length === 0 ? (
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-8 text-center">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-8 text-center">
             <p className="text-rise-fg-2 text-[14px]">Nenhuma recorrência cadastrada ainda.</p>
           </div>
         ) : (
@@ -105,7 +105,7 @@ export default function TarefasRecorrencias() {
               return (
                 <div
                   key={r.id}
-                  className="bg-rise-surface border border-rise-line rounded-lg p-4 flex items-center justify-between"
+                  className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4 flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
                     <Repeat size={18} className="text-brand shrink-0" />
@@ -121,7 +121,7 @@ export default function TarefasRecorrencias() {
                           {dept?.nome ?? r.departamento_id}
                         </span>
                         <span
-                          className="px-2 py-1 rounded text-[12px] font-medium"
+                          className="inline-flex items-center h-[22px] px-2 rounded-[6px] text-[11px] font-semibold"
                           style={{
                             backgroundColor: r.ativo ? "#28d93920" : "#6B8AFF20",
                             color: r.ativo ? "var(--rise-pos)" : "var(--rise-info)",

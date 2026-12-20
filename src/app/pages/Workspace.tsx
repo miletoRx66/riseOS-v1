@@ -75,8 +75,8 @@ export default function Workspace() {
   ];
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
         {/* Header */}
         <div className="mb-8">
           <Link
@@ -96,10 +96,10 @@ export default function Workspace() {
                 {departamento.nome[0]}
               </div>
               <div>
-                <h1 className="font-bold text-rise-fg text-[32px] mb-1">
+                <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">
                   Workspace {departamento.nome}
                 </h1>
-                <p className="font-normal text-rise-fg-2 text-[16px]">
+                <p className="text-rise-fg-2 text-[14px]">
                   Gerencie formulários, documentos, automações e objetivos
                 </p>
               </div>
@@ -134,7 +134,7 @@ export default function Workspace() {
 
         {/* Informações do Usuário Logado */}
         {usuario && (
-          <div className="mb-6 bg-rise-surface border border-rise-line rounded-lg p-4 flex items-center gap-4">
+          <div className="mb-6 bg-rise-surface border border-rise-line-2 rounded-[14px] p-4 flex items-center gap-4">
             <AvatarIniciais nome={usuario.nome} tamanho="lg" />
             <div className="flex-1">
               <p className="font-semibold text-rise-fg text-[15px]">
@@ -151,7 +151,7 @@ export default function Workspace() {
             </div>
             <button
               onClick={handleLogout}
-              className="ml-4 px-3 py-2 rounded-lg bg-neg/10 border border-neg/40 flex items-center gap-2 hover:bg-neg/20 transition-colors"
+              className="ml-4 px-3 py-2 rounded-lg bg-err-bg border border-err-bd flex items-center gap-2 hover:bg-neg/20 transition-colors"
             >
               <LogOut size={14} className="text-neg" />
               <span className="font-semibold text-neg text-[12px]">
@@ -171,7 +171,7 @@ export default function Workspace() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as TabType)}
-                  className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-all ${
+                  className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                     isActive
                       ? "border-brand text-brand"
                       : "border-transparent text-rise-fg-2 hover:text-rise-fg"

@@ -12,10 +12,10 @@ export function ParceirosB2B() {
         </h2>
         <div className="flex items-center gap-3">
           {/* View Toggle */}
-          <div className="flex items-center bg-rise-surface border border-rise-line rounded-lg p-1">
+          <div className="flex items-center bg-rise-surface border border-rise-line-2 rounded-[14px] p-1">
             <button
               onClick={() => setView('grid')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded transition-all font-medium text-[13px] ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded transition-colors font-medium text-[13px] ${
                 view === 'grid'
                   ? 'bg-inverse text-on-inverse'
                   : 'text-rise-fg-2 hover:text-rise-fg'
@@ -26,7 +26,7 @@ export function ParceirosB2B() {
             </button>
             <button
               onClick={() => setView('kanban')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded transition-all font-medium text-[13px] ${
+              className={`flex items-center gap-2 px-3 py-1.5 rounded transition-colors font-medium text-[13px] ${
                 view === 'kanban'
                   ? 'bg-inverse text-on-inverse'
                   : 'text-rise-fg-2 hover:text-rise-fg'
@@ -37,7 +37,7 @@ export function ParceirosB2B() {
             </button>
           </div>
           
-          <button className="flex items-center gap-2 bg-inverse text-on-inverse px-4 py-2 rounded-lg hover:bg-inverse-hover transition-all font-medium text-[14px]">
+          <button className="flex items-center gap-2 bg-inverse text-on-inverse h-9 px-4 rounded-[8px] hover:bg-inverse-hover transition-colors font-medium text-[14px]">
             <Users size={16} />
             Adicionar Parceiro
           </button>
@@ -48,10 +48,10 @@ export function ParceirosB2B() {
       {view === 'grid' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
           {/* Parceiro 1 - Parceria fechada */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   TI
                 </div>
                 <div>
@@ -93,10 +93,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 2 - Parceria fechada */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   GS
                 </div>
                 <div>
@@ -138,10 +138,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 3 - Parceria fechada */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   MC
                 </div>
                 <div>
@@ -183,10 +183,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 4 - Em Avanço */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   DS
                 </div>
                 <div>
@@ -228,10 +228,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 5 - Conversa iniciada */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   EP
                 </div>
                 <div>
@@ -273,10 +273,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 6 - Solicitação de contato */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   NS
                 </div>
                 <div>
@@ -318,10 +318,10 @@ export function ParceirosB2B() {
           </div>
 
           {/* Parceiro 7 - Stand by */}
-          <div className="bg-rise-surface border border-rise-line rounded-lg p-5 hover:border-brand transition-all">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5 hover:border-brand transition-colors">
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-bold text-[16px]">
+                <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-lg flex items-center justify-center text-on-inverse font-semibold text-[16px]">
                   AI
                 </div>
                 <div>
@@ -369,7 +369,7 @@ export function ParceirosB2B() {
         <div className="flex gap-4 overflow-x-auto pb-4">
           {/* Stand by Column */}
           <div className="flex-shrink-0 w-[300px]">
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-rise-fg text-[15px]">
                   Stand by
@@ -380,9 +380,9 @@ export function ParceirosB2B() {
               </div>
               
               <div className="space-y-3">
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-rise-fg-3 transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-rise-fg-3 transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       AI
                     </div>
                     <div className="flex-1">
@@ -408,7 +408,7 @@ export function ParceirosB2B() {
 
           {/* Solicitação de contato Column */}
           <div className="flex-shrink-0 w-[300px]">
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-rise-fg text-[15px]">
                   Solicitação de contato
@@ -419,9 +419,9 @@ export function ParceirosB2B() {
               </div>
               
               <div className="space-y-3">
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-warn transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-warn transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       NS
                     </div>
                     <div className="flex-1">
@@ -447,7 +447,7 @@ export function ParceirosB2B() {
 
           {/* Conversa iniciada Column */}
           <div className="flex-shrink-0 w-[300px]">
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-rise-fg text-[15px]">
                   Conversa iniciada
@@ -458,9 +458,9 @@ export function ParceirosB2B() {
               </div>
               
               <div className="space-y-3">
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-info transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-info transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       EP
                     </div>
                     <div className="flex-1">
@@ -486,7 +486,7 @@ export function ParceirosB2B() {
 
           {/* Em Avanço Column */}
           <div className="flex-shrink-0 w-[300px]">
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-rise-fg text-[15px]">
                   Em Avanço
@@ -497,9 +497,9 @@ export function ParceirosB2B() {
               </div>
               
               <div className="space-y-3">
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-s5 transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-s5 transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       DS
                     </div>
                     <div className="flex-1">
@@ -525,7 +525,7 @@ export function ParceirosB2B() {
 
           {/* Parceria fechada Column */}
           <div className="flex-shrink-0 w-[300px]">
-            <div className="bg-rise-surface border border-rise-line rounded-lg p-4">
+            <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-semibold text-rise-fg text-[15px]">
                   Parceria fechada
@@ -536,9 +536,9 @@ export function ParceirosB2B() {
               </div>
               
               <div className="space-y-3">
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       MC
                     </div>
                     <div className="flex-1">
@@ -559,9 +559,9 @@ export function ParceirosB2B() {
                   </div>
                 </div>
 
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       GS
                     </div>
                     <div className="flex-1">
@@ -582,9 +582,9 @@ export function ParceirosB2B() {
                   </div>
                 </div>
 
-                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-all cursor-pointer">
+                <div className="bg-rise-raised border border-rise-line rounded-lg p-4 hover:border-pos transition-colors cursor-pointer">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-bold text-[14px]">
+                    <div className="w-10 h-10 bg-gradient-to-br from-brand to-pos rounded flex items-center justify-center text-on-inverse font-semibold text-[14px]">
                       TI
                     </div>
                     <div className="flex-1">

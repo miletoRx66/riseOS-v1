@@ -203,7 +203,7 @@ export default function NovaTarefa() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-6">
@@ -211,7 +211,7 @@ export default function NovaTarefa() {
           <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
             Nova Tarefa
           </h1>
-          <p className="font-normal text-rise-fg-2 text-[16px]">
+          <p className="text-rise-fg-2 text-[14px]">
             Preencha os dados abaixo para criar uma nova tarefa
           </p>
         </div>

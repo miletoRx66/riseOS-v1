@@ -5,7 +5,7 @@ import {
   ResponsiveContainer, CartesianGrid, Cell,
 } from "recharts";
 import {
-  Activity, TrendingUp, TrendingDown, Users, CheckCircle2,
+  TrendingUp, TrendingDown, Users, CheckCircle2,
   Target, DollarSign, RefreshCw,
 } from "lucide-react";
 
@@ -164,23 +164,18 @@ export default function BI() {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
+      <div className="max-w-[1760px] mx-auto">
 
         {/* Header */}
-        <div className="flex items-start justify-between mb-8">
+        <div className="flex items-start justify-between gap-4 flex-wrap mb-8">
           <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-info flex items-center justify-center">
-                <Activity size={20} className="text-on-inverse" />
-              </div>
-              <h1 className="font-bold text-rise-fg text-[32px] leading-tight">BI Integrado</h1>
-            </div>
-            <p className="text-rise-fg-2 text-[15px] ml-[52px]">
+            <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">BI integrado</h1>
+            <p className="text-rise-fg-2 text-[14px]">
               Painel executivo — cruzamento de AUM, OKRs e operações
             </p>
           </div>
-          <div className="flex items-center gap-2 text-rise-fg-4 text-[13px] mt-2">
+          <div className="flex items-center gap-2 text-rise-fg-3 text-[13px] mt-2">
             <RefreshCw size={14} />
             <span>Atualizado às {atualizadoEm}</span>
           </div>
@@ -189,7 +184,7 @@ export default function BI() {
         {/* KPI Bar */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {/* AUM Consolidado */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-lg bg-brand/10 flex items-center justify-center">
                 <DollarSign size={20} className="text-brand" />
@@ -200,46 +195,46 @@ export default function BI() {
               }
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">AUM Consolidado</p>
-            <p className="text-rise-fg text-[28px] font-bold leading-tight">{fmtBRL(aumConsolidado)}</p>
-            <p className="text-rise-fg-4 text-[11px] mt-1">{latestSnaps.length} produtos ativos</p>
+            <p className="text-rise-fg text-[28px] font-semibold leading-tight">{fmtBRL(aumConsolidado)}</p>
+            <p className="text-rise-fg-3 text-[11px] mt-1">{latestSnaps.length} produtos ativos</p>
           </div>
 
           {/* Fee Ratio */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-lg bg-info/10 flex items-center justify-center">
                 <TrendingUp size={20} className="text-info" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">Fees Gerados</p>
-            <p className={`text-[28px] font-bold leading-tight ${feesConsolidados >= 0 ? "text-pos" : "text-neg"}`}>
+            <p className={`text-[28px] font-semibold leading-tight ${feesConsolidados >= 0 ? "text-pos" : "text-neg"}`}>
               {fmtBRL(Math.abs(feesConsolidados))}
             </p>
-            <p className="text-rise-fg-4 text-[11px] mt-1">Rentabilidade acumulada</p>
+            <p className="text-rise-fg-3 text-[11px] mt-1">Rentabilidade acumulada</p>
           </div>
 
           {/* Eficiência Ops */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-lg bg-pos/10 flex items-center justify-center">
                 <CheckCircle2 size={20} className="text-pos" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">Eficiência Operacional</p>
-            <p className="text-rise-fg text-[28px] font-bold leading-tight">{fmtPct(eficienciaOps)}</p>
-            <p className="text-rise-fg-4 text-[11px] mt-1">{tarefasConcluidas}/{totalTarefas} tarefas concluídas</p>
+            <p className="text-rise-fg text-[28px] font-semibold leading-tight">{fmtPct(eficienciaOps)}</p>
+            <p className="text-rise-fg-3 text-[11px] mt-1">{tarefasConcluidas}/{totalTarefas} tarefas concluídas</p>
           </div>
 
           {/* OKR Score */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-5">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-5">
             <div className="flex items-center justify-between mb-3">
               <div className="w-10 h-10 rounded-lg bg-s4/10 flex items-center justify-center">
                 <Target size={20} className="text-s4" />
               </div>
             </div>
             <p className="text-rise-fg-3 text-[12px] mb-1">OKR Score Médio</p>
-            <p className="text-rise-fg text-[28px] font-bold leading-tight">{fmtPct(okrScore)}</p>
-            <p className="text-rise-fg-4 text-[11px] mt-1">{okrs.length} OKRs cadastrados</p>
+            <p className="text-rise-fg text-[28px] font-semibold leading-tight">{fmtPct(okrScore)}</p>
+            <p className="text-rise-fg-3 text-[11px] mt-1">{okrs.length} OKRs cadastrados</p>
           </div>
         </div>
 
@@ -247,11 +242,11 @@ export default function BI() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
 
           {/* AUM Evolution — ocupa 2/3 */}
-          <div className="lg:col-span-2 bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="lg:col-span-2 bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-rise-fg text-[16px] font-semibold">Evolução do AUM</h2>
-                <p className="text-rise-fg-4 text-[12px] mt-0.5">Total consolidado por competência</p>
+                <p className="text-rise-fg-3 text-[12px] mt-0.5">Total consolidado por competência</p>
               </div>
               <span className="text-brand text-[12px] font-semibold bg-brand/10 px-2.5 py-1 rounded-full">
                 {aumEvolution.length} período{aumEvolution.length !== 1 ? "s" : ""}
@@ -270,9 +265,9 @@ export default function BI() {
                       <stop offset="95%" stopColor="var(--rise-info)" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" />
-                  <XAxis dataKey="label" tick={{ fill: "#555", fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis tickFormatter={(v) => fmtBRL(v)} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} width={80} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--rise-line)" />
+                  <XAxis dataKey="label" tick={{ fill: "var(--rise-fg-3)", fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tickFormatter={(v) => fmtBRL(v)} tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} axisLine={false} tickLine={false} width={80} />
                   <Tooltip content={<TooltipAUM />} />
                   <Area type="monotone" dataKey="total_aportes" name="Aportes" stroke="var(--rise-info)" strokeWidth={1.5} fill="url(#gradAportes)" dot={false} />
                   <Area type="monotone" dataKey="aum_total" name="AUM" stroke="var(--rise-brand)" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "var(--rise-brand)", r: 4 }} />
@@ -280,18 +275,18 @@ export default function BI() {
               </ResponsiveContainer>
             ) : (
               <div className="h-[220px] flex flex-col items-center justify-center gap-3 text-center">
-                <p className="text-rise-fg-4 text-[14px]">Lançar AUM em mais de uma competência para visualizar a evolução.</p>
-                <span className="text-rise-fg-4 text-[12px]">Dados insuficientes para série temporal</span>
+                <p className="text-rise-fg-3 text-[14px]">Lançar AUM em mais de uma competência para visualizar a evolução.</p>
+                <span className="text-rise-fg-3 text-[12px]">Dados insuficientes para série temporal</span>
               </div>
             )}
           </div>
 
           {/* Top 5 Produtos por AUM */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <h2 className="text-rise-fg text-[16px] font-semibold mb-1">Top Produtos</h2>
-            <p className="text-rise-fg-4 text-[12px] mb-5">Por AUM — {latestComp || "sem dados"}</p>
+            <p className="text-rise-fg-3 text-[12px] mb-5">Por AUM — {latestComp || "sem dados"}</p>
             {produtosAUM.length === 0 ? (
-              <p className="text-rise-fg-4 text-[13px] text-center mt-8">Nenhum dado disponível</p>
+              <p className="text-rise-fg-3 text-[13px] text-center mt-8">Nenhum dado disponível</p>
             ) : (
               <div className="space-y-4">
                 {produtosAUM.map((p, i) => {
@@ -300,12 +295,12 @@ export default function BI() {
                     <div key={i}>
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-rise-fg-4 text-[11px] w-4">{i + 1}.</span>
+                          <span className="text-rise-fg-3 text-[11px] w-4">{i + 1}.</span>
                           <span className="text-rise-fg text-[13px] font-medium truncate max-w-[120px]">{p.nome}</span>
                         </div>
                         <div className="text-right">
                           <span className="text-rise-fg text-[12px] font-semibold">{fmtBRL(p.aum)}</span>
-                          <span className="text-rise-fg-4 text-[10px] ml-1.5">{fmtPct(pct)}</span>
+                          <span className="text-rise-fg-3 text-[10px] ml-1.5">{fmtPct(pct)}</span>
                         </div>
                       </div>
                       <div className="w-full bg-rise-raised rounded-full h-1.5">
@@ -323,15 +318,15 @@ export default function BI() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
 
           {/* OKR Progress por Departamento */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <h2 className="text-rise-fg text-[16px] font-semibold mb-1">OKR Progress por Departamento</h2>
-            <p className="text-rise-fg-4 text-[12px] mb-5">Média de progresso dos objetivos</p>
+            <p className="text-rise-fg-3 text-[12px] mb-5">Média de progresso dos objetivos</p>
             {deptData.every((d) => d.okrPct === 0) ? (
-              <p className="text-rise-fg-4 text-[13px] text-center mt-8">Nenhum OKR cadastrado</p>
+              <p className="text-rise-fg-3 text-[13px] text-center mt-8">Nenhum OKR cadastrado</p>
             ) : (
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} layout="vertical" margin={{ top: 0, right: 40, left: 0, bottom: 0 }}>
-                  <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <XAxis type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <YAxis type="category" dataKey="nome" tick={{ fill: "var(--rise-fg-3)", fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="okrPct" name="OKR %" radius={[0, 4, 4, 0]} maxBarSize={16}>
@@ -345,17 +340,17 @@ export default function BI() {
           </div>
 
           {/* Eficiência de Tarefas por Departamento */}
-          <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
             <h2 className="text-rise-fg text-[16px] font-semibold mb-1">Eficiência de Tarefas</h2>
-            <p className="text-rise-fg-4 text-[12px] mb-5">% de conclusão por departamento</p>
+            <p className="text-rise-fg-3 text-[12px] mb-5">% de conclusão por departamento</p>
             {deptData.every((d) => d.tarefasTotal === 0) ? (
-              <p className="text-rise-fg-4 text-[13px] text-center mt-8">Nenhuma tarefa cadastrada</p>
+              <p className="text-rise-fg-3 text-[13px] text-center mt-8">Nenhuma tarefa cadastrada</p>
             ) : (
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={deptData} margin={{ top: 0, right: 8, left: 0, bottom: 30 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1a1a1a" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--rise-line)" vertical={false} />
                   <XAxis dataKey="nome" tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} axisLine={false} tickLine={false} angle={-30} textAnchor="end" interval={0} />
-                  <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "#555", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip content={<TooltipPct />} />
                   <Bar dataKey="taskPct" name="Tarefas %" radius={[4, 4, 0, 0]} maxBarSize={32}>
                     {deptData.map((d, i) => (
@@ -369,13 +364,13 @@ export default function BI() {
         </div>
 
         {/* Ranking Executivo Consolidado */}
-        <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-rise-fg text-[16px] font-semibold">Ranking Executivo Consolidado</h2>
-              <p className="text-rise-fg-4 text-[12px] mt-0.5">Score composto: 55% OKR + 45% eficiência operacional</p>
+              <p className="text-rise-fg-3 text-[12px] mt-0.5">Score composto: 55% OKR + 45% eficiência operacional</p>
             </div>
-            <div className="flex items-center gap-1.5 text-rise-fg-4 text-[11px]">
+            <div className="flex items-center gap-1.5 text-rise-fg-3 text-[11px]">
               <Users size={13} />
               <span>{departamentos.reduce((s, d) => s + d.membros, 0)} membros no total</span>
             </div>
@@ -402,7 +397,7 @@ export default function BI() {
                       <td className="py-3 pr-4 text-rise-fg-4">{i + 1}</td>
                       <td className="py-3 pr-6">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-bold flex-shrink-0"
+                          <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-semibold flex-shrink-0"
                             style={{ backgroundColor: `${tint(d.cor, 0x20)}`, color: d.cor }}>
                             {d.nomeCompleto[0]}
                           </div>
@@ -435,7 +430,7 @@ export default function BI() {
                         </div>
                       </td>
                       <td className="py-3 pl-4 text-right">
-                        <span className="font-bold text-[15px] px-2.5 py-0.5 rounded-lg text-on-inverse"
+                        <span className="font-semibold text-[15px] px-2.5 py-0.5 rounded-lg text-on-inverse"
                           style={{ backgroundColor: scoreColor }}>
                           {d.score}
                         </span>

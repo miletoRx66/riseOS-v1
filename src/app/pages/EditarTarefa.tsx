@@ -59,7 +59,7 @@ export default function EditarTarefa() {
 
   if (!tarefa) {
     return (
-      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
+      <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
         <div className="max-w-[900px] mx-auto">
           <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-12 text-center">
             <p className="text-rise-fg-2 font-normal text-[16px] mb-6">
@@ -146,7 +146,7 @@ export default function EditarTarefa() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 lg:p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-[900px] mx-auto">
         {/* Header */}
         <div className="mb-6">
@@ -154,7 +154,7 @@ export default function EditarTarefa() {
           <h1 className="font-data num font-semibold text-rise-fg text-[28px] tracking-[-0.02em] mb-2">
             Editar Tarefa
           </h1>
-          <p className="font-normal text-rise-fg-2 text-[16px]">
+          <p className="text-rise-fg-2 text-[14px]">
             Atualize as informações da tarefa
           </p>
         </div>

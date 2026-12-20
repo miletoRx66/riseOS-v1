@@ -95,23 +95,23 @@ export function LinksPublicosModal({
           Quem tiver o link abre tickets sem conta no RiseOS. As solicitações chegam aqui marcadas como "Externo".
         </p>
 
-        <div className="bg-rise-bg border border-rise-line rounded-xl p-4 mb-5">
+        <div className="bg-rise-bg border border-rise-line-2 rounded-[14px] p-4 mb-5">
           <p className="text-rise-fg text-[13px] font-semibold mb-3">Novo link</p>
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
             <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={80}
               placeholder="Nome (ex.: Comercial)"
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand" />
             <select value={destino} onChange={(e) => setDestino(e.target.value)}
-              className="bg-rise-surface border border-rise-line rounded-lg px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand">
+              className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-3 py-2 text-rise-fg text-[13px] outline-none focus:border-brand">
               <option value="">Departamento que recebe (opcional)</option>
               {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome.trim()}</option>)}
             </select>
             <button onClick={criar} disabled={!nome.trim() || criando}
-              className="bg-inverse text-on-inverse px-4 py-2 rounded-lg font-semibold text-[13px] hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5">
+              className="bg-inverse text-on-inverse h-9 px-4 rounded-[8px] font-semibold text-[13px] hover:bg-inverse-hover transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5">
               {criando ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Criar
             </button>
           </div>
-          <p className="text-rise-fg-4 text-[11px] mt-2">O link é copiado automaticamente ao criar.</p>
+          <p className="text-rise-fg-3 text-[11px] mt-2">O link é copiado automaticamente ao criar.</p>
         </div>
 
         {erro && <p className="text-neg text-[13px] mb-3">{erro}</p>}
@@ -135,7 +135,7 @@ export function LinksPublicosModal({
                       {l.ultimo_envio_em && ` · último em ${new Date(l.ultimo_envio_em).toLocaleDateString("pt-BR")}`}
                     </p>
                     {l.ativo && (
-                      <p className="text-rise-fg-4 text-[11px] font-mono truncate mt-1" title={urlDoLink(l.codigo)}>
+                      <p className="text-rise-fg-3 text-[11px] font-mono truncate mt-1" title={urlDoLink(l.codigo)}>
                         {urlDoLink(l.codigo)}
                       </p>
                     )}

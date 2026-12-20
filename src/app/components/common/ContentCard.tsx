@@ -5,7 +5,7 @@ interface ContentCardProps {
 
 export function ContentCard({ title = "Conteúdo Rise", imageUrl }: ContentCardProps) {
   return (
-    <div className="bg-rise-surface border border-rise-line rounded-lg overflow-hidden hover:border-rise-fg-4 transition-all group cursor-pointer">
+    <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] overflow-hidden hover:border-rise-line-3 transition-colors group cursor-pointer">
       <div className="aspect-video bg-gradient-to-br from-brand/20 to-rise-surface flex items-center justify-center relative overflow-hidden">
         {imageUrl && (
           <img

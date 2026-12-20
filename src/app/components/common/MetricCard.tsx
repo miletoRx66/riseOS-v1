@@ -31,7 +31,7 @@ export function MetricCard({ title, value, variation, isPositive = true, gradien
             {title}
           </p>
           <div className="content-stretch flex items-center relative shrink-0 w-full">
-            <p className="font-bold leading-[1.1] not-italic relative shrink-0 text-rise-fg text-[20px]">
+            <p className="font-semibold leading-[1.1] not-italic relative shrink-0 text-rise-fg text-[20px]">
               {value}
             </p>
           </div>

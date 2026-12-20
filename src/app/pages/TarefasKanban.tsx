@@ -106,14 +106,14 @@ export default function TarefasKanban() {
   const semDept = getSemDept();
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
+    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-full mx-auto">
 
         {/* Header */}
         <div className="flex items-center justify-between mb-6 max-w-[1400px]">
           <div>
-            <h1 className="font-bold text-rise-fg text-[32px] mb-1">Tarefas por Área</h1>
-            <p className="text-rise-fg-2 text-[15px]">
+            <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">Tarefas por área</h1>
+            <p className="text-rise-fg-2 text-[14px]">
               Cada coluna representa um departamento — arraste para transferir
             </p>
           </div>
@@ -126,7 +126,7 @@ export default function TarefasKanban() {
               Todas as Tarefas
             </Link>
             <Link to="/tarefas/nova">
-              <button className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
+              <button className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors">
                 <Plus size={18} />
                 Nova Tarefa
               </button>
@@ -135,7 +135,7 @@ export default function TarefasKanban() {
         </div>
 
         {/* Filtro por status */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg px-5 py-3 mb-6 max-w-[1400px] flex items-center gap-4">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] px-5 py-3 mb-6 max-w-[1400px] flex items-center gap-4">
           <div className="flex items-center gap-2 text-rise-fg-2">
             <Filter size={16} />
             <span className="text-[14px]">Status:</span>
@@ -168,7 +168,7 @@ export default function TarefasKanban() {
               )}
             </button>
           ))}
-          <span className="ml-auto text-rise-fg-4 text-[12px]">
+          <span className="ml-auto text-rise-fg-3 text-[12px]">
             {tarefasFiltradas.length} tarefa{tarefasFiltradas.length !== 1 ? "s" : ""}
           </span>
         </div>
@@ -212,7 +212,7 @@ export default function TarefasKanban() {
                       </span>
                     </div>
                     <span
-                      className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
                       style={{ backgroundColor: `${tint(dept.cor, 0x20)}`, color: dept.cor }}
                     >
                       {deptTarefas.length}
@@ -244,7 +244,7 @@ export default function TarefasKanban() {
                           : "border-rise-line-2"
                       }`}
                     >
-                      <p className="text-rise-fg-4 text-[12px]">
+                      <p className="text-rise-fg-3 text-[12px]">
                         {isOver ? "Soltar aqui" : "Sem tarefas"}
                       </p>
                     </div>
@@ -275,7 +275,7 @@ export default function TarefasKanban() {
                     <div className="w-3 h-3 rounded-full bg-rise-fg-4" />
                     <span className="text-rise-fg-4 font-semibold text-[14px]">Sem Área</span>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rise-subtle text-rise-fg-4">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rise-subtle text-rise-fg-4">
                     {semDept.length}
                   </span>
                 </div>
@@ -325,10 +325,10 @@ function KanbanCard({
       draggable
       onDragStart={(e) => onDragStart(e, tarefa.id)}
       onDragEnd={onDragEnd}
-      className={`transition-all ${isDragging ? "opacity-40 scale-95" : ""}`}
+      className={`transition-colors ${isDragging ? "opacity-40 scale-95" : ""}`}
     >
       <Link to={`/tarefas/${tarefa.id}`}>
-        <div className="bg-rise-surface border border-rise-line-2 rounded-xl p-4 hover:border-rise-line-3 transition-all cursor-grab active:cursor-grabbing group">
+        <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-4 hover:border-rise-line-3 transition-colors cursor-grab active:cursor-grabbing group">
 
           {/* Status badge */}
           <div className="flex items-center justify-between mb-2.5">
@@ -355,7 +355,7 @@ function KanbanCard({
           {tarefa.progresso !== undefined && tarefa.progresso > 0 && (
             <div className="mb-3">
               <div className="flex justify-between items-center mb-1">
-                <span className="text-rise-fg-4 text-[10px]">Progresso</span>
+                <span className="text-rise-fg-3 text-[10px]">Progresso</span>
                 <span className="text-brand text-[10px] font-semibold">{tarefa.progresso}%</span>
               </div>
               <div className="w-full bg-rise-raised rounded-full h-1">
@@ -371,7 +371,7 @@ function KanbanCard({
           <div className="flex items-center justify-between pt-2.5 border-t border-rise-raised">
             <div className="flex items-center gap-1.5">
               <div className="w-5 h-5 rounded-full bg-brand/15 flex items-center justify-center">
-                <span className="text-brand text-[9px] font-bold">
+                <span className="text-brand text-[9px] font-semibold">
                   {tarefa.responsavel?.nome?.charAt(0) ?? "?"}
                 </span>
               </div>
