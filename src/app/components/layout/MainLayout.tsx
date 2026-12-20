@@ -15,6 +15,7 @@ import {
   Activity,
   Ticket,
   Inbox,
+  ClipboardList,
   UserCog,
   Menu,
   X,
@@ -118,6 +119,7 @@ function Shell() {
       itens: [
         { path: "/mensagens",  label: "Mural de comunicação", icon: MessageSquare },
         { path: "/solicitacoes", label: "Solicitações",       icon: Inbox },
+        { path: "/formularios", label: "Formulários",         icon: ClipboardList },
         { path: "/tickets",    label: "Tickets",              icon: Ticket },
         { path: "/documentos", label: "Documentos",           icon: FileText },
         { path: "/hub",        label: "Hub de links",         icon: Globe },

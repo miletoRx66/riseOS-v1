@@ -38,6 +38,15 @@ describe("montarMigalhas", () => {
     ]);
   });
 
+  it("formulários: novo e edição", () => {
+    expect(montarMigalhas("/formularios/novo")).toEqual([{ label: "Formulários", to: "/formularios" }, { label: "Novo formulário" }]);
+    expect(montarMigalhas("/formularios/x/editar", "Cadastro")).toEqual([
+      { label: "Formulários", to: "/formularios" },
+      { label: "Cadastro", to: "/formularios/x" },
+      { label: "Editar" },
+    ]);
+  });
+
   it("seções com outra raiz e rota desconhecida", () => {
     expect(montarMigalhas("/workspace/x", "Marketing")[0]).toEqual({ label: "Departamentos", to: "/departamentos" });
     expect(montarMigalhas("/relatorio/x")[0]).toEqual({ label: "Relatórios", to: "/relatorios" });

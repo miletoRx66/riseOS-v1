@@ -18,6 +18,7 @@ const SECOES: Record<string, string> = {
   bi: "BI integrado",
   tickets: "Tickets",
   solicitacoes: "Solicitações",
+  formularios: "Formulários",
   usuarios: "Usuários",
 };
 
@@ -28,6 +29,7 @@ const RAIZ_SECAO: Record<string, string> = {
 
 const SUBPAGINAS: Record<string, Record<string, string>> = {
   tarefas: { kanban: "Kanban", nova: "Nova tarefa", recorrencias: "Recorrências" },
+  formularios: { novo: "Novo formulário" },
 };
 
 /**

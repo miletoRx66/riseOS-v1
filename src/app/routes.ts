@@ -67,6 +67,11 @@ export const router = createBrowserRouter([
     lazy: pagina(() => import("./pages/SolicitacaoPublica")),
   },
   {
+    // Formulário com link público (sem login)
+    path: "/f/:codigo",
+    lazy: pagina(() => import("./pages/FormularioPublico")),
+  },
+  {
     path: "/",
     Component: ProtectedLayout,
     children: [
@@ -92,6 +97,10 @@ export const router = createBrowserRouter([
       { path: "tickets", lazy: pagina(() => import("./pages/Tickets")) },
       { path: "solicitacoes", lazy: pagina(() => import("./pages/Solicitacoes")) },
       { path: "solicitacoes/:id", lazy: pagina(() => import("./pages/SolicitacaoDetail")) },
+      { path: "formularios", lazy: pagina(() => import("./pages/Formularios")) },
+      { path: "formularios/novo", lazy: pagina(() => import("./pages/FormularioEditor")) },
+      { path: "formularios/:id", lazy: pagina(() => import("./pages/FormularioDetail")) },
+      { path: "formularios/:id/editar", lazy: pagina(() => import("./pages/FormularioEditor")) },
       { path: "usuarios", lazy: pagina(() => import("./pages/Usuarios")) },
       { path: "*", lazy: pagina(() => import("./pages/NotFound")) },
     ],
