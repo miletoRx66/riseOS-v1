@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, FolderKanban, Pencil, Plus, Rocket, Trash2 } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Download, FolderKanban, Pencil, Plus, Rocket, Trash2, Upload } from "lucide-react";
+import { ImportarReleases, baixarCsv } from "./ImportarReleases";
+import { releasesParaCsv } from "../../../lib/importarReleases";
 import { Painel, Kpis, Kpi } from "../common/Pagina";
 import { Badge } from "../common/Badge";
 import { Button } from "../common/Button";
@@ -68,6 +70,7 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
   const [aberta, setAberta] = useState<ReleaseDB | null>(null);
   const [form, setForm] = useState<FormRelease | null>(null);
   const [gerindoProjetos, setGerindoProjetos] = useState(false);
+  const [importando, setImportando] = useState(false);
   const [salvando, setSalvando] = useState(false);
 
   const carregar = () =>
@@ -161,8 +164,19 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
             <option value="todos">Todos os projetos</option>
             {projetos.map((p) => <option key={p.id} value={p.id}>{p.nome}{p.ativo ? "" : " (arquivado)"}</option>)}
           </select>
+          <Button size="sm" variant="secondary" disabled={!visiveis.length}
+            onClick={() => baixarCsv(`releases-${hoje}.csv`, releasesParaCsv(
+              [...visiveis].sort((a, b) => a.entrega_prevista.localeCompare(b.entrega_prevista)).map((r) => ({
+                ...r, projeto: mapaProjetos.get(r.projeto_id)?.nome ?? "",
+              })),
+            ))}>
+            <Download size={15} /> Exportar CSV
+          </Button>
           {podeEditar && (
             <>
+              <Button size="sm" variant="secondary" onClick={() => setImportando(true)}>
+                <Upload size={15} /> Importar releases
+              </Button>
               <Button size="sm" variant="secondary" onClick={() => setGerindoProjetos(true)}>
                 <FolderKanban size={15} /> Projetos
               </Button>
@@ -426,6 +440,11 @@ export function ReleasesDepartamento({ departamentoId, podeEditar }: { departame
               value={form.descricao ?? ""} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
           </div>
         </Modal>
+      )}
+
+      {importando && (
+        <ImportarReleases departamentoId={departamentoId} projetos={projetos} releases={releases}
+          onImportou={carregar} onFechar={() => setImportando(false)} />
       )}
 
       {gerindoProjetos && (

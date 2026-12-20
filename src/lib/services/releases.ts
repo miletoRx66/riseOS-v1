@@ -96,3 +96,28 @@ export function mensagemErroRelease(e: unknown): string {
   if (/projetos_nome_check/.test(m)) return "O nome do projeto precisa ter de 2 a 80 caracteres.";
   return m || "Erro desconhecido";
 }
+
+/** Cria vários projetos de uma vez e devolve os criados. */
+export async function criarProjetos(departamento: string, novos: { nome: string; cor: string; ordem: number }[]): Promise<ProjetoDB[]> {
+  if (!novos.length) return [];
+  const { data, error } = await db("departamento_projetos")
+    .insert(novos.map((p) => ({ ...p, departamento_id: departamento })))
+    .select("*");
+  if (error) throw error;
+  return data ?? [];
+}
+
+/** Insere releases em lotes de 200. */
+export async function criarReleasesEmLote(departamento: string, linhas: ReleaseInput[]): Promise<void> {
+  for (let i = 0; i < linhas.length; i += 200) {
+    const { error } = await db("departamento_releases")
+      .insert(linhas.slice(i, i + 200).map((r) => ({ ...r, departamento_id: departamento })));
+    if (error) throw error;
+  }
+}
+
+/** Atualiza só os campos vindos da importação (mantém OKR e o resto). */
+export async function atualizarReleaseImportada(id: string, r: Omit<ReleaseInput, "projeto_id" | "versao" | "okr_id">): Promise<void> {
+  const { error } = await db("departamento_releases").update(r).eq("id", id);
+  if (error) throw error;
+}
