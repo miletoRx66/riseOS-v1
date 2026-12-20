@@ -86,10 +86,15 @@ export type AlteracaoSolicitacao = Partial<
   Pick<SolicitacaoDB, "titulo" | "descricao" | "categoria" | "prioridade" | "status" | "departamento_destino" | "responsavel_id" | "prazo" | "resolucao">
 >;
 
-export async function atualizarSolicitacao(id: string, mudancas: AlteracaoSolicitacao): Promise<SolicitacaoDB> {
-  const { data, error } = await db("solicitacoes").update(mudancas).eq("id", id).select(SELECT).single();
+/**
+ * Grava sem pedir a linha de volta (numa transferência ela pode sair da vista
+ * de quem transferiu, e a RLS recusaria o retorno) e relê em seguida.
+ * Retorna null quando a pessoa deixou de ter acesso à solicitação.
+ */
+export async function atualizarSolicitacao(id: string, mudancas: AlteracaoSolicitacao): Promise<SolicitacaoDB | null> {
+  const { error } = await db("solicitacoes").update(mudancas).eq("id", id);
   if (error) throw error;
-  return data;
+  return obterSolicitacao(id);
 }
 
 export async function listarComentarios(id: string): Promise<ComentarioSolicitacao[]> {

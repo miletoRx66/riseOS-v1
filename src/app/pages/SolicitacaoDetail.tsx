@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { Ban, Hand, Pencil, Send } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -31,6 +31,7 @@ export default function SolicitacaoDetail() {
   const { id = "" } = useParams();
   const { usuario, podeEditar } = useAuth();
   const toast = useToast();
+  const navigate = useNavigate();
   const [sol, setSol] = useState<SolicitacaoDB | null>(null);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [comentarios, setComentarios] = useState<ComentarioSolicitacao[]>([]);
@@ -99,6 +100,11 @@ export default function SolicitacaoDetail() {
     setSalvando(true);
     try {
       const atualizada = await atualizarSolicitacao(sol.id, mudancas);
+      if (!atualizada) {
+        toast.success(`${msg}. Ela saiu da sua lista porque você não acompanha a nova área.`);
+        navigate("/solicitacoes");
+        return true;
+      }
       setSol(atualizada);
       await recarregarHistorico(sol.id);
       toast.success(msg);
