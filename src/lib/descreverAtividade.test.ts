@@ -28,4 +28,9 @@ describe("descreverAtividade", () => {
   it("usa a descrição para tipos desconhecidos", () => {
     expect(descreverAtividade(a("outro", {}, "fez algo"))).toBe("fez algo");
   });
+
+  it("lixeira: exclusão e restauração", () => {
+    expect(descreverAtividade({ tipo: "exclusao", descricao: "", metadata: null })).toBe("mandou a tarefa para a lixeira");
+    expect(descreverAtividade({ tipo: "restauracao", descricao: "", metadata: null })).toBe("restaurou a tarefa da lixeira");
+  });
 });

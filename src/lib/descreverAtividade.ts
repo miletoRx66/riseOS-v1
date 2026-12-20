@@ -30,7 +30,9 @@ export function descreverAtividade(a: { tipo: string; descricao: string; metadat
     case "criacao":
       return "criou a tarefa";
     case "exclusao":
-      return "excluiu a tarefa";
+      return "mandou a tarefa para a lixeira";
+    case "restauracao":
+      return "restaurou a tarefa da lixeira";
     case "status":
       return `mudou o status de ${rotulo(STATUS, m.de)} para ${rotulo(STATUS, m.para)}`;
     case "responsavel":
