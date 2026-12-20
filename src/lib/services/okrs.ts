@@ -73,8 +73,10 @@ export async function criarKeyResult(input: {
   return data;
 }
 
+/** Manda o OKR para a lixeira (migration 021); dá para restaurar. */
 export async function deletarOkr(id: string): Promise<void> {
-  const { error } = await db("okrs").delete().eq("id", id);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { error } = await (supabase.rpc as any)("mover_para_lixeira", { p_tipo: "okr", p_id: id });
   if (error) throw error;
 }
 

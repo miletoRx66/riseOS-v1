@@ -430,7 +430,7 @@ function ModalDetalhe({
                 </button>
                 {podeGerenciarPipeline && (
                   <button
-                    onClick={() => { if (confirm(`Deletar ${parceiro.parceiro}?`)) { onDeletar(parceiro.id); onClose(); }}}
+                    onClick={() => { if (confirm(`Mandar ${parceiro.parceiro} para a lixeira? Dá para restaurar depois em Lixeira.`)) { onDeletar(parceiro.id); onClose(); }}}
                     className="p-2 rounded-lg bg-rise-raised text-rise-fg-3 hover:text-neg transition-colors"
                   >
                     <Trash2 size={15} />
@@ -897,8 +897,12 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
   // ── Deletar ───────────────────────────────────────────────────────────────────
 
   async function handleDeletar(id: string) {
-    await deletarParceiro(id);
-    setParceiros((prev) => prev.filter((p) => p.id !== id));
+    try {
+      await deletarParceiro(id);
+      setParceiros((prev) => prev.filter((p) => p.id !== id));
+    } catch (e) {
+      window.alert(`Não foi possível excluir: ${e instanceof Error ? e.message : (e as { message?: string })?.message ?? "erro"}`);
+    }
   }
 
   // ── Atualizar local ───────────────────────────────────────────────────────────

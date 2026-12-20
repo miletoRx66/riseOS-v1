@@ -163,8 +163,10 @@ export async function atualizarParceiro(id: string, updates: Partial<PipelinePar
   if (error) throw error;
 }
 
+/** Manda o parceiro para a lixeira (migration 021); dá para restaurar. */
 export async function deletarParceiro(id: string): Promise<void> {
-  const { error } = await db("pipeline_parceiros").delete().eq("id", id);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { error } = await (supabase.rpc as any)("mover_para_lixeira", { p_tipo: "parceiro", p_id: id });
   if (error) throw error;
 }
 

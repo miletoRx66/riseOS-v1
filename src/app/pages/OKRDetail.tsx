@@ -146,12 +146,13 @@ export default function OKRDetail() {
 
   const handleExcluir = async () => {
     if (!okr) return;
-    if (!window.confirm("Tem certeza que deseja excluir este OKR? Esta ação não pode ser desfeita.")) return;
+    if (!window.confirm("Mandar este OKR para a lixeira? Dá para restaurar depois em Lixeira.")) return;
     try {
       await deletarOkr(okr.id);
+      toast("OKR enviado para a lixeira", "success");
       window.history.back();
     } catch (err) {
-      console.error("Erro ao excluir OKR:", err);
+      toast(`Não foi possível excluir: ${msgErro(err)}`, "error");
     }
   };
 

@@ -16,6 +16,8 @@ import {
   Ticket,
   Inbox,
   ClipboardList,
+  History,
+  Trash2,
   UserCog,
   Menu,
   X,
@@ -134,7 +136,11 @@ function Shell() {
     },
     {
       titulo: "Administração",
-      itens: [{ path: "/usuarios", label: "Usuários", icon: UserCog, adminOnly: true }],
+      itens: [
+        { path: "/usuarios",  label: "Usuários",  icon: UserCog, adminOnly: true },
+        { path: "/auditoria", label: "Auditoria", icon: History, adminOnly: true },
+        { path: "/lixeira",   label: "Lixeira",   icon: Trash2 },
+      ],
     },
   ]
     .map((sec) => ({ ...sec, itens: sec.itens.filter((i) => !i.adminOnly || isAdmin) }))

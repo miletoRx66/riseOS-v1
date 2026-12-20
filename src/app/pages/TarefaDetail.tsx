@@ -373,7 +373,7 @@ export default function TarefaDetail() {
   };
 
   const handleExcluirTarefa = async () => {
-    if (!id || !window.confirm("Tem certeza que deseja excluir esta tarefa?")) return;
+    if (!id || !window.confirm("Mandar esta tarefa para a lixeira? Dá para restaurar depois em Lixeira.")) return;
     setExcluindo(true);
     try {
       await deletarTarefa(id);

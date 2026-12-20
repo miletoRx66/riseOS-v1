@@ -9,12 +9,13 @@ import {
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
+import { moverParaLixeira } from "../../lib/services/lixeira";
 import { Pagina, CabecalhoPagina, Kpis, Kpi } from "../components/common/Pagina";
 import { botaoPrimarioCls, botaoSecundarioCls } from "../components/common/estilos";
 import {
   Plus, X, ChevronRight,
   AlertTriangle, Bug, Lightbulb, Wrench,
-  Clock, CheckCircle2, Loader2, Link2,
+  Clock, CheckCircle2, Loader2, Link2, Trash2,
 } from "lucide-react";
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -50,7 +51,7 @@ function fmtData(d: string) {
 // ── Page ──────────────────────────────────────────────────────────────────────
 
 export default function Tickets() {
-  const { usuario } = useAuth();
+  const { usuario, podeEditar } = useAuth();
   const [tickets, setTickets]           = useState<TicketDB[]>([]);
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const [usuarios, setUsuarios]         = useState<UsuarioDB[]>([]);
@@ -424,6 +425,24 @@ export default function Tickets() {
               })}
             </div>
 
+            {(usuario?.isAdmin || (detalhe.departamento_id && podeEditar(detalhe.departamento_id))) && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!window.confirm("Mandar este ticket para a lixeira? Dá para restaurar depois em Lixeira.")) return;
+                  try {
+                    await moverParaLixeira("ticket", detalhe.id);
+                    setTickets((l) => l.filter((t) => t.id !== detalhe.id));
+                    setDetalhe(null);
+                  } catch (e) {
+                    window.alert(`Não foi possível excluir: ${(e as { message?: string })?.message ?? "erro desconhecido"}`);
+                  }
+                }}
+                className="mb-3 inline-flex items-center gap-1.5 text-rise-fg-3 hover:text-neg text-[12px] font-semibold"
+              >
+                <Trash2 size={13} /> Mandar para a lixeira
+              </button>
+            )}
             <div className="flex gap-3">
               {detalhe.status !== "fechado" && detalhe.status !== "resolvido" && (
                 <button onClick={() => avancarStatus(detalhe)}

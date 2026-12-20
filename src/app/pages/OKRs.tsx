@@ -214,12 +214,13 @@ export default function OKRs() {
 
   const handleExcluirOkr = async (e: MouseEvent, id: string) => {
     e.stopPropagation();
-    if (!window.confirm("Tem certeza que deseja excluir este OKR? Esta ação não pode ser desfeita.")) return;
+    if (!window.confirm("Mandar este OKR para a lixeira? Dá para restaurar depois em Lixeira.")) return;
     try {
       await deletarOkr(id);
       setOkrs((prev) => prev.filter((o) => o.id !== id));
     } catch (err) {
       console.error("Erro ao excluir OKR:", err);
+      window.alert(`Não foi possível excluir: ${(err as { message?: string })?.message ?? "erro desconhecido"}`);
     }
   };
 
