@@ -363,8 +363,8 @@ export default function Documentos() {
 
       {/* Modal novo documento */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-rise-bg/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-lg w-full max-w-[560px]">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[560px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-brand/20 flex items-center justify-center">

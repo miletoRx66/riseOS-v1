@@ -9,8 +9,10 @@ import {
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { useAuth } from "../context/AuthContext";
+import { Pagina, CabecalhoPagina, Kpis, Kpi } from "../components/common/Pagina";
+import { botaoPrimarioCls, botaoSecundarioCls } from "../components/common/estilos";
 import {
-  Ticket, Plus, X, Filter, ChevronRight,
+  Plus, X, ChevronRight,
   AlertTriangle, Bug, Lightbulb, Wrench,
   Clock, CheckCircle2, Loader2, Link2,
 } from "lucide-react";
@@ -29,14 +31,14 @@ const STATUS_CONFIG = {
   em_analise:   { label: "Em Análise",   color: "var(--rise-warn)" },
   em_progresso: { label: "Em Progresso", color: "var(--rise-info)" },
   resolvido:    { label: "Resolvido",    color: "var(--rise-pos)" },
-  fechado:      { label: "Fechado",      color: "#555"    },
+  fechado:      { label: "Fechado",      color: "var(--rise-fg-3)" },
 };
 
 const PRIORIDADE_CONFIG = {
   baixa:   { label: "Baixa",    color: "var(--rise-info)" },
   media:   { label: "Média",    color: "var(--rise-warn)" },
   alta:    { label: "Alta",     color: "var(--rise-neg)" },
-  critica: { label: "Crítica",  color: "#ff0040" },
+  critica: { label: "Crítica",  color: "var(--rise-s4)" },
 };
 
 const STATUS_FLOW = ["aberto", "em_analise", "em_progresso", "resolvido", "fechado"] as const;
@@ -134,86 +136,54 @@ export default function Tickets() {
     resolvidos: tickets.filter((t) => t.status === "resolvido" || t.status === "fechado").length,
   };
 
-  return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-8">
-      <div className="max-w-[1400px] mx-auto">
+  const filtroBtn = (on: boolean) =>
+    `h-[30px] px-3 rounded-[6px] text-[13px] font-semibold whitespace-nowrap transition-colors ${
+      on ? "bg-rise-raised text-brand" : "text-rise-fg-2 hover:text-rise-fg"
+    }`;
 
-        {/* Header */}
-        <div className="flex items-start justify-between mb-8">
-          <div>
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-neg/15 flex items-center justify-center">
-                <Ticket size={20} className="text-neg" />
-              </div>
-              <h1 className="font-bold text-rise-fg text-[32px]">Tickets</h1>
-            </div>
-            <p className="text-rise-fg-2 text-[15px] ml-[52px]">
-              Acompanhamento de incidentes, bugs e solicitações
-            </p>
-          </div>
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
+  return (
+    <Pagina>
+      <CabecalhoPagina
+        titulo="Tickets"
+        descricao="Acompanhamento de incidentes, bugs e solicitações"
+        acoes={
+          <>
             {usuario?.isAdmin && (
-              <button
-                onClick={() => setLinksAberto(true)}
-                className="border border-rise-line text-rise-fg-2 px-4 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:border-brand hover:text-brand transition-colors"
-              >
-                <Link2 size={16} />
-                Links públicos
+              <button type="button" onClick={() => setLinksAberto(true)} className={botaoSecundarioCls}>
+                <Link2 size={16} /> Links públicos
               </button>
             )}
-            <button
-              onClick={() => setModalAberto(true)}
-              className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
-            >
-              <Plus size={18} />
-              Novo Ticket
+            <button type="button" onClick={() => setModalAberto(true)} className={botaoPrimarioCls}>
+              <Plus size={16} /> Novo ticket
             </button>
-          </div>
-        </div>
+          </>
+        }
+      />
 
-        {/* KPIs */}
-        <div className="grid grid-cols-3 gap-4 mb-6">
-          {[
-            { label: "Abertos",   value: counts.abertos,   color: "var(--rise-neg)" },
-            { label: "Críticos",  value: counts.criticos,  color: "#ff0040" },
-            { label: "Resolvidos",value: counts.resolvidos, color: "var(--rise-pos)" },
-          ].map((k) => (
-            <div key={k.label} className="bg-rise-surface border border-rise-line-2 rounded-xl p-5">
-              <p className="text-rise-fg-4 text-[12px] mb-1">{k.label}</p>
-              <p className="text-[28px] font-bold" style={{ color: k.color }}>{k.value}</p>
-            </div>
+      <Kpis colunas={3}>
+        <Kpi rotulo="Abertos" valor={counts.abertos} tom={counts.abertos ? "warn" : undefined} carregando={loading} />
+        <Kpi rotulo="Críticos" valor={counts.criticos} tom={counts.criticos ? "neg" : undefined} carregando={loading} />
+        <Kpi rotulo="Resolvidos" valor={counts.resolvidos} tom={counts.resolvidos ? "pos" : undefined} carregando={loading} />
+      </Kpis>
+
+      {/* Filtros */}
+      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div role="group" aria-label="Status" className="inline-flex items-center bg-rise-bg border border-rise-line rounded-[8px] p-1 max-w-full overflow-x-auto">
+          {["todos", ...Object.keys(STATUS_CONFIG)].map((s) => (
+            <button key={s} type="button" aria-pressed={filtroStatus === s} onClick={() => setFiltroStatus(s)} className={filtroBtn(filtroStatus === s)}>
+              {s === "todos" ? "Todos" : STATUS_CONFIG[s as keyof typeof STATUS_CONFIG]?.label}
+            </button>
           ))}
         </div>
-
-        {/* Filtros */}
-        <div className="bg-rise-surface border border-rise-line rounded-lg px-5 py-3 mb-6 flex items-center gap-4 flex-wrap">
-          <div className="flex items-center gap-2 text-rise-fg-2">
-            <Filter size={15} />
-            <span className="text-[13px]">Filtros:</span>
-          </div>
-          <div className="flex gap-2">
-            {["todos", ...Object.keys(STATUS_CONFIG)].map((s) => (
-              <button key={s} onClick={() => setFiltroStatus(s)}
-                className={`px-3 py-1 rounded-lg text-[12px] font-medium transition-colors ${
-                  filtroStatus === s ? "bg-brand/15 border border-brand/40 text-brand" : "text-rise-fg-3 hover:text-rise-fg-2"
-                }`}>
-                {s === "todos" ? "Todos" : STATUS_CONFIG[s as keyof typeof STATUS_CONFIG]?.label}
-              </button>
-            ))}
-          </div>
-          <div className="w-px h-4 bg-rise-line" />
-          <div className="flex gap-2">
-            {["todos", ...Object.keys(TIPO_CONFIG)].map((t) => (
-              <button key={t} onClick={() => setFiltroTipo(t)}
-                className={`px-3 py-1 rounded-lg text-[12px] font-medium transition-colors ${
-                  filtroTipo === t ? "bg-brand/15 border border-brand/40 text-brand" : "text-rise-fg-3 hover:text-rise-fg-2"
-                }`}>
-                {t === "todos" ? "Todos tipos" : TIPO_CONFIG[t as keyof typeof TIPO_CONFIG]?.label}
-              </button>
-            ))}
-          </div>
-          <span className="ml-auto text-rise-fg-4 text-[12px]">{filtrados.length} ticket{filtrados.length !== 1 ? "s" : ""}</span>
+        <div role="group" aria-label="Tipo" className="inline-flex items-center bg-rise-bg border border-rise-line rounded-[8px] p-1 max-w-full overflow-x-auto">
+          {["todos", ...Object.keys(TIPO_CONFIG)].map((t) => (
+            <button key={t} type="button" aria-pressed={filtroTipo === t} onClick={() => setFiltroTipo(t)} className={filtroBtn(filtroTipo === t)}>
+              {t === "todos" ? "Todos os tipos" : TIPO_CONFIG[t as keyof typeof TIPO_CONFIG]?.label}
+            </button>
+          ))}
         </div>
+        <span className="ml-auto num text-rise-fg-3 text-[12px]">{filtrados.length} ticket{filtrados.length !== 1 ? "s" : ""}</span>
+      </div>
 
         {/* Board por status */}
         {loading ? (
@@ -223,33 +193,31 @@ export default function Tickets() {
         ) : (
           <div className="flex gap-4 overflow-x-auto pb-6">
             {porStatus.map((col) => (
-              <div key={col.status} className="flex-shrink-0" style={{ width: "280px" }}>
-                <div className="rounded-xl p-3 mb-3 border" style={{ borderColor: `${tint(col.color, 0x30)}`, backgroundColor: `${tint(col.color, 0x08)}` }}>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col.color }} />
-                      <span className="font-semibold text-[13px]" style={{ color: col.color }}>{col.label}</span>
-                    </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: `${tint(col.color, 0x20)}`, color: col.color }}>
-                      {col.items.length}
-                    </span>
+              <div key={col.status} className="flex-shrink-0" style={{ width: "min(290px, 82vw)" }}>
+                <div className="flex items-center justify-between px-3 h-10 mb-2 rounded-[10px] border bg-rise-surface border-rise-line-2">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full" style={{ backgroundColor: col.color }} aria-hidden />
+                    <span className="font-semibold text-[13px] text-rise-fg">{col.label}</span>
                   </div>
+                  <span className="num inline-flex items-center h-5 px-1.5 rounded-[5px] border bg-neu-bg border-neu-bd text-neu-tx text-[11px] font-semibold">
+                    {col.items.length}
+                  </span>
                 </div>
 
                 <div className="space-y-2.5">
                   {col.items.length === 0 ? (
-                    <div className="border border-dashed border-rise-line-2 rounded-xl p-6 text-center">
-                      <p className="text-rise-fg-4 text-[12px]">Sem tickets</p>
+                    <div className="border border-dashed border-rise-line-3 rounded-[12px] p-6 text-center">
+                      <p className="text-rise-fg-3 text-[12px]">Sem tickets</p>
                     </div>
                   ) : col.items.map((ticket) => {
                     const TipoIcon = TIPO_CONFIG[ticket.tipo]?.icon ?? AlertTriangle;
-                    const tipoColor = TIPO_CONFIG[ticket.tipo]?.color ?? "#555";
-                    const priorColor = PRIORIDADE_CONFIG[ticket.prioridade]?.color ?? "#555";
+                    const tipoColor = TIPO_CONFIG[ticket.tipo]?.color ?? "var(--rise-fg-3)";
+                    const priorColor = PRIORIDADE_CONFIG[ticket.prioridade]?.color ?? "var(--rise-fg-3)";
                     return (
                       <div
                         key={ticket.id}
                         onClick={() => setDetalhe(ticket)}
-                        className="bg-rise-surface border border-rise-line-2 rounded-xl p-4 hover:border-rise-line-3 transition-all cursor-pointer"
+                        className="bg-rise-surface border border-rise-line-2 rounded-[12px] p-4 hover:border-rise-line-3 hover:bg-rise-hover transition-colors cursor-pointer"
                       >
                         <div className="flex items-start justify-between mb-2">
                           <div className="flex items-center gap-1.5">
@@ -287,12 +255,11 @@ export default function Tickets() {
             ))}
           </div>
         )}
-      </div>
 
       {/* Modal: Novo Ticket */}
       {modalAberto && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 w-full max-w-[520px]">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 p-6 max-w-[520px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-rise-fg text-[18px] font-semibold">Novo Ticket</h2>
               <button onClick={() => setModalAberto(false)} className="text-rise-fg-4 hover:text-rise-fg transition-colors">
@@ -307,7 +274,7 @@ export default function Tickets() {
                   value={form.titulo}
                   onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
                   placeholder="Descreva o problema ou solicitação"
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
               </div>
 
@@ -315,14 +282,14 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Tipo</label>
                   <select value={form.tipo} onChange={(e) => setForm((f) => ({ ...f, tipo: e.target.value as TicketDB["tipo"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     {Object.entries(TIPO_CONFIG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
                   </select>
                 </div>
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prioridade</label>
                   <select value={form.prioridade} onChange={(e) => setForm((f) => ({ ...f, prioridade: e.target.value as TicketDB["prioridade"] }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     {Object.entries(PRIORIDADE_CONFIG).map(([v, c]) => <option key={v} value={v}>{c.label}</option>)}
                   </select>
                 </div>
@@ -332,7 +299,7 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Departamento</label>
                   <select value={form.departamento_id} onChange={(e) => setForm((f) => ({ ...f, departamento_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome}</option>)}
                   </select>
@@ -340,7 +307,7 @@ export default function Tickets() {
                 <div>
                   <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Responsável</label>
                   <select value={form.responsavel_id} onChange={(e) => setForm((f) => ({ ...f, responsavel_id: e.target.value }))}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none">
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-3 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25">
                     <option value="">Nenhum</option>
                     {usuarios.map((u) => <option key={u.id} value={u.id}>{u.nome}</option>)}
                   </select>
@@ -350,7 +317,7 @@ export default function Tickets() {
               <div>
                 <label className="text-rise-fg-2 text-[12px] mb-1.5 block">Prazo</label>
                 <input type="date" value={form.prazo} onChange={(e) => setForm((f) => ({ ...f, prazo: e.target.value }))}
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none" />
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25" />
               </div>
 
               <div>
@@ -360,7 +327,7 @@ export default function Tickets() {
                   onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
                   rows={3}
                   placeholder="Contexto adicional..."
-                  className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none"
+                  className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-2.5 text-rise-fg text-[13px] resize-none focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                 />
               </div>
             </div>
@@ -386,8 +353,8 @@ export default function Tickets() {
 
       {/* Modal: Detalhe do Ticket */}
       {detalhe && (
-        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 w-full max-w-[560px] max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 p-6 max-w-[560px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-start justify-between mb-5">
               <div className="flex items-center gap-2">
                 {(() => { const TipoIcon = TIPO_CONFIG[detalhe.tipo]?.icon ?? AlertTriangle; return <TipoIcon size={16} style={{ color: TIPO_CONFIG[detalhe.tipo]?.color }} />; })()}
@@ -429,7 +396,7 @@ export default function Tickets() {
               {[
                 { label: "Status",      value: STATUS_CONFIG[detalhe.status]?.label,          color: STATUS_CONFIG[detalhe.status]?.color },
                 { label: "Prioridade",  value: PRIORIDADE_CONFIG[detalhe.prioridade]?.label,  color: PRIORIDADE_CONFIG[detalhe.prioridade]?.color },
-                { label: "Responsável", value: detalhe.responsavel?.nome ?? "—",              color: "#eee" },
+                { label: "Responsável", value: detalhe.responsavel?.nome ?? "—",              color: "var(--rise-fg)" },
                 { label: "Aberto em",   value: fmtData(detalhe.criado_em),                   color: "var(--rise-fg-3)" },
               ].map((row) => (
                 <div key={row.label} className="bg-rise-surface rounded-xl p-3">
@@ -476,6 +443,6 @@ export default function Tickets() {
           </div>
         </div>
       )}
-    </div>
+    </Pagina>
   );
 }

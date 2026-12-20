@@ -215,7 +215,7 @@ export default function RelatorioDepartamento() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
           {/* OKR Principal */}
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
+            <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 flex items-center gap-2">
               <Target size={20} style={{ color: dept.cor }} />
               OKR Principal
             </h2>
@@ -284,7 +284,7 @@ export default function RelatorioDepartamento() {
 
           {/* Distribuição de Status */}
           <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-            <h2 className="font-semibold text-rise-fg text-[18px] mb-6">
+            <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
               Status das Tarefas
             </h2>
             <div className="space-y-6">
@@ -353,7 +353,7 @@ export default function RelatorioDepartamento() {
 
         {/* Tendência Mensal */}
         <div className="bg-rise-surface border border-rise-line rounded-lg p-6 mb-8">
-          <h2 className="font-semibold text-rise-fg text-[18px] mb-6">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Tarefas concluídas por mês (6 meses)
           </h2>
           <div className="flex items-end gap-4 h-[200px]">
@@ -382,7 +382,7 @@ export default function RelatorioDepartamento() {
 
         {/* Tarefas Recentes */}
         <div className="bg-rise-surface border border-rise-line rounded-lg p-6">
-          <h2 className="font-semibold text-rise-fg text-[18px] mb-6">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Tarefas Recentes
           </h2>
           {tarefas.length > 0 ? (

@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router";
 import { Loader2, Mail, Pencil, Search, ShieldCheck, UserPlus, UserX, UserCheck, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { Pagina, CabecalhoPagina, Kpis, Kpi, Painel } from "../components/common/Pagina";
+import { botaoPrimarioCls } from "../components/common/estilos";
 import { useToast } from "../context/ToastContext";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import {
@@ -52,8 +54,8 @@ function ultimoAcesso(iso: string | null): string {
 function Selo({ label, color }: { label: string; color: string }) {
   return (
     <span
-      className="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap"
-      style={{ background: `${tint(color, 0x1f)}`, color }}
+      className="inline-flex items-center h-[22px] px-2 rounded-[6px] border text-[11px] font-semibold whitespace-nowrap font-sans"
+      style={{ background: tint(color, 0.12), borderColor: tint(color, 0.3), color }}
     >
       {label}
     </span>
@@ -182,35 +184,41 @@ export default function Usuarios() {
     }
   }
 
-  const campo = "w-full bg-rise-raised border rounded-lg px-3 py-2.5 text-rise-fg text-[14px] focus:border-brand focus:outline-none";
-  const erroCls = (k: string) => (erros[k] ? "border-neg" : "border-rise-line");
+  const campo = "w-full h-10 bg-rise-bg border rounded-[10px] px-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
+  const erroCls = (k: string) => (erros[k] ? "border-neg" : "border-rise-line-3");
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg p-4 md:p-8">
-      <div className="max-w-[1200px] mx-auto">
-        <div className="flex items-start justify-between gap-4 mb-6 flex-wrap">
-          <div>
-            <h1 className="text-rise-fg text-[28px] font-bold">Usuários</h1>
-            <p className="text-rise-fg-2 text-[14px] mt-1">
-              {contagem.ativos} ativos · {contagem.pendentes} convites pendentes · {contagem.admins} administradores
-            </p>
-          </div>
-          <button
-            onClick={abrirConvite}
-            className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors"
-          >
-            <UserPlus size={18} /> Convidar pessoa
+    <Pagina>
+      <CabecalhoPagina
+        titulo="Usuários"
+        descricao="Convide pessoas e defina o acesso de cada uma"
+        acoes={
+          <button type="button" onClick={abrirConvite} className={botaoPrimarioCls}>
+            <UserPlus size={16} /> Convidar pessoa
           </button>
-        </div>
+        }
+      />
 
-        <div className="relative mb-4">
-          <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-rise-fg-3" />
-          <input
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por nome, e-mail ou cargo"
-            className="w-full bg-rise-surface border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none"
-          />
+      <Kpis colunas={3}>
+        <Kpi rotulo="Ativos" valor={contagem.ativos} carregando={loading} />
+        <Kpi rotulo="Convites pendentes" valor={contagem.pendentes} tom={contagem.pendentes ? "warn" : undefined} carregando={loading} />
+        <Kpi rotulo="Administradores" valor={contagem.admins} carregando={loading} />
+      </Kpis>
+
+      <Painel flush>
+        <div className="flex items-center gap-3 p-4 flex-wrap">
+          <label className="flex items-center gap-2 h-9 px-3 rounded-[8px] bg-rise-bg border border-rise-line-3 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/25 w-full sm:w-80 transition-colors">
+            <Search size={15} className="text-rise-fg-3 flex-shrink-0" aria-hidden />
+            <span className="sr-only">Buscar pessoas</span>
+            <input
+              type="search"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar por nome, e-mail ou cargo"
+              className="flex-1 min-w-0 bg-transparent border-0 outline-none text-rise-fg text-[13px]"
+            />
+          </label>
+          <span className="ml-auto num text-rise-fg-3 text-[12px]">{filtrados.length} {filtrados.length === 1 ? "pessoa" : "pessoas"}</span>
         </div>
 
         {loading ? (
@@ -218,16 +226,16 @@ export default function Usuarios() {
             <Loader2 size={24} className="text-brand animate-spin" />
           </div>
         ) : (
-          <div className="bg-rise-surface border border-rise-line rounded-lg overflow-x-auto">
-            <table className="w-full text-left min-w-[860px]">
+          <div className="overflow-x-auto">
+            <table className="tabela min-w-[860px]">
               <thead>
-                <tr className="border-b border-rise-line text-rise-fg-3 text-[12px] uppercase tracking-wide">
-                  <th className="px-4 py-3 font-semibold">Pessoa</th>
-                  <th className="px-4 py-3 font-semibold">Cargo · Departamento</th>
-                  <th className="px-4 py-3 font-semibold">Acesso</th>
-                  <th className="px-4 py-3 font-semibold">Situação</th>
-                  <th className="px-4 py-3 font-semibold">Último acesso</th>
-                  <th className="px-4 py-3" />
+                <tr>
+                  <th>Pessoa</th>
+                  <th>Cargo · Departamento</th>
+                  <th>Acesso</th>
+                  <th>Situação</th>
+                  <th>Último acesso</th>
+                  <th><span className="sr-only">Ações</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -237,18 +245,18 @@ export default function Usuarios() {
                   const ocupado = acaoEmAndamento === u.id;
                   const souEu = u.id === usuario.id;
                   return (
-                    <tr key={u.id} className={`border-b border-rise-line last:border-0 ${u.status === "desativado" ? "opacity-60" : ""}`}>
-                      <td className="px-4 py-3">
-                        <p className="text-rise-fg text-[14px] font-semibold">
+                    <tr key={u.id} className={u.status === "desativado" ? "opacity-60" : ""}>
+                      <td>
+                        <p className="text-rise-fg font-medium font-sans">
                           {u.nome} {souEu && <span className="text-rise-fg-4 font-normal">(você)</span>}
                         </p>
-                        <p className="text-rise-fg-3 text-[12px]">{u.email}</p>
+                        <p className="text-rise-fg-3 text-[12px] mt-0.5">{u.email}</p>
                       </td>
-                      <td className="px-4 py-3 text-rise-fg-2 text-[13px]">
+                      <td className="text-rise-fg-2">
                         {u.cargo ?? <span className="text-rise-fg-4">Sem cargo</span>}
                         <span className="text-rise-fg-4"> · {nomeDept(u.departamento_id)}</span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td>
                         <div className="flex flex-col gap-1 items-start">
                           <Selo label={acesso.label} color={acesso.color} />
                           {u.acesso !== "admin" && u.departamento_acesso && (
@@ -256,32 +264,32 @@ export default function Usuarios() {
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3"><Selo label={status.label} color={status.color} /></td>
-                      <td className="px-4 py-3 text-rise-fg-2 text-[13px]">{ultimoAcesso(u.ultimo_acesso)}</td>
-                      <td className="px-4 py-3">
+                      <td><Selo label={status.label} color={status.color} /></td>
+                      <td className="text-rise-fg-2">{ultimoAcesso(u.ultimo_acesso)}</td>
+                      <td>
                         <div className="flex items-center justify-end gap-1">
                           {ocupado ? (
                             <Loader2 size={16} className="text-brand animate-spin m-2" />
                           ) : (
                             <>
-                              <button onClick={() => abrirEdicao(u)} title="Editar acesso"
-                                className="p-2 rounded-lg text-rise-fg-3 hover:text-brand hover:bg-rise-raised transition-colors">
+                              <button onClick={() => abrirEdicao(u)} title="Editar acesso" aria-label={`Editar acesso: ${u.nome}`}
+                                className="size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:text-brand hover:bg-rise-hover transition-colors">
                                 <Pencil size={16} />
                               </button>
                               {u.status === "convite_pendente" && (
-                                <button onClick={() => executar(u, "reenviar")} title="Reenviar convite"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-brand hover:bg-rise-raised transition-colors">
+                                <button onClick={() => executar(u, "reenviar")} title="Reenviar convite" aria-label={`Reenviar convite: ${u.nome}`}
+                                  className="size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:text-brand hover:bg-rise-hover transition-colors">
                                   <Mail size={16} />
                                 </button>
                               )}
                               {!souEu && (u.status === "desativado" ? (
-                                <button onClick={() => executar(u, "reativar")} title="Reativar"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-pos hover:bg-rise-raised transition-colors">
+                                <button onClick={() => executar(u, "reativar")} title="Reativar" aria-label={`Reativar: ${u.nome}`}
+                                  className="size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:text-pos hover:bg-rise-hover transition-colors">
                                   <UserCheck size={16} />
                                 </button>
                               ) : (
-                                <button onClick={() => executar(u, "desativar")} title="Desativar"
-                                  className="p-2 rounded-lg text-rise-fg-3 hover:text-neg hover:bg-rise-raised transition-colors">
+                                <button onClick={() => executar(u, "desativar")} title="Desativar" aria-label={`Desativar: ${u.nome}`}
+                                  className="size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:text-neg hover:bg-rise-hover transition-colors">
                                   <UserX size={16} />
                                 </button>
                               ))}
@@ -294,18 +302,18 @@ export default function Usuarios() {
                 })}
                 {filtrados.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-10 text-center text-rise-fg-3 text-[14px]">Nenhuma pessoa encontrada</td>
+                    <td colSpan={6} className="!py-10 text-center !text-rise-fg-3">Nenhuma pessoa encontrada</td>
                   </tr>
                 )}
               </tbody>
             </table>
           </div>
         )}
-      </div>
+      </Painel>
 
       {modal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50" onClick={() => !salvando && setModal(null)}>
-          <div className="bg-rise-surface border border-rise-line rounded-xl w-full max-w-[520px] max-h-[90vh] overflow-y-auto p-6"
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4" onClick={() => !salvando && setModal(null)}>
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[520px] overflow-y-auto p-6 w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-rise-fg text-[20px] font-bold">
@@ -339,7 +347,7 @@ export default function Usuarios() {
                 <div>
                   <label className="block text-rise-fg text-[13px] font-semibold mb-1.5">Cargo</label>
                   <input value={form.cargo} onChange={(e) => setForm({ ...form, cargo: e.target.value })}
-                    placeholder="Ex.: CFO" className={`${campo} border-rise-line`} />
+                    placeholder="Ex.: CFO" className={`${campo} border-rise-line-3`} />
                 </div>
                 <div>
                   <label className="block text-rise-fg text-[13px] font-semibold mb-1.5">Departamento</label>
@@ -349,7 +357,7 @@ export default function Usuarios() {
                       departamento_id: e.target.value,
                       departamento_acesso: form.departamento_acesso || e.target.value,
                     })}
-                    className={`${campo} border-rise-line`}>
+                    className={`${campo} border-rise-line-3`}>
                     <option value="">Nenhum</option>
                     {departamentos.map((d) => <option key={d.id} value={d.id}>{d.nome.trim()}</option>)}
                   </select>
@@ -362,7 +370,7 @@ export default function Usuarios() {
                   {ACESSOS.map((a) => (
                     <label key={a}
                       className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
-                        form.acesso === a ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-fg-4"
+                        form.acesso === a ? "border-brand bg-brand/5" : "border-rise-line hover:border-rise-line-3"
                       }`}>
                       <input type="radio" name="acesso" checked={form.acesso === a}
                         onChange={() => setForm({ ...form, acesso: a })} className="mt-1 accent-brand" />
@@ -411,6 +419,6 @@ export default function Usuarios() {
           </div>
         </div>
       )}
-    </div>
+    </Pagina>
   );
 }

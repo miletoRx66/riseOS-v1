@@ -481,7 +481,7 @@ export default function TarefaDetail() {
           <div className="lg:col-span-2 space-y-6">
             {/* Descrição */}
             <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
                 Descrição
               </h2>
               {tarefa.descricao ? (
@@ -515,7 +515,7 @@ export default function TarefaDetail() {
             {/* Links Externos */}
             {tarefaExt.tarefa_links && tarefaExt.tarefa_links.length > 0 && (
               <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-                <h2 className="font-semibold text-rise-fg text-[18px] mb-4 flex items-center gap-2">
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4 flex items-center gap-2">
                   <ExternalLink size={20} />
                   Links ({tarefaExt.tarefa_links.length})
                 </h2>
@@ -551,7 +551,7 @@ export default function TarefaDetail() {
             {/* Subtarefas */}
             <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-semibold text-rise-fg text-[18px]">
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">
                   Subtarefas
                 </h2>
                 {subtarefas.length > 0 && (
@@ -666,7 +666,7 @@ export default function TarefaDetail() {
 
             {/* Comentários */}
             <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 flex items-center gap-2">
                 <MessageSquare size={20} />
                 Comentários ({comentariosRaiz.length})
               </h2>
@@ -832,7 +832,7 @@ export default function TarefaDetail() {
           <div className="space-y-6">
             {/* Detalhes */}
             <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
                 Detalhes
               </h2>
               <div className="space-y-4">
@@ -893,7 +893,7 @@ export default function TarefaDetail() {
             {/* Progresso */}
             {tarefa.progresso !== undefined && (
               <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-                <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
                   Progresso
                 </h2>
                 <div className="mb-2">
@@ -922,7 +922,7 @@ export default function TarefaDetail() {
 
             {/* Ações Rápidas */}
             <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] mb-4">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
                 Ações
               </h2>
               <div className="space-y-2">

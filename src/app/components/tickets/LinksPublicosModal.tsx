@@ -82,8 +82,8 @@ export function LinksPublicosModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4" onClick={onFechar}>
-      <div className="bg-rise-surface border border-rise-line rounded-2xl p-6 w-full max-w-[640px] max-h-[90vh] overflow-y-auto"
+    <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4" onClick={onFechar}>
+      <div className="bg-rise-surface border border-rise-line-3 p-6 max-w-[640px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]"
         onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between mb-1">
           <h2 className="text-rise-fg text-[18px] font-semibold flex items-center gap-2">

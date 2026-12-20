@@ -573,15 +573,15 @@ export default function OKRs() {
 
       {/* Modal - Novo OKR */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-rise-bg/80 flex items-center justify-center z-50 p-4 overflow-y-auto">
-          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] max-w-[900px] w-full my-8">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[900px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg bg-brand/20 flex items-center justify-center">
                   <Target size={20} className="text-brand" />
                 </div>
-                <h2 className="font-semibold text-rise-fg text-[24px]">
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">
                   Novo OKR
                 </h2>
               </div>

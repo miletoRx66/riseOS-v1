@@ -97,8 +97,8 @@ function ModalAUM({ produtos, competencia, userId, onSalvo, onFechar }: ModalAUM
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-rise-surface border border-rise-line rounded-xl w-full max-w-[560px]">
+    <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+      <div className="bg-rise-surface border border-rise-line-3 max-w-[560px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-between p-6 border-b border-rise-line">
           <div className="flex items-center gap-3">
             <h2 className="text-rise-fg text-[20px] font-bold">Lançar AUM</h2>
@@ -246,8 +246,8 @@ function ModalTransacao({ userId, onSalvo, onFechar }: ModalTransacaoProps) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-rise-surface border border-rise-line rounded-xl w-full max-w-[480px]">
+    <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+      <div className="bg-rise-surface border border-rise-line-3 max-w-[480px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-between p-6 border-b border-rise-line">
           <h2 className="text-rise-fg text-[20px] font-bold">Nova Transação</h2>
           <button onClick={onFechar} className="text-rise-fg-4 hover:text-rise-fg"><X size={20} /></button>
@@ -1079,8 +1079,8 @@ export default function DepartamentoFinanceiro() {
 
       {/* Modal CSV */}
       {isImportModalOpen && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-xl max-w-[800px] w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[800px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <h2 className="text-rise-fg text-[22px] font-bold">Importar Transações CSV</h2>
               <button onClick={() => { setIsImportModalOpen(false); setImportStep("upload"); setCsvFile(null); setParsedData([]); setImportErrors([]); }}

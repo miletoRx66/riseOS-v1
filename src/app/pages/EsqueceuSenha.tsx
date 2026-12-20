@@ -66,7 +66,7 @@ export default function EsqueceuSenha() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="seu@risefinance.com.br"
                       required
-                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
+                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 transition-colors"
                     />
                   </div>
                 </div>

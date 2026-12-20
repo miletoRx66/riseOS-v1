@@ -168,7 +168,7 @@ export default function RedefinirSenha() {
                       onChange={(e) => setNovaSenha(e.target.value)}
                       placeholder="Mínimo 8 caracteres"
                       required
-                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-12 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
+                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-12 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 transition-colors"
                     />
                     <button
                       type="button"
@@ -192,7 +192,7 @@ export default function RedefinirSenha() {
                       onChange={(e) => setConfirmarSenha(e.target.value)}
                       placeholder="Repita a nova senha"
                       required
-                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
+                      className="w-full bg-rise-bg border border-rise-line rounded-lg pl-10 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 transition-colors"
                     />
                   </div>
                 </div>

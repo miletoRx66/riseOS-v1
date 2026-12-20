@@ -271,7 +271,7 @@ export default function OKRDetail() {
 
         {/* Key Results */}
         <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] p-6">
-          <h2 className="font-semibold text-rise-fg text-[18px] mb-6 uppercase tracking-wider text-[14px]">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 uppercase tracking-wider text-[14px]">
             Key Results
           </h2>
           <div className="space-y-6">

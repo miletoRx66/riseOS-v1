@@ -609,12 +609,12 @@ Configurar novo servidor,ops,em-andamento,alta,Carlos Lima,2026-02-20,Setup do s
 
       {/* Modal de Importação */}
       {isImportModalOpen && (
-        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line-2 rounded-[14px] max-w-[900px] w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[900px] w-full max-h-[92vh] sm:max-h-[88vh] overflow-y-auto rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
               <div>
-                <h2 className="font-bold text-rise-fg text-[24px]">
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">
                   Importar Tarefas via CSV
                 </h2>
                 <p className="font-normal text-rise-fg-2 text-[14px] mt-1">

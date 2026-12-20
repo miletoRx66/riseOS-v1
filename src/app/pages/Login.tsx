@@ -45,122 +45,103 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-rise-bg flex items-center justify-center p-4">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 overflow-hidden opacity-5">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pos rounded-full blur-3xl" />
+    <div className="min-h-screen bg-rise-bg grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-0 p-4 lg:p-6">
+      {/* Painel da marca */}
+      <div
+        className="relative overflow-hidden rounded-[16px] lg:rounded-[24px] flex flex-col justify-end p-6 h-[180px] lg:h-auto lg:min-h-[calc(100vh-48px)] bg-[#050505]"
+        style={{ backgroundImage: "radial-gradient(120% 80% at 20% 0%, rgba(74,206,173,0.28) 0%, rgba(5,5,5,0) 60%), radial-gradient(90% 70% at 100% 100%, rgba(124,156,255,0.16) 0%, rgba(5,5,5,0) 60%)" }}
+        aria-hidden
+      >
+        <div className="flex items-center gap-3">
+          <span className="size-9 rounded-[9px] bg-[#f1f7f7] text-[#0f0f0f] grid place-items-center font-bold text-[18px]">R</span>
+          <span className="text-[#ededed] font-semibold text-[22px] tracking-[-0.01em]">Rise OS</span>
+        </div>
+        <p className="hidden lg:block text-[#8a8a8a] text-[12px] mt-6">Rise Finance · Sistema operacional interno</p>
       </div>
 
-      <div className="w-full max-w-md relative z-10">
-        <div className="bg-rise-surface border border-rise-line rounded-2xl p-8 lg:p-12">
-          {/* Logo */}
-          <div className="mb-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-brand to-pos rounded-xl flex items-center justify-center">
-                <span className="font-bold text-on-inverse text-[24px]">R</span>
-              </div>
-              <span className="font-bold text-rise-fg text-[28px]">Rise Admin</span>
-            </div>
-            <h1 className="font-bold text-rise-fg text-[28px] mb-2">
-              Bem-vindo de volta
-            </h1>
-            <p className="text-rise-fg-2 text-[15px]">
-              Acesse sua conta para continuar
-            </p>
-          </div>
+      {/* Formulário */}
+      <div className="flex items-start lg:items-center justify-center px-2 py-6 lg:p-6">
+        <div className="w-full max-w-[400px]">
+          <h1 className="m-0 text-rise-fg font-medium text-[22px] leading-7">Entrar</h1>
+          <p className="text-rise-fg-2 text-[14px] mt-1 mb-8">Acesse sua conta para continuar</p>
 
-          {/* Formulário */}
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email */}
-            <div>
-              <label className="block font-semibold text-rise-fg text-[13px] mb-2">
-                Email
-              </label>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="login-email" className="font-medium text-rise-fg-2 text-[13px]">E-mail</label>
               <div className="relative">
-                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-rise-fg-3" />
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-rise-fg-3" aria-hidden />
                 <input
+                  id="login-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seu@risefinance.com.br"
                   required
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-4 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
+                  className="w-full h-11 bg-rise-surface border border-rise-line-3 rounded-[10px] text-rise-fg text-[14px] placeholder:text-rise-fg-4 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 transition-colors disabled:opacity-60 pl-10 pr-4"
                   disabled={carregando}
                 />
               </div>
             </div>
 
-            {/* Senha */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="font-semibold text-rise-fg text-[13px]">
-                  Senha
-                </label>
-                <Link
-                  to="/esqueceu-senha"
-                  className="text-brand text-[12px] hover:opacity-80 transition-opacity"
-                >
-                  Esqueceu sua senha?
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <label htmlFor="login-senha" className="font-medium text-rise-fg-2 text-[13px]">Senha</label>
+                <Link to="/esqueceu-senha" className="text-brand text-[13px] font-semibold hover:underline">
+                  Esqueceu a senha?
                 </Link>
               </div>
               <div className="relative">
-                <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-rise-fg-3" />
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-rise-fg-3" aria-hidden />
                 <input
+                  id="login-senha"
                   type={mostrarSenha ? "text" : "password"}
+                  autoComplete="current-password"
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full bg-rise-bg border border-rise-line rounded-lg pl-11 pr-12 py-3 text-rise-fg text-[14px] focus:border-brand focus:outline-none transition-colors"
+                  className="w-full h-11 bg-rise-surface border border-rise-line-3 rounded-[10px] text-rise-fg text-[14px] placeholder:text-rise-fg-4 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 transition-colors disabled:opacity-60 pl-10 pr-11"
                   disabled={carregando}
                 />
                 <button
                   type="button"
                   onClick={() => setMostrarSenha(!mostrarSenha)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-rise-fg-3 hover:text-rise-fg transition-colors"
+                  aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 size-8 grid place-items-center rounded-[8px] text-rise-fg-3 hover:text-rise-fg hover:bg-rise-hover transition-colors"
                   disabled={carregando}
                 >
-                  {mostrarSenha ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {mostrarSenha ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
-            {/* Erro */}
             {erro && (
-              <div className="bg-neg/10 border border-neg/40 rounded-lg p-3 flex items-center gap-3">
-                <AlertCircle size={18} className="text-neg flex-shrink-0" />
-                <p className="text-neg text-[13px]">{erro}</p>
+              <div role="alert" className="bg-err-bg border border-err-bd rounded-[10px] px-3.5 py-3 flex items-start gap-2.5">
+                <AlertCircle size={16} className="text-err-tx flex-shrink-0 mt-px" />
+                <p className="text-err-tx text-[13px]">{erro}</p>
               </div>
             )}
 
-            {/* Sucesso */}
             {sucesso && (
-              <div className="bg-pos/10 border border-pos/40 rounded-lg p-3 flex items-center gap-3">
-                <CheckCircle size={18} className="text-pos flex-shrink-0" />
-                <p className="text-pos text-[13px]">Login realizado! Redirecionando...</p>
+              <div role="status" className="bg-ok-bg border border-ok-bd rounded-[10px] px-3.5 py-3 flex items-start gap-2.5">
+                <CheckCircle size={16} className="text-ok-tx flex-shrink-0 mt-px" />
+                <p className="text-ok-tx text-[13px]">Login realizado! Redirecionando…</p>
               </div>
             )}
 
-            {/* Botão */}
             <button
               type="submit"
               disabled={carregando || sucesso}
-              className="w-full bg-gradient-to-r from-brand to-pos text-on-inverse py-3 rounded-lg font-semibold text-[15px] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full h-12 bg-inverse text-on-inverse hover:bg-inverse-hover rounded-[10px] font-semibold text-[15px] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-1"
             >
-              {carregando ? "Entrando..." : sucesso ? "Sucesso!" : "Entrar"}
+              {carregando ? "Entrando…" : sucesso ? "Tudo certo!" : "Entrar"}
             </button>
           </form>
 
-          {/* Footer */}
-          <div className="mt-8 pt-6 border-t border-rise-line-2 text-center space-y-3">
-            <p className="text-rise-fg-4 text-[13px]">
-              Não tem acesso? Peça um convite a um administrador.
-            </p>
-            <p className="text-rise-fg-4 text-[12px]">
-              Rise Finance · Sistema Administrativo Operacional
-            </p>
-          </div>
+          <p className="text-rise-fg-3 text-[13px] mt-8 pt-6 border-t border-rise-line">
+            Não tem acesso? Peça um convite a um administrador.
+          </p>
         </div>
       </div>
     </div>

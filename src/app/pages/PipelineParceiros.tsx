@@ -392,15 +392,15 @@ function ModalDetalhe({
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4"
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div className="bg-rise-surface border border-rise-line-2 rounded-2xl w-full max-w-[760px] max-h-[90vh] flex flex-col">
+      <div className="bg-rise-surface border border-rise-line-3 max-w-[760px] flex flex-col overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
         {/* Header */}
         <div className="flex items-start justify-between p-6 border-b border-rise-line-2">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <h2 className="font-bold text-rise-fg text-[22px]">{parceiro.parceiro}</h2>
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">{parceiro.parceiro}</h2>
               <span
                 className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
                 style={{ background: st.bg, color: st.color }}
@@ -1222,12 +1222,12 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
 
       {/* Modal Atualizar Distribuição */}
       {modalDist && (
-        <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4"
           onClick={(e) => { if (e.target === e.currentTarget) setModalDist(false); }}>
-          <div className="bg-rise-surface border border-rise-line-2 rounded-2xl w-full max-w-[480px]">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[480px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between p-6 border-b border-rise-line-2">
               <div>
-                <h2 className="font-bold text-rise-fg text-[18px]">Atualizar Distribuição</h2>
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">Atualizar Distribuição</h2>
                 <p className="text-rise-fg-4 text-[12px] mt-0.5">Registra o novo valor e mantém histórico</p>
               </div>
               <button onClick={() => setModalDist(false)} className="text-rise-fg-4 hover:text-rise-fg"><X size={18} /></button>
@@ -1311,13 +1311,13 @@ export default function PipelineParceiros({ trilha }: { trilha: Trilha }) {
       {/* Modal novo parceiro */}
       {modalNovo && (
         <div
-          className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4"
           onClick={(e) => { if (e.target === e.currentTarget) setModalNovo(false); }}
         >
-          <div className="bg-rise-surface border border-rise-line-2 rounded-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[600px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             <div className="flex items-center justify-between p-6 border-b border-rise-line-2">
               <div>
-                <h2 className="font-bold text-rise-fg text-[18px]">Novo Parceiro</h2>
+                <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">Novo Parceiro</h2>
                 <p className="text-rise-fg-4 text-[12px] mt-0.5">{TRILHA_CONFIG[trilha].label}</p>
               </div>
               <button onClick={() => setModalNovo(false)} className="text-rise-fg-4 hover:text-rise-fg"><X size={18} /></button>

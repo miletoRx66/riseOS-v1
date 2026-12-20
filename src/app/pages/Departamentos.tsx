@@ -3,6 +3,10 @@ import { DepartmentCard } from "../components/common/DepartmentCard";
 import { getDepartamentosComStats, criarDepartamento, atualizarDepartamento, type DepartamentoComStats } from "../../lib/services/departamentos";
 import { Plus, X, Megaphone, Settings, TrendingUp, Package, Users, Briefcase, Lightbulb, HeadphonesIcon, DollarSign, Pencil } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { Pagina, CabecalhoPagina, Kpis, Kpi } from "../components/common/Pagina";
+import { EmptyState } from "../components/common/EmptyState";
+import { Skeleton } from "../components/common/Loading";
+import { botaoPrimarioCls } from "../components/common/estilos";
 
 export default function Departamentos() {
   const { usuario, podeEditar } = useAuth();
@@ -82,38 +86,35 @@ export default function Departamentos() {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 py-6 sm:px-6 sm:py-8 lg:p-8">
-      <div className="max-w-[1400px] mx-auto">
-        {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
-          <div>
-            <h1 className="font-bold text-rise-fg text-[24px] sm:text-[32px] mb-1">
-              Departamentos
-            </h1>
-            <p className="font-normal text-rise-fg-2 text-[14px] sm:text-[16px]">
-              Gerencie os espaços de trabalho de cada departamento
-            </p>
-          </div>
-          {usuario?.isAdmin && (
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="bg-inverse text-on-inverse px-5 py-2.5 rounded-lg font-semibold text-[13px] sm:text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors flex-shrink-0"
-            >
-              <Plus size={18} />
-              Novo Departamento
+    <Pagina>
+      <CabecalhoPagina
+        titulo="Departamentos"
+        descricao="Espaços de trabalho de cada departamento"
+        acoes={
+          usuario?.isAdmin && (
+            <button type="button" onClick={() => setIsModalOpen(true)} className={botaoPrimarioCls}>
+              <Plus size={16} /> Novo departamento
             </button>
-          )}
-        </div>
+          )
+        }
+      />
+
+      <Kpis>
+        <Kpi rotulo="Departamentos" valor={departamentos.length} carregando={carregando} />
+        <Kpi rotulo="Membros" valor={departamentos.reduce((acc, d) => acc + d.membros, 0)} carregando={carregando} />
+        <Kpi rotulo="Tarefas abertas" valor={departamentos.reduce((acc, d) => acc + d.tarefasAbertas, 0)} carregando={carregando} />
+        <Kpi rotulo="Documentos" valor={departamentos.reduce((acc, d) => acc + d.documentos, 0)} carregando={carregando} />
+      </Kpis>
 
         {/* Departments Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
           {carregando ? (
             Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="bg-rise-surface border border-rise-line-2 rounded-lg p-6 animate-pulse h-[148px]" />
+              <Skeleton key={i} className="h-[148px] rounded-[14px]" />
             ))
           ) : departamentos.length === 0 ? (
-            <div className="col-span-4 py-16 text-center text-rise-fg-4 text-[14px]">
-              Nenhum departamento encontrado
+            <div className="col-span-full">
+              <EmptyState icon={<Users size={20} />} title="Nenhum departamento encontrado" />
             </div>
           ) : departamentos.map((dept) => {
             const temAcesso = usuario?.isAdmin || podeEditar(dept.id);
@@ -128,8 +129,9 @@ export default function Departamentos() {
                 {usuario?.isAdmin && (
                   <button
                     onClick={() => handleAbrirEdicao(dept)}
-                    className="absolute top-3 right-3 w-8 h-8 bg-rise-raised border border-rise-line rounded-lg flex items-center justify-center text-rise-fg-2 hover:text-rise-fg hover:border-rise-fg-4 transition-all opacity-0 group-hover/card:opacity-100"
+                    className="absolute top-3 right-3 size-8 bg-rise-raised border border-rise-line-3 rounded-[8px] flex items-center justify-center text-rise-fg-2 hover:text-rise-fg transition-colors opacity-0 group-hover/card:opacity-100 focus-visible:opacity-100 max-md:opacity-100"
                     title="Editar departamento"
+                    aria-label={`Editar ${dept.nome}`}
                   >
                     <Pencil size={14} />
                   </button>
@@ -139,55 +141,14 @@ export default function Departamentos() {
           })}
         </div>
 
-        {/* Overview Stats */}
-        <div className="mt-8 sm:mt-12 bg-rise-surface border border-rise-line rounded-lg p-4 sm:p-6">
-          <h2 className="font-semibold text-rise-fg text-[18px] sm:text-[20px] mb-4 sm:mb-6">
-            Visão Geral
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
-            <div>
-              <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
-                Total de Membros
-              </p>
-              <p className="font-bold text-rise-fg text-[28px]">
-                {departamentos.reduce((acc, dept) => acc + dept.membros, 0)}
-              </p>
-            </div>
-            <div>
-              <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
-                Tarefas Abertas
-              </p>
-              <p className="font-bold text-rise-fg text-[28px]">
-                {departamentos.reduce((acc, dept) => acc + dept.tarefasAbertas, 0)}
-              </p>
-            </div>
-            <div>
-              <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
-                Total de Documentos
-              </p>
-              <p className="font-bold text-rise-fg text-[28px]">
-                {departamentos.reduce((acc, dept) => acc + dept.documentos, 0)}
-              </p>
-            </div>
-            <div>
-              <p className="font-medium text-rise-fg-2 text-[14px] mb-2">
-                Departamentos Ativos
-              </p>
-              <p className="font-bold text-rise-fg text-[28px]">
-                {departamentos.length}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
 
       {/* Modal - Novo Departamento */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-rise-bg/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-rise-surface border border-rise-line rounded-lg max-w-[600px] w-full max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-[var(--rise-scrim)] backdrop-blur-[2px] flex items-end sm:items-center justify-center z-50 sm:p-4">
+          <div className="bg-rise-surface border border-rise-line-3 max-w-[600px] overflow-y-auto w-full max-h-[92vh] sm:max-h-[88vh] rounded-t-[16px] sm:rounded-[14px] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.5)]">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-rise-line">
-              <h2 className="font-semibold text-rise-fg text-[24px]">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug">
                 {editandoId ? "Editar Departamento" : "Novo Departamento"}
               </h2>
               <button
@@ -212,7 +173,7 @@ export default function Departamentos() {
                     value={formData.nome}
                     onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                     placeholder="Ex: Marketing, Vendas, TI..."
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                 </div>
 
@@ -227,7 +188,7 @@ export default function Departamentos() {
                         key={color}
                         type="button"
                         onClick={() => setFormData({ ...formData, cor: color })}
-                        className={`w-10 h-10 rounded-lg transition-all ${
+                        className={`w-10 h-10 rounded-lg transition-colors ${
                           formData.cor === color
                             ? "ring-2 ring-rise-fg ring-offset-2 ring-offset-rise-surface"
                             : "hover:scale-110"
@@ -251,10 +212,10 @@ export default function Departamentos() {
                           key={icon.id}
                           type="button"
                           onClick={() => setFormData({ ...formData, icon: icon.id })}
-                          className={`flex flex-col items-center gap-2 p-3 rounded-lg border transition-all ${
+                          className={`flex flex-col items-center gap-2 p-3 rounded-lg border transition-colors ${
                             formData.icon === icon.id
                               ? "border-brand bg-brand/10"
-                              : "border-rise-line hover:border-rise-fg-4 bg-rise-raised"
+                              : "border-rise-line hover:border-rise-line-3 bg-rise-raised"
                           }`}
                         >
                           <IconComponent
@@ -281,7 +242,7 @@ export default function Departamentos() {
                     value={formData.membros}
                     onChange={(e) => setFormData({ ...formData, membros: parseInt(e.target.value) || 0 })}
                     placeholder="0"
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
                   />
                 </div>
 
@@ -295,7 +256,7 @@ export default function Departamentos() {
                     onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
                     placeholder="Descreva o propósito e responsabilidades deste departamento..."
                     rows={4}
-                    className="w-full bg-rise-raised border border-rise-line rounded-lg px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none resize-none"
+                    className="w-full bg-rise-bg border border-rise-line-3 rounded-[10px] px-4 py-3 text-rise-fg font-normal text-[14px] focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 resize-none"
                   />
                 </div>
 
@@ -346,7 +307,7 @@ export default function Departamentos() {
                   <button
                     type="submit"
                     disabled={salvando}
-                    className="bg-inverse text-on-inverse px-6 py-3 rounded-lg font-semibold text-[14px] hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] justify-center hover:bg-inverse-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {salvando ? (editandoId ? "Salvando..." : "Criando...") : (editandoId ? "Salvar Alterações" : "Criar Departamento")}
                   </button>
@@ -356,6 +317,6 @@ export default function Departamentos() {
           </div>
         </div>
       )}
-    </div>
+    </Pagina>
   );
 }

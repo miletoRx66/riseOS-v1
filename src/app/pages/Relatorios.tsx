@@ -213,7 +213,7 @@ export default function Relatorios() {
           {/* Performance por Departamento */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] flex items-center gap-2">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug flex items-center gap-2">
                 <BarChart3 size={20} className="text-brand" />
                 Performance por Departamento
               </h2>
@@ -271,7 +271,7 @@ export default function Relatorios() {
           {/* Distribuição de Status */}
           <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="font-semibold text-rise-fg text-[18px] flex items-center gap-2">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug flex items-center gap-2">
                 <Target size={20} className="text-brand" />
                 Distribuição de Status
               </h2>
@@ -342,7 +342,7 @@ export default function Relatorios() {
 
         {/* Insights Estratégicos */}
         <div className="bg-rise-surface border border-rise-line rounded-xl p-6 mb-8">
-          <h2 className="font-semibold text-rise-fg text-[18px] mb-6 flex items-center gap-2">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6 flex items-center gap-2">
             <TrendingUp size={20} className="text-brand" />
             Insights Estratégicos
           </h2>
@@ -403,7 +403,7 @@ export default function Relatorios() {
 
         {/* Relatórios por Departamento */}
         <div className="bg-rise-surface border border-rise-line rounded-xl p-6">
-          <h2 className="font-semibold text-rise-fg text-[20px] mb-6">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-6">
             Relatórios Detalhados por Departamento
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

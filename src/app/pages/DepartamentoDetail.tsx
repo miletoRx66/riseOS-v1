@@ -156,7 +156,7 @@ export default function DepartamentoDetail() {
 
         {/* KPIs */}
         <div className="mb-8">
-          <h2 className="font-semibold text-rise-fg text-[20px] mb-4">
+          <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
             KPIs do Departamento
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -177,7 +177,7 @@ export default function DepartamentoDetail() {
         {okrs.length > 0 && (
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-semibold text-rise-fg text-[20px] flex items-center gap-2">
+              <h2 className="font-semibold text-rise-fg text-[17px] leading-snug flex items-center gap-2">
                 <Target size={24} />
                 OKRs do Departamento
               </h2>
@@ -289,7 +289,7 @@ export default function DepartamentoDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Tasks */}
           <div>
-            <h2 className="font-semibold text-rise-fg text-[20px] mb-4">
+            <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
               Tarefas
             </h2>
             {tarefas.length > 0 ? (
@@ -321,7 +321,7 @@ export default function DepartamentoDetail() {
 
           {/* Documents */}
           <div>
-            <h2 className="font-semibold text-rise-fg text-[20px] mb-4">
+            <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
               Documentos
             </h2>
             <DocumentosDepartamento departamentoId={departamento.id} cor={departamento.cor} limite={5} />
