@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import {
   Bell, MessageSquare, MessageCircle, Target,
-  FileText, AlertCircle, CheckCheck, X, AtSign, ListChecks, Ticket, Inbox, ClipboardList, UserPlus, Megaphone } from "lucide-react";
+  FileText, AlertCircle, CheckCheck, X, AtSign, ListChecks, Ticket, Inbox, ClipboardList, UserPlus, Megaphone, CalendarOff } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
 import {
   getNotificacoes,
@@ -28,6 +28,8 @@ const NOTIF_CONFIG: Record<string, { icon: typeof Bell; cor: string }> = {
   formulario_resposta:    { icon: ClipboardList, cor: "var(--rise-brand)" },
   lead_atribuido:         { icon: UserPlus,      cor: "var(--rise-brand)" },
   social_atribuido:       { icon: Megaphone,     cor: "var(--rise-s4)" },
+  ausencia_solicitada:    { icon: CalendarOff,   cor: "var(--rise-warn)" },
+  ausencia_decidida:      { icon: CalendarOff,   cor: "var(--rise-info)" },
 };
 
 function tempoRelativo(iso: string): string {

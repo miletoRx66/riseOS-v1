@@ -33,6 +33,9 @@ export const TABELAS: Record<string, { rotulo: string; rota?: (id: string) => st
   social_conteudos: { rotulo: "Conteúdo (Social)", rota: (id) => `/social?conteudo=${id}` },
   social_opcoes: { rotulo: "Opção do Social", rota: () => "/social" },
   roadmap_itens: { rotulo: "Item do roadmap", rota: () => "/roadmap" },
+  rh_colaboradores: { rotulo: "Ficha de RH", rota: () => "/rh?aba=colaboradores" },
+  rh_ausencias: { rotulo: "Ausência", rota: () => "/rh?aba=ausencias" },
+  rh_registros: { rotulo: "Log de RH", rota: () => "/rh?aba=log" },
 };
 
 const CAMPOS: Record<string, string> = {
@@ -44,7 +47,7 @@ const CAMPOS: Record<string, string> = {
   cor: "Cor", ativo: "Ativa", frequencia: "Frequência", parceiro: "Parceiro", aum: "AUM", tags: "Etiquetas",
   usuario_id: "Pessoa", categoria_id: "Categoria", produto: "Produto", proximos_passos: "Próximos passos",
   inicio: "Início", entrega_prevista: "Entrega prevista", entrega_real: "Entrega real", leitura_aberta: "Aberto para a empresa",
-  versao: "Versão", data: "Data", hora: "Hora", canais: "Canais", formato_id: "Formato", objetivo_id: "Objetivo", copy: "Copy", orientacoes: "Orientações", legenda: "Legenda", link_arte: "Link da arte", link_publicacao: "Link da publicação", rotulo: "Nome", trimestre: "Trimestre", compromisso: "Compromisso", situacao: "Situação", modulo: "Módulo", p0: "P0", okr_id: "OKR", projeto_id: "Projeto",
+  versao: "Versão", data: "Data", hora: "Hora", canais: "Canais", formato_id: "Formato", objetivo_id: "Objetivo", copy: "Copy", orientacoes: "Orientações", legenda: "Legenda", link_arte: "Link da arte", link_publicacao: "Link da publicação", rotulo: "Nome", trimestre: "Trimestre", compromisso: "Compromisso", situacao: "Situação", regime: "Regime", admissao: "Admissão", desligamento: "Desligamento", gestor_id: "Gestor", fim: "Fim", motivo_recusa: "Motivo da recusa", observacao: "Observação", observacoes: "Observações", email: "E-mail", modulo: "Módulo", p0: "P0", okr_id: "OKR", projeto_id: "Projeto",
 };
 
 export const rotuloCampo = (c: string) => CAMPOS[c] ?? c.replace(/_/g, " ");

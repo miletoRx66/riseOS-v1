@@ -17,7 +17,7 @@ import {
   Inbox,
   ClipboardList,
   History,
-  UserPlus, Megaphone, Map as MapIcon,
+  UserPlus, Megaphone, Map as MapIcon, CalendarOff, Contact,
   Trash2,
   UserCog,
   Menu,
@@ -127,6 +127,7 @@ function Shell() {
       itens: [
         { path: "/mensagens",  label: "Mural de comunicação", icon: MessageSquare },
         { path: "/solicitacoes", label: "Solicitações",       icon: Inbox },
+        { path: "/ausencias",  label: "Minhas ausências",     icon: CalendarOff },
         { path: "/formularios", label: "Formulários",         icon: ClipboardList },
         { path: "/tickets",    label: "Tickets",              icon: Ticket },
         { path: "/documentos", label: "Documentos",           icon: FileText },
@@ -143,6 +144,7 @@ function Shell() {
     {
       titulo: "Administração",
       itens: [
+        { path: "/rh",        label: "RH",        icon: Contact, adminOnly: true },
         { path: "/usuarios",  label: "Usuários",  icon: UserCog, adminOnly: true },
         { path: "/auditoria", label: "Auditoria", icon: History, adminOnly: true },
         { path: "/lixeira",   label: "Lixeira",   icon: Trash2 },

@@ -23,6 +23,8 @@ const SECOES: Record<string, string> = {
   leads: "Leads",
   social: "Social",
   roadmap: "Roadmap",
+  rh: "RH",
+  ausencias: "Minhas ausências",
   auditoria: "Auditoria",
   usuarios: "Usuários",
 };
