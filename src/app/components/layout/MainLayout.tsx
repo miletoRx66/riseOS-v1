@@ -17,6 +17,7 @@ import {
   Inbox,
   ClipboardList,
   History,
+  UserPlus,
   Trash2,
   UserCog,
   Menu,
@@ -105,7 +106,9 @@ function Shell() {
   const nome = usuario?.nome || "Usuário";
   const cargo = usuario?.cargo || (isAdmin ? "Administrador" : "");
 
-  type Item = { path: string; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean };
+  type Item = { path: string; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean; soLeads?: boolean };
+  const perms = usuario?.permissoes ?? [];
+  const veLeads = isAdmin || perms.includes("editar-comercial") || perms.includes("editar-mkt");
   const secoes: { titulo: string; itens: Item[] }[] = [
     {
       titulo: "Geral",
@@ -114,6 +117,7 @@ function Shell() {
         { path: "/tarefas",       label: "Tarefas",       icon: CheckSquare },
         { path: "/okrs",          label: "OKRs",          icon: Target },
         { path: "/departamentos", label: "Departamentos", icon: Building2 },
+        { path: "/leads",         label: "Leads",         icon: UserPlus, soLeads: true },
       ],
     },
     {
@@ -143,7 +147,7 @@ function Shell() {
       ],
     },
   ]
-    .map((sec) => ({ ...sec, itens: sec.itens.filter((i) => !i.adminOnly || isAdmin) }))
+    .map((sec) => ({ ...sec, itens: (sec.itens as Item[]).filter((i) => (!i.adminOnly || isAdmin) && (!i.soLeads || veLeads)) }))
     .filter((sec) => sec.itens.length > 0);
 
   const isActive = (path: string) => {

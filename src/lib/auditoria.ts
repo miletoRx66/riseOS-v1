@@ -26,6 +26,8 @@ export const TABELAS: Record<string, { rotulo: string; rota?: (id: string) => st
   status_config: { rotulo: "Etapa" },
   tarefa_recorrencias: { rotulo: "Recorrência", rota: () => "/tarefas/recorrencias" },
   profiles: { rotulo: "Perfil", rota: () => "/usuarios" },
+  leads: { rotulo: "Lead", rota: (id) => `/leads?lead=${id}` },
+  lead_origens: { rotulo: "Origem de leads", rota: () => "/leads" },
 };
 
 const CAMPOS: Record<string, string> = {
