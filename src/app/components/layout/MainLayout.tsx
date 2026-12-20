@@ -17,7 +17,7 @@ import {
   Inbox,
   ClipboardList,
   History,
-  UserPlus, Megaphone, Map as MapIcon,
+  UserPlus, Megaphone, Map as MapIcon, PieChart,
   Trash2,
   UserCog,
   Menu,
@@ -143,6 +143,7 @@ function Shell() {
     {
       titulo: "Administração",
       itens: [
+        { path: "/cap-table", label: "Cap Table", icon: PieChart, adminOnly: true },
         { path: "/usuarios",  label: "Usuários",  icon: UserCog, adminOnly: true },
         { path: "/auditoria", label: "Auditoria", icon: History, adminOnly: true },
         { path: "/lixeira",   label: "Lixeira",   icon: Trash2 },
