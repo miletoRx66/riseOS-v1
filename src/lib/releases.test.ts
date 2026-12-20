@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  diasDaSemana, estaAtrasada, gradeDoMes, indicadoresReleases, inicioDaSemana, porDia, textoDuracao,
+  diasDaSemana, estaAtrasada, gradeDoMes, indicadoresPorProjeto, indicadoresReleases, inicioDaSemana, porDia, rotuloRelease, textoDuracao,
   type ReleaseBase,
 } from "./releases";
 
@@ -56,5 +56,24 @@ describe("indicadores", () => {
   it("texto da duração", () => {
     expect(textoDuracao(14)).toBe("14 dias (2 semanas)");
     expect(textoDuracao(10)).toBe("10 dias (1,4 semanas)");
+  });
+});
+
+describe("por projeto", () => {
+  it("separa os indicadores e esconde projeto sem release", () => {
+    const lista = [
+      { ...r({ inicio: "2026-11-02", entrega_real: "2026-11-16", entrega_prevista: "2026-11-16", status: "entregue" }), projeto_id: "a" },
+      { ...r({ entrega_prevista: "2027-01-04" }), projeto_id: "a" },
+      { ...r({ inicio: "2026-11-01", entrega_real: "2026-11-29", entrega_prevista: "2026-11-20", status: "entregue" }), projeto_id: "b" },
+    ];
+    const k = indicadoresPorProjeto(lista, [{ id: "a" }, { id: "b" }, { id: "c" }], "2026-12-20");
+    expect(k.map((x) => x.projeto.id)).toEqual(["a", "b"]);
+    expect(k[0].velocidadeMediaDias).toBe(14);
+    expect(k[0].proxima?.entrega_prevista).toBe("2027-01-04");
+    expect(k[1].pontualidade).toBe(0);
+  });
+  it("rótulo projeto + versão", () => {
+    expect(rotuloRelease("Apex", "1.5")).toBe("Apex 1.5");
+    expect(rotuloRelease("Apex", null)).toBe("Apex");
   });
 });

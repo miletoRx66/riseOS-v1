@@ -97,3 +97,18 @@ export function textoDuracao(dias: number): string {
   const s = Number.isInteger(semanas) ? String(semanas) : semanas.toLocaleString("pt-BR");
   return `${dias} dia${dias === 1 ? "" : "s"} (${s} semana${semanas === 1 ? "" : "s"})`;
 }
+
+/** "Apex 1.5" — projeto + versão (ou só o projeto). */
+export const rotuloRelease = (projeto: string | null | undefined, versao: string | null | undefined) =>
+  [projeto, versao].filter(Boolean).join(" ");
+
+/** Indicadores de cada projeto, na ordem dada; projetos sem release ficam de fora. */
+export function indicadoresPorProjeto<P extends { id: string }>(
+  releases: (ReleaseBase & { projeto_id: string })[],
+  projetos: P[],
+  hoje: string,
+) {
+  return projetos
+    .map((p) => ({ projeto: p, ...indicadoresReleases(releases.filter((r) => r.projeto_id === p.id), hoje) }))
+    .filter((x) => x.total > 0);
+}
