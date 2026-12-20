@@ -87,6 +87,8 @@ export default function DepartamentoDetail() {
     );
   }
 
+  const semListaTarefas = departamento.id === "produto";
+
   // KPIs calculados a partir de dados reais
   const total = tarefas.length;
   const concluidas = tarefas.filter((t) => t.status === "concluido").length;
@@ -300,9 +302,10 @@ export default function DepartamentoDetail() {
         {/* Parceiros B2B - Exclusivo para Comercial */}
         {departamento.nome.toLowerCase() === "comercial" && <ParceirosB2B />}
 
-        {/* Tasks and Documents */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Tasks and Documents — no Produto só documentos (tarefas pesavam a página) */}
+        <div className={`grid grid-cols-1 gap-8 ${semListaTarefas ? "" : "lg:grid-cols-2"}`}>
           {/* Tasks */}
+          {!semListaTarefas && (
           <div>
             <h2 className="font-semibold text-rise-fg text-[17px] leading-snug mb-4">
               Tarefas
@@ -333,6 +336,8 @@ export default function DepartamentoDetail() {
               </div>
             )}
           </div>
+
+          )}
 
           {/* Documents */}
           <div>
