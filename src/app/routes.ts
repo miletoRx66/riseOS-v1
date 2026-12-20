@@ -103,6 +103,7 @@ export const router = createBrowserRouter([
       { path: "formularios/:id/editar", lazy: pagina(() => import("./pages/FormularioEditor")) },
       { path: "lixeira", lazy: pagina(() => import("./pages/Lixeira")) },
       { path: "leads", lazy: pagina(() => import("./pages/Leads")) },
+      { path: "social", lazy: pagina(() => import("./pages/Social")) },
       { path: "auditoria", lazy: pagina(() => import("./pages/Auditoria")) },
       { path: "usuarios", lazy: pagina(() => import("./pages/Usuarios")) },
       { path: "*", lazy: pagina(() => import("./pages/NotFound")) },

@@ -17,7 +17,7 @@ import {
   Inbox,
   ClipboardList,
   History,
-  UserPlus,
+  UserPlus, Megaphone,
   Trash2,
   UserCog,
   Menu,
@@ -118,6 +118,7 @@ function Shell() {
         { path: "/okrs",          label: "OKRs",          icon: Target },
         { path: "/departamentos", label: "Departamentos", icon: Building2 },
         { path: "/leads",         label: "Leads",         icon: UserPlus, soLeads: true },
+        { path: "/social",        label: "Social",        icon: Megaphone },
       ],
     },
     {
