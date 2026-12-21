@@ -5,7 +5,7 @@ import { useAuth } from "../context/AuthContext";
 import {
   DollarSign, TrendingUp, TrendingDown, Upload, Download, X,
   CheckCircle, AlertCircle, FileSpreadsheet, ArrowUpRight, ArrowDownRight,
-  Package, Plus, LayoutGrid, Layers, ChevronDown,
+  Package, Plus, LayoutGrid, Layers, ChevronDown, Eye,
 } from "lucide-react";
 import {
   LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -672,6 +672,13 @@ export default function DepartamentoFinanceiro() {
             )}
           </div>
         </div>
+
+        {!podeEditar && (
+          <div className="mb-6 flex items-center gap-2 rounded-[10px] border border-rise-line-2 bg-rise-surface px-4 py-3 text-rise-fg-2 text-[13px]">
+            <Eye size={15} className="flex-shrink-0" />
+            Você está vendo o Financeiro em modo leitura. Só a equipe do Financeiro faz alterações.
+          </div>
+        )}
 
         <SolicitacoesDepartamento departamentoId="financeiro" nome="Financeiro" />
 

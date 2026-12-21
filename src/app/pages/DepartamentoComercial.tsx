@@ -21,7 +21,7 @@ import {
   Users, TrendingUp, Plus, X,
   Loader2, Phone, Mail, Landmark, Coins, Network,
   ChevronRight, Calendar, Tag, MessageCircle, Send,
-  PauseCircle, XCircle, PlayCircle, AlertTriangle,
+  PauseCircle, XCircle, PlayCircle, AlertTriangle, Eye,
 } from "lucide-react";
 import PipelineParceiros from "./PipelineParceiros";
 
@@ -100,7 +100,8 @@ function DistributionProgress({
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function DepartamentoComercial() {
-  const { usuario } = useAuth();
+  const { usuario, podeEditar } = useAuth();
+  const podeEditarComercial = !!usuario?.isAdmin || podeEditar("comercial");
   // ?trilha=fidc_like&visao=distribuicao (links vindos da conversão de leads)
   const [params] = useSearchParams();
   const [tab, setTab] = useState<Trilha>(() => {
@@ -386,7 +387,7 @@ export default function DepartamentoComercial() {
               </div>
             </div>
           </div>
-          {tab === "assessores" && visaoAssessores === "carteira" && (
+          {podeEditarComercial && tab === "assessores" && visaoAssessores === "carteira" && (
             <button
               onClick={() => setModalCliente(true)}
               className="bg-inverse text-on-inverse h-10 px-4 rounded-[10px] font-semibold text-[14px] flex items-center gap-2 hover:bg-inverse-hover transition-colors mt-1"
@@ -396,6 +397,13 @@ export default function DepartamentoComercial() {
             </button>
           )}
         </div>
+
+        {!podeEditarComercial && (
+          <div className="mb-6 flex items-center gap-2 rounded-[10px] border border-rise-line-2 bg-rise-surface px-4 py-3 text-rise-fg-2 text-[13px]">
+            <Eye size={15} className="flex-shrink-0" />
+            Você está vendo o Comercial em modo leitura. Só a equipe do Comercial faz alterações.
+          </div>
+        )}
 
         <SolicitacoesDepartamento departamentoId="comercial" nome="Comercial" />
 
@@ -532,7 +540,7 @@ export default function DepartamentoComercial() {
                       return (
                         <div
                           key={cliente.id}
-                          draggable
+                          draggable={podeEditarComercial}
                           onDragStart={(e) => handleClienteDragStart(e, cliente.id)}
                           onDragEnd={handleClienteDragEnd}
                           onClick={() => setDetalheCliente(cliente)}
