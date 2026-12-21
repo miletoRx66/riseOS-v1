@@ -162,15 +162,15 @@ export async function listarEventos(lead: string): Promise<EventoLead[]> {
   return data ?? [];
 }
 
-/** Quem pode ser responsável (admins + gestores/membros de Comercial e Marketing). */
+/** Quem pode ser responsável (admins + gestores/membros de Comercial, Marketing e Operações). */
 export async function listarResponsaveisLeads(): Promise<{ id: string; nome: string }[]> {
-  const [a, b] = await Promise.all([
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (supabase.rpc as any)("atendentes_solicitacao", { p_departamento: "comercial" }),
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (supabase.rpc as any)("atendentes_solicitacao", { p_departamento: "mkt" }),
-  ]);
-  const todos = [...(a.data ?? []), ...(b.data ?? [])] as { id: string; nome: string }[];
+  const res = await Promise.all(
+    ["comercial", "mkt", "ops"].map((d) =>
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (supabase.rpc as any)("atendentes_solicitacao", { p_departamento: d }),
+    ),
+  );
+  const todos = res.flatMap((r) => r.data ?? []) as { id: string; nome: string }[];
   return [...new Map(todos.map((p) => [p.id, p])).values()].sort((x, y) => x.nome.localeCompare(y.nome));
 }
 

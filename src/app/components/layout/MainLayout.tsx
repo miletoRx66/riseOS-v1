@@ -108,7 +108,7 @@ function Shell() {
 
   type Item = { path: string; label: string; icon: typeof LayoutDashboard; adminOnly?: boolean; soLeads?: boolean };
   const perms = usuario?.permissoes ?? [];
-  const veLeads = isAdmin || perms.includes("editar-comercial") || perms.includes("editar-mkt");
+  const veLeads = isAdmin || ["comercial", "mkt", "ops"].some((d) => perms.includes(`editar-${d}`));
   const secoes: { titulo: string; itens: Item[] }[] = [
     {
       titulo: "Geral",
