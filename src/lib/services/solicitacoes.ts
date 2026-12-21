@@ -58,6 +58,14 @@ export async function listarSolicitacoes(): Promise<SolicitacaoDB[]> {
   return data ?? [];
 }
 
+/** Solicitações recebidas por um departamento (a RLS limita quem é de fora às próprias). */
+export async function listarSolicitacoesDoDepartamento(departamento: string): Promise<SolicitacaoDB[]> {
+  const { data, error } = await db("solicitacoes").select(SELECT)
+    .eq("departamento_destino", departamento).order("criado_em", { ascending: false }).limit(300);
+  if (error) throw error;
+  return data ?? [];
+}
+
 export async function obterSolicitacao(id: string): Promise<SolicitacaoDB | null> {
   const { data, error } = await db("solicitacoes").select(SELECT).eq("id", id).maybeSingle();
   if (error) throw error;

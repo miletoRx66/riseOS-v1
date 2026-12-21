@@ -1,4 +1,5 @@
 import { tint } from "../../lib/cor";
+import { SolicitacoesDepartamento } from "../components/solicitacoes/SolicitacoesDepartamento";
 import { useState, useEffect, useCallback, ChangeEvent, DragEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -671,6 +672,8 @@ export default function DepartamentoFinanceiro() {
             )}
           </div>
         </div>
+
+        <SolicitacoesDepartamento departamentoId="financeiro" nome="Financeiro" />
 
         {carregando ? (
           <div className="flex items-center justify-center py-20">

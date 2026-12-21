@@ -10,6 +10,7 @@ import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { ArrowLeft, Users, CheckSquare, FileText, Target, Calendar, User, Lock, Eye } from "lucide-react";
 import { TaskCard } from "../components/common/TaskCard";
 import { ParceirosB2B } from "../components/common/ParceirosB2B";
+import { SolicitacoesDepartamento } from "../components/solicitacoes/SolicitacoesDepartamento";
 import { ReleasesDepartamento } from "../components/departamentos/ReleasesDepartamento";
 import DepartamentoFinanceiro from "./DepartamentoFinanceiro";
 import DepartamentoComercial from "./DepartamentoComercial";
@@ -165,6 +166,8 @@ export default function DepartamentoDetail() {
             Você está vendo este departamento em modo leitura. Só a equipe de {departamento.nome} faz alterações.
           </div>
         )}
+
+        <SolicitacoesDepartamento departamentoId={departamento.id} nome={departamento.nome.trim()} />
 
         {/* Releases — Produto */}
         {departamento.id === "produto" && (

@@ -1,4 +1,5 @@
 import { tint } from "../../lib/cor";
+import { SolicitacoesDepartamento } from "../components/solicitacoes/SolicitacoesDepartamento";
 import { useState, useEffect, useRef } from "react";
 import { paraData } from "../../lib/format";
 import {
@@ -395,6 +396,8 @@ export default function DepartamentoComercial() {
             </button>
           )}
         </div>
+
+        <SolicitacoesDepartamento departamentoId="comercial" nome="Comercial" />
 
         {/* Tabs principais */}
         <div className="flex gap-0 mb-5 border-b border-rise-line-2">
