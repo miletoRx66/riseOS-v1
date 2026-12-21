@@ -49,7 +49,7 @@ export default function Leads() {
 
   const eu = usuario?.id ?? "";
   const perms = usuario?.permissoes ?? [];
-  const podeTrabalhar = !!usuario?.isAdmin || perms.includes("editar-comercial") || perms.includes("editar-mkt");
+  const podeTrabalhar = !!usuario?.isAdmin || ["comercial", "mkt", "ops"].some((d) => perms.includes(`editar-${d}`));
 
   const carregar = () => {
     setCarregando(true);
