@@ -120,3 +120,100 @@ export function rankingProdutos(snaps: SnapshotAUM[], competencia: string) {
     })
     .sort((a, b) => b.aum - a.aum);
 }
+
+// ── Indicadores por departamento ─────────────────────────────────────────────
+
+const diasEntre = (de: string, ate: string) =>
+  Math.round((Date.parse(`${ate.slice(0, 10)}T00:00:00Z`) - Date.parse(`${de.slice(0, 10)}T00:00:00Z`)) / 86_400_000);
+
+const mediana = (xs: number[]) => {
+  if (!xs.length) return null;
+  const o = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(o.length / 2);
+  return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2;
+};
+
+/** Tarefas: abertas, atrasadas, concluídas e % entregue no prazo (entre as concluídas com prazo). */
+export function indicadoresTarefas(
+  ts: { status: string; prazo: string | null; concluido_em?: string | null }[],
+  hoje: string,
+) {
+  const concluidas = ts.filter((t) => t.status === "concluido");
+  const abertas = ts.filter((t) => t.status !== "concluido");
+  const atrasadas = abertas.filter((t) => t.prazo && t.prazo.slice(0, 10) < hoje);
+  const comPrazo = concluidas.filter((t) => t.prazo && t.concluido_em);
+  const noPrazo = comPrazo.filter((t) => t.concluido_em!.slice(0, 10) <= t.prazo!.slice(0, 10));
+  const em7 = abertas.filter((t) => t.prazo && t.prazo.slice(0, 10) >= hoje && diasEntre(hoje, t.prazo) <= 7);
+  return {
+    total: ts.length,
+    abertas: abertas.length,
+    concluidas: concluidas.length,
+    atrasadas: atrasadas.length,
+    vencem7dias: em7.length,
+    conclusaoPct: ts.length ? (concluidas.length / ts.length) * 100 : 0,
+    noPrazoPct: comPrazo.length ? (noPrazo.length / comPrazo.length) * 100 : null,
+  };
+}
+
+/** Solicitações recebidas: em aberto, atrasadas e mediana de dias até concluir. */
+export function indicadoresSolicitacoes(
+  ss: { status: string; prazo: string | null; criado_em: string; concluido_em: string | null }[],
+  hoje: string,
+) {
+  const abertas = ss.filter((s) => ["aberta", "em_andamento", "aguardando"].includes(s.status));
+  const concluidas = ss.filter((s) => s.status === "concluida" && s.concluido_em);
+  return {
+    total: ss.length,
+    abertas: abertas.length,
+    atrasadas: abertas.filter((s) => s.prazo && s.prazo < hoje).length,
+    concluidas: concluidas.length,
+    medianaDias: mediana(concluidas.map((s) => Math.max(0, diasEntre(s.criado_em, s.concluido_em!)))),
+  };
+}
+
+/** Releases (canceladas fora): entregues, no prazo, atrasadas, próximas 30 dias. */
+export function indicadoresReleases(
+  rs: { status: string; entrega_prevista: string; entrega_real: string | null; p0?: boolean }[],
+  hoje: string,
+) {
+  const ativas = rs.filter((r) => r.status !== "cancelada");
+  const entregues = ativas.filter((r) => r.status === "entregue");
+  const comData = entregues.filter((r) => r.entrega_real);
+  const noPrazo = comData.filter((r) => r.entrega_real! <= r.entrega_prevista);
+  const pendentes = ativas.filter((r) => r.status !== "entregue");
+  const atrasadas = pendentes.filter((r) => r.entrega_prevista < hoje);
+  const proximas = pendentes.filter((r) => r.entrega_prevista >= hoje && diasEntre(hoje, r.entrega_prevista) <= 30);
+  return {
+    total: ativas.length,
+    entregues: entregues.length,
+    pendentes: pendentes.length,
+    atrasadas: atrasadas.length,
+    proximas30: proximas.length,
+    p0Pendentes: pendentes.filter((r) => r.p0).length,
+    noPrazoPct: comData.length ? (noPrazo.length / comData.length) * 100 : null,
+    atrasoMedioDias: comData.length
+      ? comData.reduce((t, r) => t + Math.max(0, diasEntre(r.entrega_prevista, r.entrega_real!)), 0) / comData.length
+      : null,
+  };
+}
+
+/** Trimestre "AAAA-Tn" de uma data AAAA-MM-DD. */
+export const trimestreDe = (d: string) => `${d.slice(0, 4)}-T${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}`;
+
+/** Contagem por chave, na ordem dada (chaves ausentes entram com 0). */
+export function contarPor<T>(xs: T[], chave: (x: T) => string, ordem?: string[]) {
+  const m = new Map<string, number>();
+  for (const k of ordem ?? []) m.set(k, 0);
+  for (const x of xs) m.set(chave(x), (m.get(chave(x)) ?? 0) + 1);
+  return [...m].map(([k, v]) => ({ chave: k, total: v }));
+}
+
+/** Últimos `n` meses (AAAA-MM) terminando no mês de `hoje`. */
+export function ultimosMeses(hoje: string, n: number): string[] {
+  const [a, m] = hoje.split("-").map(Number);
+  const base = a * 12 + (m - 1);
+  return Array.from({ length: n }, (_, i) => {
+    const t = base - (n - 1 - i);
+    return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`;
+  });
+}
