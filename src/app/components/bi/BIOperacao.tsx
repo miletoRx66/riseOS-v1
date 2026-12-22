@@ -119,8 +119,8 @@ export function BIOperacao({ departamentoId, titulo = "Operação do departament
 function Linha({ icone, rotulo, valor, alerta, apoio }: { icone: React.ReactNode; rotulo: string; valor: string | number; alerta?: string; apoio?: string }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="flex items-center gap-2 text-rise-fg-2 text-[13px]"><span className="text-rise-fg-3">{icone}</span>{rotulo}</span>
-      <span className="text-right">
+      <span className="flex items-center gap-2 text-rise-fg-2 text-[13px] min-w-0"><span className="text-rise-fg-3 flex-shrink-0">{icone}</span><span className="truncate">{rotulo}</span></span>
+      <span className="text-right flex-shrink-0 whitespace-nowrap">
         <span className="text-rise-fg text-[15px] font-semibold">{valor}</span>
         {alerta && <span className="block text-neg text-[11px]">{alerta}</span>}
         {apoio && <span className="block text-rise-fg-3 text-[11px]">{apoio}</span>}

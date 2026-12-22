@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Area, Bar, BarChart, CartesianGrid, Cell, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis, ComposedChart } from "recharts";
 import { AlertTriangle, ArrowLeftRight, DollarSign, Sparkles, TrendingUp } from "lucide-react";
 import { getProdutos, getSnapshots, type FinProduto, type FinSnapshot } from "../../../lib/services/financeiro";
 import { competenciaValida, rankingProdutos, rotuloCompetencia, serieAUM, type PontoAUM } from "../../../lib/bi";
@@ -114,11 +114,11 @@ export function BIFinanceiro() {
         <PainelBI
           titulo="Evolução do AUM" className="lg:col-span-2"
           descricao="AUM e capital investido por mês · a distância entre as linhas é a rentabilidade"
-          acao={<span className="text-brand text-[12px] font-semibold bg-brand/10 px-2.5 py-1 rounded-full">{serie.length} {serie.length === 1 ? "mês" : "meses"}</span>}
+          acao={<span className="text-brand text-[12px] font-semibold bg-brand/10 px-2.5 py-1 rounded-full whitespace-nowrap">{serie.length} {serie.length === 1 ? "mês" : "meses"}</span>}
         >
           {serie.length >= 2 ? (
             <ResponsiveContainer width="100%" height={240}>
-              <AreaChart data={serie} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+              <ComposedChart data={serie} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="gradAUM" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="var(--rise-brand)" stopOpacity={0.25} />
@@ -130,8 +130,8 @@ export function BIFinanceiro() {
                 <YAxis tickFormatter={(v) => fmtBRL(v)} {...eixo} tick={{ fill: "var(--rise-fg-3)", fontSize: 10 }} width={80} />
                 <Tooltip content={<TooltipAUM />} />
                 <Area type="monotone" dataKey="aum" name="AUM" stroke="var(--rise-brand)" strokeWidth={2} fill="url(#gradAUM)" dot={{ fill: "var(--rise-brand)", r: 3 }} />
-                <Line type="monotone" dataKey="investido" name="Capital investido" stroke="var(--rise-info)" strokeWidth={1.5} strokeDasharray="4 3" dot={false} />
-              </AreaChart>
+                <Line type="monotone" dataKey="investido" name="Capital investido" stroke="var(--rise-info)" strokeWidth={2} strokeDasharray="5 4" dot={false} />
+              </ComposedChart>
             </ResponsiveContainer>
           ) : <SemDados altura={240} texto="Lance o AUM de pelo menos dois meses no Financeiro para ver a evolução." />}
         </PainelBI>
@@ -149,7 +149,7 @@ export function BIFinanceiro() {
                       <span className="text-rise-fg-3 text-[11px] w-4 flex-shrink-0">{i + 1}.</span>
                       <span className="text-rise-fg text-[13px] font-medium truncate" title={nomeProduto(p.produto_id)}>{nomeProduto(p.produto_id)}</span>
                     </div>
-                    <div className="text-right flex-shrink-0">
+                    <div className="text-right flex-shrink-0 whitespace-nowrap">
                       <span className="text-rise-fg text-[12px] font-semibold">{fmtBRL(p.aum)}</span>
                       <span className="text-rise-fg-3 text-[10px] ml-1.5">{fmtPct(p.participacao)}</span>
                       {p.variacaoPct !== null && (

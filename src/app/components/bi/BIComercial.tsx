@@ -64,7 +64,7 @@ export function BIComercial() {
         <CartaoKpi
           icone={<DollarSign size={20} className="text-pos" />} cor="bg-pos/10"
           rotulo="Forecast anual do pipeline" valor={fmtBRL(forecast)} valorCls="text-pos"
-          apoio={`AUM potencial ${fmtBRL(aumPipeline)} (sem perdidos)`}
+          apoio={`AuM potencial dos parceiros: ${fmtBRL(aumPipeline)} (sem perdidos)`}
         />
         <CartaoKpi
           icone={<Briefcase size={20} className="text-info" />} cor="bg-info/10"

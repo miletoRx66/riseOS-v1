@@ -45,7 +45,7 @@ export function SeloVariacao({ v, sufixo = "no mês" }: { v: number | null; sufi
   if (v === null) return null;
   const Icone = v >= 0 ? TrendingUp : TrendingDown;
   return (
-    <span className={`flex items-center gap-1 text-[12px] ${v >= 0 ? "text-pos" : "text-neg"}`}>
+    <span className={`flex items-center gap-1 text-[12px] whitespace-nowrap ${v >= 0 ? "text-pos" : "text-neg"}`}>
       <Icone size={12} />{fmtVar(v)} {sufixo}
     </span>
   );
@@ -56,12 +56,12 @@ export function PainelBI({ titulo, descricao, acao, children, className = "" }: 
 }) {
   return (
     <div className={`bg-rise-surface border border-rise-line-2 rounded-[14px] p-6 ${className}`}>
-      <div className="flex items-start justify-between gap-3 flex-wrap mb-5">
-        <div>
+      <div className="flex items-start justify-between gap-3 mb-5">
+        <div className="min-w-0 flex-1">
           <h2 className="text-rise-fg text-[16px] font-semibold">{titulo}</h2>
           {descricao && <p className="text-rise-fg-3 text-[12px] mt-0.5">{descricao}</p>}
         </div>
-        {acao}
+        {acao && <div className="flex-shrink-0">{acao}</div>}
       </div>
       {children}
     </div>
@@ -104,8 +104,8 @@ export function ListaBarras({ itens, formatar = fmtNum }: {
       {itens.map((i) => (
         <div key={i.chave}>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-rise-fg text-[13px] truncate" title={i.rotulo}>{i.rotulo}</span>
-            <span className="text-rise-fg-2 text-[12px] font-semibold flex-shrink-0">{formatar(i.valor)}{i.extra}</span>
+            <span className="text-rise-fg text-[13px] truncate min-w-0" title={i.rotulo}>{i.rotulo}</span>
+            <span className="text-rise-fg-2 text-[12px] font-semibold flex-shrink-0 whitespace-nowrap">{formatar(i.valor)}{i.extra}</span>
           </div>
           <div className="w-full bg-rise-raised rounded-full h-1.5">
             <div className="h-1.5 rounded-full" style={{ width: `${(Math.abs(i.valor) / max) * 100}%`, backgroundColor: i.cor ?? "var(--rise-brand)" }} />

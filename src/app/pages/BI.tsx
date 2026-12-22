@@ -59,7 +59,7 @@ export default function BI() {
     <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
       <div className="max-w-[1760px] mx-auto" ref={conteudoRef}>
         <div className="mb-6 flex items-start justify-between gap-4 flex-wrap">
-          <div>
+          <div className="min-w-0 flex-1">
           <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">
             BI{atual ? ` · ${atual.nome.trim()}` : " integrado"}
           </h1>
@@ -74,7 +74,7 @@ export default function BI() {
             data-sem-pdf
             onClick={baixar}
             disabled={baixando}
-            className="h-10 px-4 rounded-[10px] border border-rise-line-2 bg-rise-surface text-rise-fg text-[14px] font-semibold flex items-center gap-2 hover:border-rise-line-3 disabled:opacity-60 transition-colors"
+            className="h-10 px-4 flex-shrink-0 rounded-[10px] border border-rise-line-2 bg-rise-surface text-rise-fg text-[14px] font-semibold flex items-center gap-2 hover:border-rise-line-3 disabled:opacity-60 transition-colors"
           >
             {baixando ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
             {baixando ? "Gerando PDF..." : "Baixar PDF"}
