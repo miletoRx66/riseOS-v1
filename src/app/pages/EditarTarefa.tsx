@@ -5,8 +5,10 @@ import { getDepartamentos, type DepartamentoDB } from "../../lib/services/depart
 import { getUsuarios, type UsuarioDB } from "../../lib/services/usuarios";
 import { TarefaLink } from "../types";
 import { Save, X, Plus, ExternalLink, Trash2 } from "lucide-react";
+import { useToast } from "../context/ToastContext";
 
 export default function EditarTarefa() {
+  const toast = useToast();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -115,10 +117,13 @@ export default function EditarTarefa() {
         tags: formData.tags ? formData.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
         tipo: formData.tipo,
         visibilidade: formData.visibilidade,
+        progresso: Math.min(100, Math.max(0, Math.round(Number(formData.progresso) || 0))),
       });
       navigate(`/tarefas/${id}`);
     } catch (err) {
       console.error("Erro ao atualizar tarefa:", err);
+      const msg = err && typeof err === "object" && "message" in err ? String((err as { message: unknown }).message) : "";
+      toast.error(/row-level security/i.test(msg) ? "Você não tem permissão para editar esta tarefa." : `Não foi possível salvar a tarefa. ${msg}`.trim());
     }
   };
 
