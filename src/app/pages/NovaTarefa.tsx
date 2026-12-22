@@ -116,7 +116,7 @@ export default function NovaTarefa() {
           prioridade: formData.prioridade,
           tipo: formData.tipo,
           visibilidade: formData.visibilidade,
-          responsavel_id: formData.responsavel_id || undefined,
+          responsavel_id: usuario.id, // recorrência é pessoal: sempre de quem cria
           tags: formData.tags ? formData.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
           frequencia: recorrencia.frequencia,
           dia_semana: recorrencia.frequencia === "semanal" ? Number(recorrencia.dia_semana) : undefined,
@@ -321,7 +321,8 @@ export default function NovaTarefa() {
                     Responsável *
                   </label>
                   <select
-                    value={formData.responsavel_id}
+                    value={repetir ? usuario?.id ?? "" : formData.responsavel_id}
+                    disabled={repetir}
                     onChange={(e) => handleChange("responsavel_id", e.target.value)}
                     className={`w-full bg-rise-raised border ${
                       errors.responsavel_id ? "border-neg" : "border-rise-line"
@@ -332,6 +333,11 @@ export default function NovaTarefa() {
                       <option key={u.id} value={u.id}>{u.nome}</option>
                     ))}
                   </select>
+                  {repetir && (
+                    <p className="text-rise-fg-3 text-[12px] font-normal mt-1">
+                      Tarefas recorrentes são pessoais: ficam com você e só você as vê.
+                    </p>
+                  )}
                   {errors.responsavel_id && (
                     <p className="text-neg text-[12px] font-normal mt-1">
                       {errors.responsavel_id}
@@ -377,7 +383,7 @@ export default function NovaTarefa() {
                   </span>
                 </label>
                 <p className="text-rise-fg-3 text-[12px] font-normal mb-4">
-                  Cria automaticamente uma nova tarefa a cada ocorrência, sem precisar recriar manualmente.
+                  Cria automaticamente uma nova tarefa a cada ocorrência, sem precisar recriar manualmente. A recorrência é pessoal: só você vê a regra e as tarefas que ela gera.
                 </p>
 
                 {repetir && (

@@ -75,10 +75,10 @@ export default function TarefasRecorrencias() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-2">
-                Recorrências de tarefas
+                Minhas recorrências
               </h1>
               <p className="text-rise-fg-2 text-[14px]">
-                Regras que geram tarefas automaticamente
+                Regras que geram tarefas automaticamente para você. Cada pessoa vê e gerencia só as próprias.
               </p>
             </div>
             <Link to="/tarefas/nova">
