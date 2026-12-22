@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
-import { BookOpen, Building2, CheckCircle2, Clock, FileText, Plus, Target, TriangleAlert, ListChecks, ArrowUpRight } from "lucide-react";
+import { BarChart3, BookOpen, Building2, CheckCircle2, Clock, FileText, Plus, Target, TriangleAlert, ListChecks, ArrowUpRight } from "lucide-react";
 import { estaAtrasada } from "../../lib/indicadoresTarefas";
 import { getTarefas, type TarefaDB } from "../../lib/services/tarefas";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
@@ -50,7 +50,7 @@ export default function Dashboard() {
   const atalhos = [
     { label: "Tarefas", desc: "Gerenciar tarefas", icon: ListChecks, to: "/tarefas" },
     { label: "OKRs", desc: "Objetivos e resultados", icon: Target, to: "/okrs" },
-    { label: "Relatórios", desc: "Análises e métricas", icon: FileText, to: "/relatorios" },
+    { label: "BI", desc: "Indicadores por departamento", icon: BarChart3, to: "/bi" },
     { label: "Departamentos", desc: "Gestão de times", icon: Building2, to: "/departamentos" },
   ];
 

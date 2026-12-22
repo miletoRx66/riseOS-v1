@@ -5,7 +5,6 @@ import {
   Building2,
   CheckSquare,
   FileText,
-  BarChart3,
   Target,
   LogOut,
   MessageSquare,
@@ -136,8 +135,7 @@ function Shell() {
     {
       titulo: "Análise",
       itens: [
-        { path: "/relatorios", label: "Relatórios",   icon: BarChart3 },
-        { path: "/bi",         label: "BI integrado", icon: Activity, adminOnly: true },
+        { path: "/bi",         label: "BI integrado", icon: Activity },
       ],
     },
     {
@@ -156,7 +154,6 @@ function Shell() {
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
     if (path === "/departamentos") return /^\/(departamentos|workspace)(\/|$)/.test(location.pathname);
-    if (path === "/relatorios") return /^\/(relatorios|relatorio)(\/|$)/.test(location.pathname);
     return location.pathname === path || location.pathname.startsWith(path + "/");
   };
 

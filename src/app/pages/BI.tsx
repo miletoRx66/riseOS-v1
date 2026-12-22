@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Download, Loader2 } from "lucide-react";
+import { useToast } from "../context/ToastContext";
 import { useSearchParams } from "react-router";
 import { getDepartamentos, type DepartamentoDB } from "../../lib/services/departamentos";
 import { BIVisaoGeral } from "../components/bi/BIVisaoGeral";
@@ -20,6 +22,9 @@ export default function BI() {
   const [params, setParams] = useSearchParams();
   const [departamentos, setDepartamentos] = useState<DepartamentoDB[]>([]);
   const dep = params.get("dep") ?? "geral";
+  const toast = useToast();
+  const conteudoRef = useRef<HTMLDivElement>(null);
+  const [baixando, setBaixando] = useState(false);
 
   useEffect(() => { getDepartamentos().then(setDepartamentos).catch(console.error); }, []);
 
@@ -31,12 +36,30 @@ export default function BI() {
   const atual = departamentos.find((d) => d.id === dep);
   const especifico = BI_ESPECIFICO[dep];
   const Especifico = especifico?.componente;
+  const nomeBI = atual ? atual.nome.trim() : "Visão geral";
+  const baixar = async () => {
+    if (!conteudoRef.current || baixando) return;
+    setBaixando(true);
+    try {
+      const { exportarBIEmPDF } = await import("../utils/exportarBI");
+      const slug = nomeBI.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-");
+      const hoje = new Date().toLocaleDateString("sv-SE");
+      await exportarBIEmPDF(conteudoRef.current, `BI ${nomeBI}`, `BI-${slug}-${hoje}.pdf`);
+    } catch (e) {
+      console.error(e);
+      toast.error("Não foi possível gerar o PDF do BI. Tente de novo.");
+    } finally {
+      setBaixando(false);
+    }
+  };
+
   const opcoes = [{ id: "geral", nome: "Visão geral", cor: "var(--rise-brand)" }, ...departamentos.map((d) => ({ id: d.id, nome: d.nome.trim(), cor: d.cor }))];
 
   return (
     <div className="min-h-[calc(100dvh-3.5rem)] bg-rise-bg px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 pb-16">
-      <div className="max-w-[1760px] mx-auto">
-        <div className="mb-6">
+      <div className="max-w-[1760px] mx-auto" ref={conteudoRef}>
+        <div className="mb-6 flex items-start justify-between gap-4 flex-wrap">
+          <div>
           <h1 className="font-medium text-rise-fg text-[24px] sm:text-[32px] leading-tight tracking-[-0.02em] mb-1">
             BI{atual ? ` · ${atual.nome.trim()}` : " integrado"}
           </h1>
@@ -45,10 +68,21 @@ export default function BI() {
               ? "Visão da empresa: OKRs e execução por departamento. Escolha uma área para ver o BI dela."
               : especifico?.descricao ?? "Tarefas, prazos, OKRs e pedidos recebidos pelo departamento"}
           </p>
+          </div>
+          <button
+            type="button"
+            data-sem-pdf
+            onClick={baixar}
+            disabled={baixando}
+            className="h-10 px-4 rounded-[10px] border border-rise-line-2 bg-rise-surface text-rise-fg text-[14px] font-semibold flex items-center gap-2 hover:border-rise-line-3 disabled:opacity-60 transition-colors"
+          >
+            {baixando ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+            {baixando ? "Gerando PDF..." : "Baixar PDF"}
+          </button>
         </div>
 
         {/* Seletor de departamento */}
-        <nav aria-label="Departamento do BI" className="mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
+        <nav data-sem-pdf aria-label="Departamento do BI" className="mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto">
           <div className="flex gap-2 w-max">
             {opcoes.map((o) => {
               const ativo = o.id === dep;

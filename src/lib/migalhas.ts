@@ -12,8 +12,6 @@ const SECOES: Record<string, string> = {
   perfil: "Meu perfil",
   mensagens: "Mural de comunicação",
   documentos: "Documentos",
-  relatorios: "Relatórios",
-  relatorio: "Relatórios",
   hub: "Hub de links",
   bi: "BI integrado",
   tickets: "Tickets",
@@ -30,7 +28,6 @@ const SECOES: Record<string, string> = {
 
 const RAIZ_SECAO: Record<string, string> = {
   workspace: "/departamentos",
-  relatorio: "/relatorios",
 };
 
 const SUBPAGINAS: Record<string, Record<string, string>> = {

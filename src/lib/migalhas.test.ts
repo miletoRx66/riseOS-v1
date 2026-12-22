@@ -49,7 +49,6 @@ describe("montarMigalhas", () => {
 
   it("seções com outra raiz e rota desconhecida", () => {
     expect(montarMigalhas("/workspace/x", "Marketing")[0]).toEqual({ label: "Departamentos", to: "/departamentos" });
-    expect(montarMigalhas("/relatorio/x")[0]).toEqual({ label: "Relatórios", to: "/relatorios" });
     expect(montarMigalhas("/nada")).toEqual([{ label: "Página não encontrada" }]);
   });
 });

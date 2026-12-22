@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import { ProtectedLayout } from "./components/layout/ProtectedLayout";
 import Login from "./pages/Login";
 
@@ -40,8 +40,7 @@ const pagina = (carregar: () => Promise<{ default: ComponentType }>) => async ()
  * - /okrs - Gestão e orquestra de OKRs (protegido)
  * - /mensagens - Sistema de mensageria P2P e canais de departamento (protegido)
  * - /documentos - Gestão de documentos e conteúdos (protegido)
- * - /relatorios - Relatórios e análises consolidadas (protegido)
- * - /relatorio/:id - Relatório detalhado de um departamento específico (protegido)
+ * - /relatorios, /relatorio/:id - antigos relatórios, redirecionam para o BI
  * - * - Página 404
  */
 export const router = createBrowserRouter([
@@ -90,8 +89,9 @@ export const router = createBrowserRouter([
       { path: "perfil", lazy: pagina(() => import("./pages/Perfil")) },
       { path: "mensagens", lazy: pagina(() => import("./pages/Messages")) },
       { path: "documentos", lazy: pagina(() => import("./pages/Documentos")) },
-      { path: "relatorios", lazy: pagina(() => import("./pages/Relatorios")) },
-      { path: "relatorio/:id", lazy: pagina(() => import("./pages/RelatorioDepartamento")) },
+      // Relatórios foram substituídos pelo BI por departamento (com download em PDF)
+      { path: "relatorios", loader: () => redirect("/bi") },
+      { path: "relatorio/:id", loader: ({ params }) => redirect(`/bi?dep=${encodeURIComponent(params.id ?? "")}`) },
       { path: "hub", lazy: pagina(() => import("./pages/Hub")) },
       { path: "bi", lazy: pagina(() => import("./pages/BI")) },
       { path: "tickets", lazy: pagina(() => import("./pages/Tickets")) },
