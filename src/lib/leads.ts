@@ -176,3 +176,44 @@ export function gerarChave(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(48));
   return Array.from(bytes, (b) => alfabeto[b % alfabeto.length]).join("");
 }
+
+// ── Exibição dos "dados recebidos" ───────────────────────────────────────────
+
+const SIGLAS = new Set(["lgpd", "cpf", "cnpj", "url", "utm", "id", "aum", "ip", "uf"]);
+
+/** "consentimentoLGPD" / "data_hora" / "utm-source" → "Consentimento LGPD" / "Data hora" / "UTM source". */
+export function rotuloCampo(chave: string): string {
+  const partes = chave
+    .replace(/([a-zà-ú0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .split(/[\s_\-.]+/)
+    .filter(Boolean)
+    .map((p) => (SIGLAS.has(p.toLowerCase()) ? p.toUpperCase() : p.toLowerCase()));
+  if (!partes.length) return chave;
+  const [primeira, ...resto] = partes;
+  const cap = SIGLAS.has(primeira.toLowerCase()) ? primeira : primeira.charAt(0).toUpperCase() + primeira.slice(1);
+  return [cap, ...resto].join(" ");
+}
+
+/** Valor legível: true/false → Sim/Não, listas separadas por vírgula, objetos em JSON. */
+export function textoCampo(v: unknown): string {
+  if (v === true || v === "true") return "Sim";
+  if (v === false || v === "false") return "Não";
+  if (Array.isArray(v)) return v.map((x) => textoCampo(x)).join(", ");
+  if (v && typeof v === "object") return JSON.stringify(v);
+  return String(v ?? "");
+}
+
+export const ehLink = (s: string) => /^https?:\/\/\S+$/i.test(s.trim());
+
+/** Link curto para exibir: domínio + caminho, sem query string longa. */
+export function linkCurto(url: string, max = 60): string {
+  try {
+    const u = new URL(url.trim());
+    const base = `${u.hostname.replace(/^www\./, "")}${u.pathname === "/" ? "" : u.pathname}`;
+    const curto = u.search ? `${base}?…` : base;
+    return curto.length > max ? `${curto.slice(0, max - 1)}…` : curto;
+  } catch {
+    return url.length > max ? `${url.slice(0, max - 1)}…` : url;
+  }
+}

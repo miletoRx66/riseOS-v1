@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  emailsRepetidos, etapasPermitidas, exemploCodigoSite, gerarChave, indicadores, leadsParaCsv, linhasCsvParaDados, linkWhatsApp,
+  ehLink, emailsRepetidos, etapasPermitidas, exemploCodigoSite, gerarChave, indicadores, leadsParaCsv, linhasCsvParaDados, linkCurto,
+  linkWhatsApp, rotuloCampo, textoCampo,
   type LeadBase,
 } from "./leads";
 
@@ -70,5 +71,28 @@ describe("leadsParaCsv", () => {
     const l = csv.slice(1).trim().split("\r\n");
     expect(l[0]).toBe("Nº;Data;Origem;Etapa;Nome;E-mail;Telefone;Responsável;valor-aporte");
     expect(l[1]).toBe("7;20/12/2026, 12:00;Waitlist;Contactado;Ana;ana@x.com;'=1;;ate-50k");
+  });
+});
+
+
+describe("exibição dos dados recebidos", () => {
+  it("rótulos legíveis", () => {
+    expect(rotuloCampo("consentimentoLGPD")).toBe("Consentimento LGPD");
+    expect(rotuloCampo("consentimentoMarketing")).toBe("Consentimento marketing");
+    expect(rotuloCampo("telefone_limpo")).toBe("Telefone limpo");
+    expect(rotuloCampo("pagina")).toBe("Pagina");
+    expect(rotuloCampo("utm_source")).toBe("UTM source");
+  });
+  it("valores legíveis", () => {
+    expect(textoCampo(true)).toBe("Sim");
+    expect(textoCampo("false")).toBe("Não");
+    expect(textoCampo(["E-mail", "WhatsApp"])).toBe("E-mail, WhatsApp");
+    expect(textoCampo({ a: 1 })).toBe('{"a":1}');
+  });
+  it("links", () => {
+    const u = "https://assessores.risefinance.com.br/?fbclid=PAZXh0bgNhZW0BMABwZG9mAmFkaWQAAAZavwfopnNydGMGYXBwX2lkDzU2NzA2NzM0MzM1MjQyNwABp1WJM6";
+    expect(ehLink(u)).toBe(true);
+    expect(ehLink("Olá https://x.com")).toBe(false);
+    expect(linkCurto(u)).toBe("assessores.risefinance.com.br?…");
   });
 });

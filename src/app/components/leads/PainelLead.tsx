@@ -12,7 +12,7 @@ import {
   type EventoLead, type LeadDB, type NotaLead,
 } from "../../../lib/services/leads";
 import {
-  DESTINOS, etapaInfo, etapasPermitidas, linkWhatsApp,
+  DESTINOS, ehLink, etapaInfo, etapasPermitidas, linkCurto, linkWhatsApp, rotuloCampo, textoCampo,
   type ClassificacaoPipeline, type DestinoLead, type EtapaLead,
 } from "../../../lib/leads";
 
@@ -110,13 +110,23 @@ export function PainelLead({
             {extras.length === 0 ? (
               <p className="text-rise-fg-3 text-[13px]">Nenhum dado extra.</p>
             ) : (
-              <dl className="grid grid-cols-1 sm:grid-cols-[minmax(120px,200px)_1fr] gap-x-4 gap-y-2 text-[13px] rounded-[10px] border border-rise-line p-3">
-                {extras.map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="text-rise-fg-3 break-words">{k}</dt>
-                    <dd className="text-rise-fg break-words">{String(v)}</dd>
-                  </div>
-                ))}
+              <dl className="grid grid-cols-1 sm:grid-cols-[minmax(110px,180px)_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-[13px] rounded-[10px] border border-rise-line p-3">
+                {extras.map(([k, v]) => {
+                  const texto = textoCampo(v);
+                  return (
+                    <div key={k} className="contents">
+                      <dt className="text-rise-fg-3 min-w-0 [overflow-wrap:anywhere]" title={k}>{rotuloCampo(k)}</dt>
+                      <dd className="text-rise-fg min-w-0 whitespace-pre-wrap [overflow-wrap:anywhere]">
+                        {ehLink(texto) ? (
+                          <a href={texto.trim()} target="_blank" rel="noopener noreferrer" title={texto} className="text-brand hover:underline inline-flex items-center gap-1 max-w-full">
+                            <span className="truncate">{linkCurto(texto)}</span>
+                            <ExternalLink size={12} className="flex-shrink-0" />
+                          </a>
+                        ) : texto}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
             )}
           </section>
