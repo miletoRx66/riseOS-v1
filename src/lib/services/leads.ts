@@ -16,6 +16,8 @@ export interface OrigemLead {
   ativa: boolean;
   total_leads: number;
   ultimo_lead_em: string | null;
+  /** Lead novo sem responsável cai para esta pessoa (migration 037). */
+  responsavel_padrao_id: string | null;
   criado_em: string;
   formulario?: { id: string; titulo: string } | null;
 }
@@ -75,7 +77,7 @@ export async function criarOrigem(o: { nome: string; tipo: TipoOrigem; formulari
   return data;
 }
 
-export async function atualizarOrigem(id: string, m: Partial<Pick<OrigemLead, "nome" | "ativa" | "chave">>): Promise<OrigemLead> {
+export async function atualizarOrigem(id: string, m: Partial<Pick<OrigemLead, "nome" | "ativa" | "chave" | "responsavel_padrao_id">>): Promise<OrigemLead> {
   const { data, error } = await db("lead_origens").update(m).eq("id", id).select("*, formulario:formularios(id,titulo)").single();
   if (error) throw error;
   return data;

@@ -163,6 +163,7 @@ export default function Leads() {
         <OrigensLeads
           origens={origens}
           podeTrabalhar={podeTrabalhar}
+          responsaveis={responsaveis}
           onMudou={(o) => setOrigens((l) => (l.some((x) => x.id === o.id) ? l.map((x) => (x.id === o.id ? o : x)) : [...l, o]))}
           onImportou={carregar}
         />

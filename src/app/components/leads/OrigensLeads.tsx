@@ -19,10 +19,11 @@ const ICONE: Record<TipoOrigem, typeof Globe> = { formulario: ClipboardList, sit
 const data = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" }) : "nunca");
 
 export function OrigensLeads({
-  origens, podeTrabalhar, onMudou, onImportou,
+  origens, podeTrabalhar, responsaveis, onMudou, onImportou,
 }: {
   origens: OrigemLead[];
   podeTrabalhar: boolean;
+  responsaveis: { id: string; nome: string }[];
   onMudou: (o: OrigemLead) => void;
   onImportou: () => void;
 }) {
@@ -65,6 +66,26 @@ export function OrigensLeads({
                     Formulário: {o.formulario?.titulo ?? <span className="text-warn">formulário excluído</span>}
                   </p>
                 )}
+                <div className="mt-3">
+                  {podeTrabalhar ? (
+                    <Select
+                      label="Novos leads caem para"
+                      value={o.responsavel_padrao_id ?? ""}
+                      onChange={async (e) => {
+                        const id = e.target.value || null;
+                        try {
+                          onMudou(await atualizarOrigem(o.id, { responsavel_padrao_id: id }));
+                          toast.success(id ? `Novos leads de "${o.nome}" vão para ${responsaveis.find((r) => r.id === id)?.nome ?? "a pessoa escolhida"}` : "Novos leads desta origem entram sem responsável");
+                        } catch (err) { toast.error(mensagemErroLead(err)); }
+                      }}
+                      options={[{ value: "", label: "Ninguém (distribuir manualmente)" }, ...responsaveis.map((r) => ({ value: r.id, label: r.nome }))]}
+                    />
+                  ) : (
+                    <p className="text-rise-fg-2 text-[13px]">
+                      Novos leads caem para: {responsaveis.find((r) => r.id === o.responsavel_padrao_id)?.nome ?? "ninguém"}
+                    </p>
+                  )}
+                </div>
                 <div className="flex items-center justify-between text-[12px] text-rise-fg-3 mt-3">
                   <span className="num">{o.total_leads} {o.total_leads === 1 ? "lead" : "leads"}</span>
                   <span>Último: {data(o.ultimo_lead_em)}</span>
